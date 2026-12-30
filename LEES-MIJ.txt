@@ -1,25 +1,50 @@
-LETTERLAB 1.9 — FIREBASE-PROEFVERSIE
+LETTERLAB 2.0 — GECONTROLEERDE PROEFVERSIE
 
-1. Maak altijd eerst een back-up van je huidige Letterlab-data.
-2. Open in Firebase Console > Firestore Database > Rules.
-3. Vervang de regels door de volledige inhoud van firestore.rules en klik Publish.
-   Deze stap is nodig: je huidige regels laten nog geen gepubliceerde lijsten aan leerlingen zien.
-4. Upload index.html naar je bestaande headwoofer/Letterlab GitHub-repository.
-5. Open https://headwoofer.github.io/Letterlab/ en log als leerkracht in met je
-   Firebase-e-mailadres en wachtwoord. De lokaal bestaande woordenlijsten worden
-   niet zomaar automatisch gedeeld.
-6. Gebruik 'Bestaande lokale lijsten overzetten' als je lokaal al lijsten had.
-   Maak of bewerk een lijst en kies Opslaan; Letterlab probeert dan direct in
-   Firestore te publiceren. Als dit mislukt verschijnt een foutmelding.
-7. Open Letterlab op een andere Chromebook als leerling en kies gedeelde lijsten.
+Dit pakket bevat:
+- index.html: Letterlab met online leerlingverbinding, oefenvoortgang en toetsresultaten.
+- firestore.rules: de nieuwe toegangsregels voor leerlinggegevens en bestaande woordenlijsten.
 
-WAARSCHUWINGEN
-- Gepubliceerde lijsten, hulpzinnen en afbeeldingen zijn openbaar leesbaar via
-  Firebase. Zet daar GEEN namen, leerlingresultaten of privégegevens in.
-- Leerlingresultaten en accounts blijven lokaal; export/import blijft belangrijk.
-- Foto's worden voorlopig in aparte Firestore-documenten opgeslagen, niet in
-  Firebase Storage. Dit is voor kleinschalige proefgebruik bedoeld; elk document
-  moet onder 1 MiB blijven. Voor groter gebruik volgt andere foto-opslag.
-- Er is nog geen volledige browser- of end-to-end-verificatie uitgevoerd.
-- De online koppeling vereist internet en Firebase SDKs vanuit Google's CDN.
-- Firebase is momenteel het gratis Spark-plan, maar dat heeft gebruikslimieten.
+BELANGRIJK
+- Maak eerst via je huidige Letterlab een export/back-up van je woordenlijsten en bewaar die apart.
+- Bewaar ook je huidige werkende index.html als reservekopie.
+- Test uitsluitend met een verzonnen leerlingnaam totdat de echte Firebase-regels en
+  de privacyafspraken voor schoolgebruik onafhankelijk zijn gecontroleerd.
+- Deze proefversie heeft een mock-browserintegratietest doorstaan. Dat is GEEN
+  live test tegen jouw eigen Firebase-project.
+
+EENMALIGE FIREBASE-INSTELLINGEN
+1. Firebase Console → Authentication → Sign-in method → Anonymous → Enable.
+   E-mail/wachtwoord voor de leerkracht blijft ingeschakeld.
+2. Firebase Console → Firestore Database → Rules:
+   vervang ALLE regels door de inhoud van firestore.rules en klik Publish.
+3. Vervang op GitHub uitsluitend de index.html, niet de data-map.
+
+TEST MET ÉÉN FICTIEVE LEERLING
+1. Leerkracht logt in, maakt een leerling aan (voornaam + gebruikersnaam), kiest vier plaatjes.
+2. Letterlab geeft een persoonlijke toegangscode; via Toegangscode is die later op te vragen.
+3. Open de leerlingomgeving op een andere Chromebook of in een schoon browserprofiel.
+   Vul gebruikersnaam en toegangscode in; kies de vier plaatjes.
+4. Leerling oefent een ronde, en kijkt of de voortgang online wordt bevestigd.
+5. Open een nieuw browserprofiel en log opnieuw in met dezelfde leerlinggegevens;
+   kijk of de oefenvoortgang terugkomt. De leerlingtoets kan daarna worden getest.
+
+BEVEILIGING EN PRIVACY
+- De vier plaatjes zijn voor herkenning, maar niet sterk genoeg als enige geheim.
+  Daarom is op een nieuw apparaat ook een willekeurige 32-tekens-toegangscode nodig.
+- De leerkracht kan een leerlingcode vernieuwen; oude actieve sessies worden daarna
+  door Firestore-regels niet meer toegelaten. Bewaar codes niet openbaar.
+- Alleen de voornaam wordt als leerlingnaam opgeslagen.
+- Resultaten komen onder de privéleerlingdocumenten, niet in de openbare woordenlijsten.
+- De Firestore-regels uit dit pakket zijn niet in jouw Firebase-account gepubliceerd:
+  dat moet expliciet in de Firebase-console gebeuren.
+
+GECONTROLEERD
+- JavaScript-syntaxis
+- Scherm met leerlingtoegangscode
+- Mock Firebase: code uitgeven, leerling aanmelden, oefenvoortgang online opslaan,
+  en oefenvoortgang in een nieuw browsersimulatie opnieuw laden.
+
+NOG NIET BEVESTIGD
+- Live werking met jouw Firebase-project en de uiteindelijke Firestore-regels.
+- Werking op jouw eigen Safari-/Chromebook-combinaties.
+- Volledige privacy-/security-audit voor gebruik met echte leerlinggegevens.

@@ -1,25 +1,81 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /teachers/{teacherId}/lists/{listId} {
-      allow read, write: if request.auth != null && request.auth.uid == teacherId;
+    function signedIn() { return request.auth != null; }
+    function isOwner(ownerId) { return signedIn() && request.auth.uid == ownerId; }
+    function sessionPath() {
+      return /databases/$(database)/documents/studentSessions/$(request.auth.uid);
+    }
+    function pupilIs(ownerId, studentId) {
+      let sess = get(sessionPath()).data;
+      return signedIn()
+        && exists(sessionPath())
+        && sess.ownerId == ownerId
+        && sess.studentId == studentId
+        && exists(/databases/$(database)/documents/enrollmentTokens/$(sess.token))
+        && get(/databases/$(database)/documents/enrollmentTokens/$(sess.token)).data.ownerId == ownerId
+        && get(/databases/$(database)/documents/enrollmentTokens/$(sess.token)).data.studentId == studentId;
+    }
+    match /teachers/{ownerId}/lists/{listId} {
+      allow read, write: if isOwner(ownerId);
+    }
+    match /teachers/{ownerId}/students/{studentId} {
+      allow read: if isOwner(ownerId) || pupilIs(ownerId, studentId);
+      allow delete: if isOwner(ownerId);
+      allow create, update: if isOwner(ownerId)
+        && request.resource.data.keys().hasOnly(['name','username','pictureCode','enrollmentToken','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.username is string
+        && request.resource.data.name.size() <= 50
+        && request.resource.data.username.size() <= 30;
+      match /progress/{listId} {
+        allow read, write: if isOwner(ownerId) || pupilIs(ownerId, studentId);
+      }
+      match /results/{resultId} {
+        allow read, write: if isOwner(ownerId) || pupilIs(ownerId, studentId);
+      }
+    }
+    match /enrollmentTokens/{token} {
+      // A 128-bit random token, given personally by the teacher, acts as a private
+      // invitation. No listing or public student names are permitted.
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && token.matches('[a-f0-9]{32}')
+        && request.resource.data.keys().hasOnly(['ownerId','studentId','createdAt'])
+        && request.resource.data.ownerId == request.auth.uid
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.uid)/students/$(request.resource.data.studentId));
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow update: if false;
+    }
+    match /studentSessions/{sessionId} {
+      allow get: if signedIn() && request.auth.uid == sessionId;
+      allow list: if false;
+      allow create, update: if signedIn()
+        && request.auth.uid == sessionId
+        && request.resource.data.keys().hasOnly(['ownerId','studentId','token'])
+        && request.resource.data.token is string
+        && exists(/databases/$(database)/documents/enrollmentTokens/$(request.resource.data.token))
+        && get(/databases/$(database)/documents/enrollmentTokens/$(request.resource.data.token)).data.ownerId == request.resource.data.ownerId
+        && get(/databases/$(database)/documents/enrollmentTokens/$(request.resource.data.token)).data.studentId == request.resource.data.studentId;
+      allow delete: if signedIn() && request.auth.uid == sessionId;
     }
     match /publishedLists/{listId} {
       allow get, list: if true;
-      allow create: if request.auth != null
+      allow create: if signedIn()
         && request.resource.data.ownerId == request.auth.uid
         && listId.matches(request.auth.uid + '_.*')
-        && request.resource.data.keys().hasOnly(['ownerId', 'name', 'level', 'words', 'hints', 'updatedAt']);
-      allow update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['ownerId','name','level','words','hints','updatedAt']);
+      allow update: if signedIn()
         && resource.data.ownerId == request.auth.uid
         && request.resource.data.ownerId == request.auth.uid;
-      allow delete: if request.auth != null && resource.data.ownerId == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
       match /photos/{photoId} {
         allow get, list: if true;
-        allow create, update: if request.auth != null
+        allow create, update: if signedIn()
           && request.resource.data.ownerId == request.auth.uid
           && get(/databases/$(database)/documents/publishedLists/$(listId)).data.ownerId == request.auth.uid;
-        allow delete: if request.auth != null
+        allow delete: if signedIn()
           && resource.data.ownerId == request.auth.uid
           && get(/databases/$(database)/documents/publishedLists/$(listId)).data.ownerId == request.auth.uid;
       }
