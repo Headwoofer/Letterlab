@@ -1,0 +1,25 @@
+LETTERLAB 1.9 — FIREBASE-PROEFVERSIE
+
+1. Maak altijd eerst een back-up van je huidige Letterlab-data.
+2. Open in Firebase Console > Firestore Database > Rules.
+3. Vervang de regels door de volledige inhoud van firestore.rules en klik Publish.
+   Deze stap is nodig: je huidige regels laten nog geen gepubliceerde lijsten aan leerlingen zien.
+4. Upload index.html naar je bestaande headwoofer/Letterlab GitHub-repository.
+5. Open https://headwoofer.github.io/Letterlab/ en log als leerkracht in met je
+   Firebase-e-mailadres en wachtwoord. De lokaal bestaande woordenlijsten worden
+   niet zomaar automatisch gedeeld.
+6. Gebruik 'Bestaande lokale lijsten overzetten' als je lokaal al lijsten had.
+   Maak of bewerk een lijst en kies Opslaan; Letterlab probeert dan direct in
+   Firestore te publiceren. Als dit mislukt verschijnt een foutmelding.
+7. Open Letterlab op een andere Chromebook als leerling en kies gedeelde lijsten.
+
+WAARSCHUWINGEN
+- Gepubliceerde lijsten, hulpzinnen en afbeeldingen zijn openbaar leesbaar via
+  Firebase. Zet daar GEEN namen, leerlingresultaten of privégegevens in.
+- Leerlingresultaten en accounts blijven lokaal; export/import blijft belangrijk.
+- Foto's worden voorlopig in aparte Firestore-documenten opgeslagen, niet in
+  Firebase Storage. Dit is voor kleinschalige proefgebruik bedoeld; elk document
+  moet onder 1 MiB blijven. Voor groter gebruik volgt andere foto-opslag.
+- Er is nog geen volledige browser- of end-to-end-verificatie uitgevoerd.
+- De online koppeling vereist internet en Firebase SDKs vanuit Google's CDN.
+- Firebase is momenteel het gratis Spark-plan, maar dat heeft gebruikslimieten.

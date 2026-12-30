@@ -126,6 +126,9 @@ h1{font-weight:680;letter-spacing:-.055em}.header h1{margin-top:5px}.card{border
 </head>
 <body>
 <div id="app"><main style="max-width:650px;margin:48px auto;padding:24px;font-family:system-ui;color:#22352f"><h1>Letterlab</h1><p>Deze applicatie heeft JavaScript nodig. Zie je alleen deze melding? Dan opent je apparaat het bestand als voorbeeldweergave in plaats van als website.</p><p>Upload <strong>index.html</strong> naar GitHub Pages en open de https-link in Safari.</p></main></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div><div id="modal-root"></div>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
 <script>
 'use strict';
 /* Letterlab: zelfstandig demonstratieprogramma. Alle gegevens staan in localStorage van deze browser. */
@@ -252,9 +255,9 @@ function findStudent(id){return db.students.find(s=>s.id===id)}
 function findList(id){return (isStudent()?publishedLists.find(l=>l.id===id):null)||db.lists.find(l=>l.id===id)||publishedLists.find(l=>l.id===id)}
 function app(){return document.getElementById('app')}
 function header(){return `<header class="top"><div class="brand" role="button" tabindex="0" onclick="navigate('${isTeacher()?'teacher':isStudent()?'student':'home'}')"><span class="brand-kicker">KEERPUNT</span><span class="brand-name"><span style="color:var(--red);margin-right:5px">*</span>Letterlab</span></div><nav class="top-actions">${auth?`<span class="pill">${isTeacher()?'Leerkracht':esc(findStudent(activeStudent)?.name||'Leerling')}</span><button class="chip" onclick="logout()">Uitloggen</button>`:`<button class="chip" onclick="navigate('home')">Start</button>`}</nav></header>`}
-function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 1.8<br><span>Gegevens op dit apparaat · Exporteer regelmatig een reservekopie · Gepubliceerde woordenlijsten worden automatisch opgehaald</span></div></div>`}
+function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 1.9<br><span>Leerlingvoortgang op dit apparaat · Maak regelmatig een reservekopie · Leerkrachtlijsten via Firebase</span></div></div>`}
 function navigate(page,arg){if(session&&['practice','dictation'].includes(view)&&page!=='result'){if(!confirm('Oefening verlaten? De huidige ronde wordt niet tussentijds opgeslagen.'))return}session=null;view=page;if(arg!==undefined)activeStudent=arg;render()}
-function render(){document.getElementById('modal-root').innerHTML='';if(!db.teacherAuth&&(view==='login-teacher'||view==='setup')){view='setup';setupTeacher();return}if(!accessAllowed()){view=auth?.role==='teacher'?'teacher':auth?.role==='student'?'student':'home'}if(view==='home')home();else if(view==='login-teacher')teacherLoginView();else if(view==='login-student')studentLoginView();else if(view==='teacher')teacher();else if(view==='student')studentHome();else if(view==='edit')editList();else if(view==='reports')reports();else if(view==='practice')renderPractice();else if(view==='dictation')renderDictation();else if(view==='result')renderResult();else if(view==='avatar')editAvatar()}
+function render(){document.getElementById('modal-root').innerHTML='';if(!window.letterlabCloudEnabled&&!db.teacherAuth&&(view==='login-teacher'||view==='setup')){view='setup';setupTeacher();return}if(!accessAllowed()){view=auth?.role==='teacher'?'teacher':auth?.role==='student'?'student':'home'}if(view==='home')home();else if(view==='login-teacher')teacherLoginView();else if(view==='login-student')studentLoginView();else if(view==='teacher')teacher();else if(view==='student')studentHome();else if(view==='edit')editList();else if(view==='reports')reports();else if(view==='practice')renderPractice();else if(view==='dictation')renderDictation();else if(view==='result')renderResult();else if(view==='avatar')editAvatar()}
 function home(){layout(`<section class="home-intro"><p class="eyebrow">KEERPUNT · SPELLING</p><h1>Letterlab</h1><p>Oefen je woorden in twee rondes. Ontdek wat je steeds beter kunt en maak daarna je eigen toets.</p></section><div class="grid two home-choices"><article class="card home-option"><span class="option-number">01 / LEERLING</span><h2>Ik ga oefenen</h2><p>Bekijk je woordenlijsten, oefen en volg je ontwikkeling.</p><button class="btn primary" onclick="navigate('login-student')">Inloggen als leerling →</button></article><article class="card home-option"><span class="option-number">02 / LEERKRACHT</span><h2>Woordenlijsten beheren</h2><p>Maak woordenlijsten, voeg afbeeldingen toe en bewaar een back-up.</p><button class="btn" onclick="navigate('login-teacher')">Inloggen als leerkracht →</button></article></div>`) }
 function openStudent(sid){if(!(isTeacher()||auth?.role==='student'&&auth.id===sid))return logout();activeStudent=sid;view='student';render()}
 function studentHome(){if(!isStudent())return logout();const s=findStudent(activeStudent);if(!s)return logout();const lists=availableStudentLists(s.id);const allResults=db.results.filter(r=>r.studentId===s.id).slice().sort((a,b)=>a.date.localeCompare(b.date));const practiced=lists.reduce((n,l)=>n+l.words.length,0);const masteredCount=lists.reduce((n,l)=>n+l.words.filter(w=>(getProgress(s.id,l.id).history?.[norm(w)]?.clean||0)>=2).length,0);const improved=lists.reduce((n,l)=>n+l.words.filter(w=>{const h=getProgress(s.id,l.id).history?.[norm(w)];return h&&(h.mistakes||h.hints)&&(h.clean||0)>=2}).length,0);layout(`<div class="ll-student-header"><div><p class="eyebrow">Jouw Letterlab</p><h1>Hoi, ${esc(s.name)}.</h1><p>Bekijk wat je hebt geleerd en kies je volgende oefening.</p></div><div class="ll-header-actions"><button class="btn small" onclick="exportStudent()">↓ Mijn gegevens exporteren</button><button class="btn small" onclick="importStudent()">↑ Mijn gegevens laden</button></div></div><section class="ll-dashboard" aria-label="Mijn ontwikkeling"><div class="ll-dashboard-head"><div><p class="eyebrow">Jouw ontwikkeling</p><h2>Dit gaat steeds beter</h2></div></div><div class="ll-metrics"><div><span class="ll-metric-number">${masteredCount}<small> / ${practiced}</small></span><span class="ll-metric-label">woorden beheerst</span></div><div><span class="ll-metric-number">${improved}</span><span class="ll-metric-label">moeilijke woorden geleerd</span></div><div><span class="ll-metric-number">${allResults.length}</span><span class="ll-metric-label">toetsen gemaakt</span></div></div>${allResults.length?`<div class="ll-trend"><div class="ll-trend-label"><strong>Je laatste toetsresultaten</strong><small>Percentage goed (verschillende woordenlijsten mogelijk)</small></div><div class="ll-trend-bars">${allResults.slice(-8).map((r,i)=>`<div class="ll-trend-bar-wrap" title="${esc(r.listName)}: ${r.correct} van ${r.total}"><span class="ll-trend-score">${Math.round(100*r.correct/(r.total||1))}%</span><div class="ll-trend-bar" style="height:${Math.max(4,Math.round(100*r.correct/(r.total||1)))}%"></div><small>${i+1}</small></div>`).join('')}</div></div>`:`<div class="ll-trend-empty">Na je eerste toets zie je hier je resultaten.</div>`}</section><div class="ll-section-title"><h2>Jouw woordenlijsten</h2><span class="muted micro">${lists.length} ${lists.length===1?'lijst':'lijsten'}</span></div><div class="ll-list-grid">${lists.map(l=>{const p=getProgress(s.id,l.id),pct=percentage(p,l),done=mastered(p,l)&&p.round>=2;const learned=l.words.filter(w=>(p.history?.[norm(w)]?.clean||0)>=2).length;const quiz=comparableResults(s.id,l.id,l.words);const best=quiz.length?quiz.reduce((a,b)=>a.correct>=b.correct?a:b):null;const latest=quiz.at(-1);const difficult=l.words.filter(w=>{const h=p.history?.[norm(w)];return h&&(h.mistakes||h.hints)&&(h.clean||0)<2});return `<article class="card ll-list-card"><div class="row between"><span class="pill">${esc(l.level)}</span><span class="pill ${done?'good':''}">${done?'Klaar voor de toets':p.round<2?'Oefenronde '+(Math.min(2,p.round+1))+' van 2':learned+' van '+l.words.length+' beheerst'}</span></div><h3>${esc(l.name)}</h3><div class="ll-list-progress"><span><b>${learned}</b> van ${l.words.length} woorden beheerst</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><p class="ll-list-info">${p.round<2?`${p.round} van 2 oefenrondes afgerond`:`${p.round} oefenrondes gemaakt`}${difficult.length?' · '+difficult.length+' moeilijke '+(difficult.length===1?'woord':'woorden')+' extra oefenen':''}</p>${quiz.length?`<p class="ll-list-info">Toets: eerste ${quiz[0].correct}/${quiz[0].total} · laatste ${latest.correct}/${latest.total} · beste ${best.correct}/${best.total}</p>`:''}${difficult.length?`<details class="ll-difficult"><summary>Woorden die aandacht vragen</summary><p>${difficult.map(esc).join(' · ')}</p></details>`:''}<div class="row wrap ll-list-actions"><button class="btn primary" onclick="startPractice('${esc(l.id)}')">${done?'Extra oefenen':'Verder oefenen'} →</button><button class="btn" ${done?'':'disabled title="Eerst beide rondes en moeilijke woorden afronden"'} onclick="startDictation('${esc(l.id)}')">${done?'Toets starten':'Toets nog vergrendeld'}</button></div></article>`}).join('')||'<section class="card"><h3>Er staan nog geen woordenlijsten klaar</h3><p>Vraag je leerkracht om een woordenlijst toe te wijzen.</p></section>'}</div>`) }
@@ -508,7 +511,184 @@ studentHome=function(){
   if(el){const bar=document.createElement('div');bar.className='micro muted';bar.style.margin='0 0 16px';bar.innerHTML='<span id="ll-online-status"></span> <button class="btn small" onclick="refreshPublishedLists()" type="button">Lijsten vernieuwen</button>';el.insertAdjacentElement('afterend',bar);updatePublishedStatus()}
 };
 // Online lijsten zijn openbaar leesbaar. Auth/leerlinggegevens blijven uitsluitend lokaal.
-refreshPublishedLists(true);
+/* Firestore-publicaties worden hieronder geladen. */
+
+
+
+/* ================= LETTERLAB CLOUD: Firebase Auth + Firestore =================
+   Published words/hints/images only; student accounts and results never uploaded.
+   Security depends on deploying the accompanying firestore.rules file. */
+const LETTERLAB_FIREBASE_CONFIG={
+  apiKey:'AIzaSyAboQGNN_vdXeakNwP1qzJN9KBQkoojnTs',
+  authDomain:'letterlab-online.firebaseapp.com',
+  projectId:'letterlab-online',
+  storageBucket:'letterlab-online.firebasestorage.app',
+  messagingSenderId:'355833248802',
+  appId:'1:355833248802:web:b758dbb85e34cc49529e7b'
+};
+let llCloudApp=null,llCloudAuth=null,llFirestore=null,llUser=null,llCloudReady=false;
+window.letterlabCloudEnabled=true;
+try{
+  if(typeof firebase==='undefined')throw Error('Firebase SDK kon niet worden geladen.');
+  llCloudApp=firebase.initializeApp(LETTERLAB_FIREBASE_CONFIG);
+  llCloudAuth=firebase.auth();
+  llFirestore=firebase.firestore();
+  llCloudReady=true;
+}catch(e){console.error('Letterlab Firebase:',e)}
+function llCloudError(e){
+  const code=e?.code||'';
+  if(code==='auth/invalid-credential'||code==='auth/wrong-password'||code==='auth/user-not-found')return 'E-mailadres of wachtwoord klopt niet.';
+  if(code==='auth/unauthorized-domain')return 'Dit websiteadres is niet toegestaan in Firebase Authentication. Voeg headwoofer.github.io toe onder Authorized domains.';
+  if(code==='permission-denied')return 'Toegang geweigerd. Publiceer eerst de meegeleverde Firestore-regels.';
+  if(code==='resource-exhausted')return 'Firebase-limiet bereikt. Probeer later opnieuw.';
+  return e?.message||'Onbekende verbindingsfout';
+}
+function llPhotoId(word){return encodeURIComponent(norm(word));}
+function llPublicId(uid,lid){return uid+'_'+lid;}
+function llPrivate(uid,lid){return llFirestore.collection('teachers').doc(uid).collection('lists').doc(lid);}
+function llPublic(uid,lid){return llFirestore.collection('publishedLists').doc(llPublicId(uid,lid));}
+function llPublicPayload(l){return {ownerId:llUser.uid, name:l.name,level:l.level||'',words:l.words.slice(),hints:{...(l.hints||{})},updatedAt:firebase.firestore.FieldValue.serverTimestamp()};}
+async function llCloudLoadOwn(){
+  if(!llUser)return;
+  const snap=await llFirestore.collection('teachers').doc(llUser.uid).collection('lists').get();
+  db.lists=snap.docs.map(d=>({id:d.id,name:d.data().name||'Woordenlijst',level:d.data().level||'',words:Array.isArray(d.data().words)?d.data().words:[],hints:d.data().hints||{},assigned:[]}));
+  // Existing local data remain in a one-time migration copy; do not silently publish them.
+  save();
+}
+async function llCloudWriteList(l){
+  if(!llUser)throw Error('Log eerst online in als leerkracht.');
+  if(!l||!Array.isArray(l.words)||!l.words.length)throw Error('Deze lijst bevat geen woorden.');
+  const data=llPublicPayload(l), privateData={...data};
+  // Firestore supports a maximum document size of 1 MiB. Photos are separate documents.
+  await llPrivate(llUser.uid,l.id).set(privateData);
+  await llPublic(llUser.uid,l.id).set(data);
+  const imageCollection=llPublic(llUser.uid,l.id).collection('photos');
+  const existing=await imageCollection.get();
+  const current=new Set(l.words.map(w=>llPhotoId(w)));
+  for(const doc of existing.docs)if(!current.has(doc.id))await doc.ref.delete();
+  for(const word of l.words){
+    const value=await photoGet(l.id+'::'+norm(word));
+    const ref=imageCollection.doc(llPhotoId(word));
+    if(value){
+      if(new Blob([value]).size>650000)throw Error('Afbeelding bij '+word+' is te groot voor Firestore. Verklein deze verder.');
+      await ref.set({ownerId:llUser.uid,image:value});
+    }else{
+      await ref.delete().catch(e=>{if(e.code!=='not-found')throw e});
+    }
+  }
+  await llLoadPublished();
+}
+async function llCloudDeleteList(lid){
+  if(!llUser)return;
+  const photos=await llPublic(llUser.uid,lid).collection('photos').get();
+  for(const doc of photos.docs)await doc.ref.delete();
+  await llPublic(llUser.uid,lid).delete();
+  await llPrivate(llUser.uid,lid).delete();
+  await llLoadPublished();
+}
+async function llLoadPublished(){
+  if(!llCloudReady)return;
+  try{
+    const snap=await llFirestore.collection('publishedLists').limit(200).get();
+    const good=[];const images={};
+    for(const doc of snap.docs){
+      const p=doc.data();if(!Array.isArray(p.words)||typeof p.name!=='string')continue;
+      const lid=doc.id;
+      good.push({id:lid,name:p.name,level:p.level||'',words:p.words.filter(w=>typeof w==='string'),hints:p.hints||{},assigned:[]});
+      const imgs=await doc.ref.collection('photos').get();
+      for(const row of imgs.docs){const val=row.data();if(typeof val.image==='string'&&val.image.startsWith('data:image/')){
+        const word=p.words.find(w=>llPhotoId(w)===row.id);
+        if(word)images[lid+'::'+norm(word)]=val.image;
+      }}
+    }
+    publishedLists=good;
+    publishedPhotos=images;
+    publishedStatus=good.length+' online woordenlijsten via Firebase';
+    if(view==='student'&&isStudent())render();else updatePublishedStatus();
+  }catch(e){
+    publishedStatus='Online woordenlijsten niet beschikbaar: '+llCloudError(e);
+    console.error('Letterlab lijstladen:',e);updatePublishedStatus();
+  }
+}
+// Namespaced IDs prevent collisions when teachers use the same local list ID.
+// Local photo keys stay unchanged for teacher editing; published keys use public IDs.
+const llOriginalTeacherLoginView=teacherLoginView;
+teacherLoginView=function(){
+  layout(`<section class="card login-box"><button class="btn ghost small" onclick="navigate('home')">← Terug</button><p class="eyebrow" style="margin-top:16px">Leerkracht · Firebase</p><h1>Online inloggen</h1><form class="stack" onsubmit="teacherLogin(event)"><label class="field">E-mailadres<input id="login-user" type="email" autocomplete="username" required placeholder="naam@school.nl"></label><label class="field">Wachtwoord<input id="login-pass" type="password" autocomplete="current-password" required></label><button class="btn primary big" type="submit">Inloggen</button></form><button class="btn ghost small" type="button" style="margin-top:14px" onclick="llResetPassword()">Wachtwoord vergeten?</button><p class="micro muted">Je logt in met je Firebase-account. Leerkrachten hebben geen GitHub-account nodig.</p></section>`);
+};
+teacherLogin=async function(e){
+  e.preventDefault();if(!llCloudReady)return toast('Firebase is niet geladen. Controleer je internetverbinding.');
+  try{
+    const email=document.getElementById('login-user').value.trim(),password=document.getElementById('login-pass').value;
+    const credential=await llCloudAuth.signInWithEmailAndPassword(email,password);
+    llUser=credential.user;
+    // This is a separate, explicit migration backup; local student data are never sent online.
+    if(!localStorage.getItem(KEY+'-voor-cloud'))localStorage.setItem(KEY+'-voor-cloud',JSON.stringify(db));
+    await llCloudLoadOwn();
+    auth={role:'teacher',firebaseUid:llUser.uid};view='teacher';render();toast('Online ingelogd. Jouw woordenlijsten zijn opgehaald.');
+  }catch(err){console.error(err);toast('Inloggen mislukt: '+llCloudError(err));}
+};
+async function llResetPassword(){
+  if(!llCloudReady)return toast('Firebase is niet geladen.');
+  let email=document.getElementById('login-user')?.value?.trim();
+  if(!email)email=prompt('Vul je Firebase e-mailadres in:');
+  if(!email)return;
+  try{await llCloudAuth.sendPasswordResetEmail(email);toast('Als dit e-mailadres bestaat, ontvang je instructies voor wachtwoordherstel.');}
+  catch(e){toast(llCloudError(e))}
+}
+const llOldLogout=logout;
+logout=function(){if(llUser&&llCloudAuth)llCloudAuth.signOut().catch(console.error);llUser=null;llOldLogout();};
+// Add a small, genuine cloud status to the existing teacher dashboard.
+const llOldTeacher=teacher;
+teacher=function(){llOldTeacher();if(!isTeacher())return;
+  const main=document.querySelector('main');if(!main)return;
+  const toolbar=document.createElement('section');toolbar.className='card';toolbar.style.marginBottom='18px';
+  toolbar.innerHTML=`<div class="panel-title"><h2>Online woordenlijsten</h2><span class="micro muted">Firebase · ${llUser?'Verbonden':'Niet ingelogd'}</span></div><p class="micro muted">Nieuwe of bewerkte lijsten worden direct online gepubliceerd. Alleen jij kunt ze wijzigen. Leerlingen lezen gepubliceerde lijsten op hun Chromebook.</p><div class="row wrap"><button class="btn small" onclick="llCloudLoadOwn().then(()=>{render();toast('Online lijsten vernieuwd')}).catch(e=>toast(llCloudError(e)))">↻ Synchroniseren</button><button class="btn small" onclick="llMigrateLocal()">Bestaande lokale lijsten overzetten</button></div>`;
+  main.insertBefore(toolbar,main.firstChild.nextSibling);
+};
+async function llMigrateLocal(){
+  if(!llUser)return toast('Log eerst in.');
+  const raw=localStorage.getItem(KEY+'-voor-cloud');if(!raw)return toast('Geen eerdere lokale lijsten gevonden.');
+  let old;try{old=JSON.parse(raw)}catch(e){return toast('Lokale back-up is ongeldig.')}
+  const candidates=(old.lists||[]).filter(l=>!db.lists.some(a=>a.id===l.id));
+  if(!candidates.length)return toast('Geen nieuwe lokale lijsten gevonden.');
+  if(!confirm(candidates.length+' eerder gemaakte woordenlijsten publiceren vanuit deze browser? Controleer of ze geen persoonsgegevens bevatten.'))return;
+  for(const l of candidates){await llCloudWriteList(l);db.lists.push(l)}
+  save();render();toast(candidates.length+' lijsten online geplaatst.');
+}
+// The existing editor already saves all hints and moves image files. Upload after that finishes.
+const llOldSaveList=saveList;
+saveList=async function(e){
+  if(!llUser)return toast('Log eerst in via Firebase.');
+  await llOldSaveList(e);
+  if(view!=='teacher')return;
+  const saved=editingId?findList(editingId):db.lists[db.lists.length-1];
+  if(!saved)return;
+  try{
+    await moveDraftPhotos(saved.id,saved.words);
+    await llCloudWriteList(saved);
+    toast('Woordenlijst online opgeslagen en gepubliceerd.');
+  }catch(err){console.error(err);alert('De lijst is lokaal opgeslagen maar niet volledig gepubliceerd! '+llCloudError(err));}
+};
+const llOldDuplicate=duplicateList;
+duplicateList=function(lid){if(!llUser)return toast('Log eerst online in.');const before=new Set(db.lists.map(l=>l.id));llOldDuplicate(lid);const next=db.lists.find(l=>!before.has(l.id));if(next)llCloudWriteList(next).catch(e=>alert('Kopie niet online gepubliceerd: '+llCloudError(e)));};
+const llOldDelete=deleteList;
+deleteList=function(lid){if(!llUser)return toast('Log eerst online in.');const before=db.lists.some(l=>l.id===lid);llOldDelete(lid);if(before&&!db.lists.some(l=>l.id===lid))llCloudDeleteList(lid).catch(e=>alert('Lijst lokaal verwijderd, maar niet online: '+llCloudError(e)));};
+const llOldImport=importData;
+// Import remains local until the teacher explicitly migrates; no silent publication of sensitive data.
+// Published images are separated from list documents, avoiding Firestore's 1 MiB document limit.
+// Every pupil can read published lists; do not put names or personal notes in public list content.
+refreshPublishedLists=llLoadPublished;
+if(llCloudReady){
+  llCloudAuth.onAuthStateChanged(async u=>{
+    if(!u||llUser?.uid===u.uid)return;
+    llUser=u;
+    try{if(!localStorage.getItem(KEY+'-voor-cloud'))localStorage.setItem(KEY+'-voor-cloud',JSON.stringify(db));
+      await llCloudLoadOwn();auth={role:'teacher',firebaseUid:u.uid};view='teacher';render();
+    }catch(e){console.error('Herstel sessie:',e)}
+  });
+  llLoadPublished();
+}
 
 render();
 </script>
