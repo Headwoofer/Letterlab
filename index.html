@@ -186,7 +186,7 @@ function pictureSelector(containerId){const target=document.getElementById(conta
 function selectPicture(i,containerId){if(chosenPictures.length>=4||chosenPictures.includes(i))return;chosenPictures.push(i);const dots=document.getElementById('picture-pin');if(dots)dots.textContent='● '.repeat(chosenPictures.length)+'○ '.repeat(4-chosenPictures.length);document.querySelectorAll('#'+containerId+' .picture').forEach(b=>{if(Number(b.dataset.index)===i)b.classList.add('chosen')});if(chosenPictures.length===4){if(picturePurpose==='studentLogin')studentPictureLogin();else if(picturePurpose==='studentEdit')savePictureCode()}}
 function setupTeacher(){layout(`<section class="card login-box"><p class="eyebrow">Eerste keer</p><h1>Leerkrachtaccount instellen</h1><p>Maak een gebruikersnaam en wachtwoord. Bewaar deze zelf: in deze lokale proefversie is er geen online wachtwoordherstel.</p><form onsubmit="createTeacher(event)" class="stack"><label class="field">Gebruikersnaam<input id="teacher-user" required minlength="3" maxlength="30" autocomplete="username" placeholder="bijv. jufemma"></label><label class="field">Wachtwoord (minimaal 10 tekens)<input id="teacher-pass" type="password" required minlength="10" autocomplete="new-password"></label><label class="field">Herhaal wachtwoord<input id="teacher-pass2" type="password" required minlength="10" autocomplete="new-password"></label><button class="btn primary big" type="submit">Leerkrachtaccount maken</button></form><p class="auth-warning">Proefversie: gegevens en toegangscontrole staan lokaal op dit apparaat. Niet geschikt als beveiliging voor echte leerlinggegevens.</p></section>`)}
 async function createTeacher(e){e.preventDefault();const u=document.getElementById('teacher-user').value.trim().toLowerCase(),pw=document.getElementById('teacher-pass').value,again=document.getElementById('teacher-pass2').value;if(!usernameValid(u))return toast('Gebruik 3–30 tekens: letters, cijfers, punt, streepje of underscore.');if(pw.length<10||pw!==again)return toast('Wachtwoorden komen niet overeen of zijn te kort.');if(!crypto?.subtle)return toast('Open Letterlab via een beveiligde HTTPS-website.');db.teacherAuth={username:u,hash:await hashText('letterlab-teacher:'+u+':'+pw)};save();auth={role:'teacher'};view='teacher';render()}
-function studentLoginView(){chosenPictures=[];layout(`<section class="card login-box"><button class="btn ghost small" onclick="navigate('home')">← Terug</button><p class="eyebrow" style="margin-top:16px">Leerling</p><h1>Welkom terug!</h1><p>Typ je gebruikersnaam en kies daarna je vier plaatjes in de juiste volgorde.</p><label class="field">Gebruikersnaam<input id="student-user" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Jouw gebruikersnaam"></label><div id="student-pictures"></div><p class="micro muted">Kies vier verschillende plaatjes. Ze staan elke keer op een andere plek.</p><p id="auth-error" role="alert" style="color:var(--red)"></p><hr style="border:0;border-top:1px solid #d6ddd9;margin:25px 0"><h3>Oefenen met gedeelde woordenlijsten</h3><p class="micro muted">Op een andere Chromebook? Gebruik een eigen naam en bewaar je voortgang via 'Mijn gegevens exporteren'.</p><form onsubmit="startLocalPupil(event)" class="row wrap"><input id="local-pupil-name" aria-label="Mijn naam" maxlength="40" placeholder="Mijn naam" required style="flex:1;min-width:170px"><button class="btn primary" type="submit">Start met woordenlijsten</button></form><button class="btn small" type="button" onclick="importStudentAtLogin()" style="margin-top:10px">Mijn leerlingback-up laden</button></section>`);picturePurpose='studentLogin';pictureSelector('student-pictures')}
+function studentLoginView(){chosenPictures=[];layout(`<section class="card login-box"><button class="btn ghost small" onclick="navigate('home')">← Terug</button><p class="eyebrow" style="margin-top:16px">Leerling</p><h1>Welkom terug!</h1><p>Typ je gebruikersnaam en kies daarna je vier plaatjes in de juiste volgorde.</p><label class="field">Gebruikersnaam<input id="student-user" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Jouw gebruikersnaam"></label><div id="student-pictures"></div><p class="micro muted">Kies vier verschillende plaatjes. Ze staan elke keer op een andere plek.</p><p id="auth-error" role="alert" style="color:var(--red)"></p><hr style="border:0;border-top:1px solid #d6ddd9;margin:25px 0"><h3>Oefenen met gedeelde woordenlijsten</h3><p class="micro muted">Als gast oefenen zonder leerlingaccount? Je voortgang blijft dan alleen op dit apparaat. Exporteren en importeren blijft mogelijk.</p><form onsubmit="startLocalPupil(event)" class="row wrap"><input id="local-pupil-name" aria-label="Mijn naam" maxlength="40" placeholder="Mijn naam" required style="flex:1;min-width:170px"><button class="btn primary" type="submit">Start met woordenlijsten</button></form><button class="btn small" type="button" onclick="importStudentAtLogin()" style="margin-top:10px">Mijn leerlingback-up laden</button></section>`);picturePurpose='studentLogin';pictureSelector('student-pictures')}
 async function studentPictureLogin(){const u=document.getElementById('student-user')?.value||'';const person=studentByUsername(u);const value=chosenPictures.join('-');if(!person||!person.pictureCode||person.pictureCode!==value){document.getElementById('auth-error').textContent='Gebruikersnaam of plaatjesvolgorde klopt niet. Probeer opnieuw.';chosenPictures=[];pictureSelector('student-pictures');return}auth={role:'student',id:person.id};activeStudent=person.id;chosenPictures=[];view='student';render()}
 function teacherLoginView(){layout(`<section class="card login-box"><button class="btn ghost small" onclick="navigate('home')">← Terug</button><p class="eyebrow" style="margin-top:16px">Leerkracht</p><h1>Inloggen</h1><form class="stack" onsubmit="teacherLogin(event)"><label class="field">Gebruikersnaam<input id="login-user" required autocomplete="username"></label><label class="field">Wachtwoord<input id="login-pass" type="password" required autocomplete="current-password"></label><button class="btn primary big" type="submit">Inloggen</button></form><button type="button" class="btn ghost small" style="margin-top:14px" onclick="recoverTeacherCredentialsLocal()">Gebruikersnaam of wachtwoord vergeten?</button></section>`)}
 async function teacherLogin(e){e.preventDefault();const u=document.getElementById('login-user').value.trim().toLowerCase(),pw=document.getElementById('login-pass').value;if(u!==db.teacherAuth.username||await hashText('letterlab-teacher:'+u+':'+pw)!==db.teacherAuth.hash)return toast('Gebruikersnaam of wachtwoord is niet goed.');auth={role:'teacher'};view='teacher';render()}
@@ -255,7 +255,7 @@ function findStudent(id){return db.students.find(s=>s.id===id)}
 function findList(id){return (isStudent()?publishedLists.find(l=>l.id===id):null)||db.lists.find(l=>l.id===id)||publishedLists.find(l=>l.id===id)}
 function app(){return document.getElementById('app')}
 function header(){return `<header class="top"><div class="brand" role="button" tabindex="0" onclick="navigate('${isTeacher()?'teacher':isStudent()?'student':'home'}')"><span class="brand-kicker">KEERPUNT</span><span class="brand-name"><span style="color:var(--red);margin-right:5px">*</span>Letterlab</span></div><nav class="top-actions">${auth?`<span class="pill">${isTeacher()?'Leerkracht':esc(findStudent(activeStudent)?.name||'Leerling')}</span><button class="chip" onclick="logout()">Uitloggen</button>`:`<button class="chip" onclick="navigate('home')">Start</button>`}</nav></header>`}
-function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 2.0 — proefversie<br><span>Leerlingvoortgang op dit apparaat · Maak regelmatig een reservekopie · Leerkrachtlijsten via Firebase</span></div></div>`}
+function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 2.1 — proefversie<br><span>Bewaar regelmatig een reservekopie · Online voortgang voor gekoppelde leerlingen via Firebase</span></div></div>`}
 function navigate(page,arg){if(session&&['practice','dictation'].includes(view)&&page!=='result'){if(!confirm('Oefening verlaten? De huidige ronde wordt niet tussentijds opgeslagen.'))return}session=null;view=page;if(arg!==undefined)activeStudent=arg;render()}
 function render(){document.getElementById('modal-root').innerHTML='';if(!window.letterlabCloudEnabled&&!db.teacherAuth&&(view==='login-teacher'||view==='setup')){view='setup';setupTeacher();return}if(!accessAllowed()){view=auth?.role==='teacher'?'teacher':auth?.role==='student'?'student':'home'}if(view==='home')home();else if(view==='login-teacher')teacherLoginView();else if(view==='login-student')studentLoginView();else if(view==='teacher')teacher();else if(view==='student')studentHome();else if(view==='edit')editList();else if(view==='reports')reports();else if(view==='practice')renderPractice();else if(view==='dictation')renderDictation();else if(view==='result')renderResult();else if(view==='avatar')editAvatar()}
 function home(){layout(`<section class="home-intro"><p class="eyebrow">KEERPUNT · SPELLING</p><h1>Letterlab</h1><p>Oefen je woorden in twee rondes. Ontdek wat je steeds beter kunt en maak daarna je eigen toets.</p></section><div class="grid two home-choices"><article class="card home-option"><span class="option-number">01 / LEERLING</span><h2>Ik ga oefenen</h2><p>Bekijk je woordenlijsten, oefen en volg je ontwikkeling.</p><button class="btn primary" onclick="navigate('login-student')">Inloggen als leerling →</button></article><article class="card home-option"><span class="option-number">02 / LEERKRACHT</span><h2>Woordenlijsten beheren</h2><p>Maak woordenlijsten, voeg afbeeldingen toe en bewaar een back-up.</p><button class="btn" onclick="navigate('login-teacher')">Inloggen als leerkracht →</button></article></div>`) }
@@ -700,7 +700,7 @@ teacher=function(){llOldTeacher();if(!isTeacher())return;
   const main=document.querySelector('main');if(!main)return;
   const toolbar=document.createElement('section');toolbar.className='card';toolbar.style.marginBottom='18px';
   toolbar.innerHTML=`<div class="panel-title"><h2>Online woordenlijsten</h2><span class="micro muted">Firebase · ${llUser?'Verbonden':'Niet ingelogd'}</span></div><p class="micro muted">Nieuwe of bewerkte lijsten worden direct online gepubliceerd. Alleen jij kunt ze wijzigen. Leerlingen lezen gepubliceerde lijsten op hun Chromebook.</p><div class="row wrap"><button class="btn small" onclick="llCloudLoadOwn().then(()=>{render();toast('Online lijsten vernieuwd')}).catch(e=>toast(llCloudError(e)))">↻ Synchroniseren</button><button class="btn small" onclick="llMigrateLocal()">Bestaande lokale lijsten overzetten</button></div>`;
-  toolbar.insertAdjacentHTML('beforeend', `<div class="row wrap" style="margin-top:10px"><button class="btn small" onclick="llCloudSyncPendingStudents().then(()=>llCloudLoadStudents()).then(()=>{render();toast('Online leerlingen vernieuwd')}).catch(e=>alert(llCloudError(e)))">↻ Leerlingen ophalen</button><button class="btn small" onclick="llMigrateStudents()">Lokale leerlingen overzetten</button></div><p class="micro muted">Leerlingen worden alleen voor jouw leerkrachtaccount online bewaard. Hun toetsresultaten en voortgang blijven voorlopig lokaal. Leerlingen loggen op een nieuw apparaat in met hun eigen toegangscode en vier plaatjes. De leerkracht kan een code tonen of vernieuwen.</p>`);
+  toolbar.insertAdjacentHTML('beforeend', `<div class="row wrap" style="margin-top:10px"><button class="btn small" onclick="llCloudSyncPendingStudents().then(()=>llCloudLoadStudents()).then(()=>{render();toast('Online leerlingen vernieuwd')}).catch(e=>alert(llCloudError(e)))">↻ Leerlingen ophalen</button><button class="btn small" onclick="llMigrateStudents()">Lokale leerlingen overzetten</button></div><p class="micro muted">Leerlingen worden alleen voor jouw leerkrachtaccount online bewaard. Hun toetsresultaten en voortgang blijven voorlopig lokaal. Op een nieuwe Chromebook vraagt de leerling een 6-cijferig koppelnummer aan. Jij bevestigt de koppeling in Letterlab. Vier plaatjes blijven de herkenbare leerlinginlog.</p>`);
   main.insertBefore(toolbar,main.firstChild.nextSibling);
 };
 async function llMigrateLocal(){
@@ -831,7 +831,7 @@ async function llMigrateStudents(){
 }
 
 
-// Letterlab 2.0: Firebase anonymous student sessions with 128-bit bearer enrollment codes.
+// Letterlab 2.1: Firebase anonymous student sessions with 128-bit bearer enrollment codes.
 // A code is deliberately required on a *new* browser. Four images alone are too weak
 // to protect online student records. The actual student records are NOT public.
 let llPupilSession=null;
@@ -925,8 +925,8 @@ teacher=function(){
     const row=Array.from(studentPanel.querySelectorAll('.list-row')).find(el=>el.querySelector('strong')?.textContent===s.name);
     if(!row||row.querySelector('.ll-pupil-code'))continue;
     const b=document.createElement('button');b.type='button';b.className='btn small ll-pupil-code';
-    b.textContent=s.enrollmentToken?'Toegangscode':'Online toegang activeren';
-    b.onclick=()=>llActivatePupil(s.id);
+    b.textContent=s.enrollmentToken?'Toegang herstellen':'Online toegang activeren';
+    b.onclick=()=>llActivatePupil(s.id,!!s.enrollmentToken);
     (row.querySelector('.actions')||row).appendChild(b);
   }
 };
@@ -937,7 +937,7 @@ studentLoginView=function(){
   const picture=document.getElementById('student-pictures');
   if(!picture)return;
   const field=document.createElement('label');field.className='field';field.style.marginTop='18px';
-  field.innerHTML='<span>Toegangscode van je leerkracht (alleen op een nieuw apparaat)</span><input id="ll-pupil-token" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="Persoonlijke toegangscode"><span class="micro muted">Je vier plaatjes blijven hetzelfde. Op deze Chromebook hoef je de lange code maar één keer in te vullen.</span>';
+  field.innerHTML='<span>Nieuwe Chromebook?</span><p class="micro muted">Kies je vier plaatjes. Je krijgt een koppelnummer van 6 cijfers. Je leerkracht bevestigt daarna je toegang.</p>';
   picture.parentNode.insertBefore(field,picture);
 };
 
@@ -1112,6 +1112,144 @@ logout=function(){
     auth=null;activeStudent=null;session=null;view='home';render();return;
   }
   llOriginalLogoutV2();
+};
+
+
+// 2.1 — Zescijferig koppelnummer, ALLEEN met expliciete bevestiging door leerkracht.
+// Dit nummer is GEEN geheim toegangsbewijs. De unieke anonieme Firebase UID wordt gekoppeld
+// aan een bestaande leerling door een ingelogde leerkracht. Geen backend-claim over rate limits.
+const llPairCollection = ()=>llFirestore.collection('pairingRequests');
+let llPendingPair = null;
+function llSixDigitPairCode(){
+  const a=new Uint32Array(1); crypto.getRandomValues(a);
+  return String(a[0]%1000000).padStart(6,'0');
+}
+function llPairHtml(code){
+  return `<div style="margin-top:20px;padding:18px;border:1px solid #cad4d0;border-radius:12px;background:#f8faf8" id="ll-pair-panel"><p class="eyebrow">NIEUWE CHROMEBOOK</p><p>Laat je leerkracht dit nummer zien:</p><div style="font:700 clamp(28px,6vw,46px) Inter, sans-serif;letter-spacing:.18em;margin:12px 0">${esc(code.slice(0,3))} ${esc(code.slice(3))}</div><p class="micro muted">Het nummer is 10 minuten geldig. Je leerkracht kiest jouw leerlingprofiel en geeft toestemming. Alleen dit nummer geeft niemand toegang.</p><button class="btn primary" type="button" onclick="llCheckPairApproval()">Leerkracht heeft gekoppeld · Verder</button><button class="btn small" type="button" onclick="llCancelPair()">Annuleren</button><p id="ll-pair-status" role="status" class="micro muted" style="margin-top:8px"></p></div>`;
+}
+async function llCancelPair(){
+  if(llPendingPair){try{await llPairCollection().doc(llPendingPair.uid).delete();}catch(e){console.warn(e)}}
+  llPendingPair=null;chosenPictures=[];studentLoginView();
+}
+async function llCreatePairRequest(username,pictures){
+  if(!llCloudReady)throw Error('Firebase is niet beschikbaar.');
+  if(llCloudAuth.currentUser&&!llCloudAuth.currentUser.isAnonymous)
+    throw Error('Log eerst uit als leerkracht.');
+  const user=llCloudAuth.currentUser?.isAnonymous?llCloudAuth.currentUser:(await llCloudAuth.signInAnonymously()).user;
+  const code=llSixDigitPairCode();
+  const ref=llPairCollection().doc(user.uid);
+  const earlier=await ref.get();
+  if(earlier.exists)await ref.delete(); // Oude aanvraag op deze browser opnieuw beginnen.
+  await ref.set({code,status:'pending',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  llPendingPair={uid:user.uid,code,username,pictures};
+  const holder=document.getElementById('ll-pair-holder');
+  if(holder)holder.innerHTML=llPairHtml(code);
+}
+async function llCheckPairApproval(){
+  const pending=llPendingPair;
+  if(!pending)return;
+  const status=document.getElementById('ll-pair-status');
+  try{
+    const request=await llPairCollection().doc(pending.uid).get();
+    if(!request.exists)throw Error('Koppelaanvraag verlopen. Vraag een nieuw nummer aan.');
+    const data=request.data();
+    const created=data.createdAt?.toMillis?.()||0;
+    if(!created||Date.now()-created>10*60*1000)throw Error('Het koppelnummer is verlopen. Vraag opnieuw toegang aan.');
+    if(data.status!=='approved'){
+      if(status)status.textContent='Nog niet goedgekeurd. Laat je leerkracht het nummer koppelen.';
+      return;
+    }
+    const session=await llStudentSessionDoc(pending.uid).get();
+    if(!session.exists)throw Error('De koppeling is nog niet afgerond. Probeer opnieuw.');
+    const {ownerId,studentId,token}=session.data();
+    const st=await llLoadPupilCloudState(ownerId,studentId);
+    if(st.username?.toLowerCase()!==pending.username||st.pictureCode!==pending.pictures)
+      throw Error('Gebruikersnaam of plaatjesvolgorde klopt niet. Vraag je leerkracht om hulp.');
+    llPendingPair=null;
+    await llEnterPupilSession(llCloudAuth.currentUser,ownerId,studentId,token);
+  }catch(e){if(status)status.textContent=llCloudError(e);}
+}
+// Nieuw apparaat: wacht op goedkeuring. Op een eerder gekoppelde Chromebook
+// blijven voornaam/gebruikersnaam en vier plaatjes voldoende om opnieuw te openen.
+studentPictureLogin=async function(){
+  if(llPupilLoginInProgress)return;
+  llPupilLoginInProgress=true;
+  const username=(document.getElementById('student-user')?.value||'').trim().toLowerCase();
+  const pictures=chosenPictures.join('-');
+  const error=document.getElementById('auth-error');
+  try{
+    if(!username||chosenPictures.length!==4)throw Error('Vul je gebruikersnaam in en kies vier plaatjes.');
+    if(llPupilSession&&llCloudAuth.currentUser?.uid===llPupilSession.uid){
+      const st=findStudent(llPupilSession.studentId);
+      if(st?.username!==username||st.pictureCode!==pictures)throw Error('Gebruikersnaam of plaatjesvolgorde klopt niet.');
+      await llEnterPupilSession(llCloudAuth.currentUser,llPupilSession.ownerId,llPupilSession.studentId,llPupilSession.token);
+      return;
+    }
+    await llCreatePairRequest(username,pictures);
+    if(error)error.textContent='';
+  }catch(e){if(error)error.textContent=llCloudError(e);chosenPictures=[];pictureSelector('student-pictures');}
+  finally{llPupilLoginInProgress=false;}
+};
+// Plaats koppelnummer onder de plaatjes en niet bij een wachtwoordveld.
+const llPairOriginalLoginView=studentLoginView;
+studentLoginView=function(){
+  llPairOriginalLoginView();
+  const target=document.getElementById('auth-error');
+  if(target)target.insertAdjacentHTML('afterend','<div id="ll-pair-holder"></div>');
+};
+
+// De technische geheime token blijft uitsluitend in Firebase en wordt niet getoond aan kinderen.
+llShowPupilCode=function(sid){
+  if(!isTeacher())return;
+  const st=findStudent(sid);if(!st)return;
+  document.getElementById('modal-root').innerHTML=`<div class="modal-cover"><div class="modal"><h2>Toegang voor ${esc(st.name)}</h2><p>Toegang is geactiveerd. Laat de leerling op de eigen Chromebook een koppelnummer van zes cijfers aanvragen. Vul dit nummer in bij <strong>Chromebook koppelen</strong> en keur de koppeling goed.</p><p class="micro muted">Bij toegang herstellen worden eerdere gekoppelde apparaten afgemeld; oefenresultaten blijven bewaard.</p><div class="row wrap"><button class="btn primary" type="button" onclick="document.getElementById('modal-root').innerHTML=''">Sluiten</button></div></div></div>`;
+};
+
+// De leerkracht voert de 6 cijfers van de leerling in en wijst een bestaand profiel toe.
+async function llEnsureStrongEnrollment(st){
+  if(st.enrollmentToken){
+    const ref=llEnrollmentDoc(st.enrollmentToken);
+    if(!(await ref.get()).exists)await ref.set({ownerId:llUser.uid,studentId:st.id,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    return st.enrollmentToken;
+  }
+  const token=llRandomToken();
+  st.enrollmentToken=token;
+  await llCloudSaveStudent(st);
+  await llEnrollmentDoc(token).set({ownerId:llUser.uid,studentId:st.id,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  save();return token;
+}
+async function llApprovePair(){
+  if(!isTeacher()||!llUser)return toast('Log eerst in als leerkracht.');
+  const code=(document.getElementById('ll-approve-code')?.value||'').replace(/\D/g,'');
+  const sid=document.getElementById('ll-approve-student')?.value;
+  const msg=document.getElementById('ll-approve-feedback');
+  if(!/^\d{6}$/.test(code)||!sid){if(msg)msg.textContent='Vul zes cijfers in en kies een leerling.';return;}
+  const st=findStudent(sid);
+  if(!st?.pictureCode){if(msg)msg.textContent='Stel eerst de vier plaatjes voor deze leerling in.';return;}
+  try{
+    const snap=await llPairCollection().where('code','==',code).limit(10).get();
+    const now=Date.now();
+    const matches=snap.docs.filter(d=>d.data().status==='pending'&&
+      d.data().createdAt?.toMillis?.()&&now-d.data().createdAt.toMillis()<10*60*1000);
+    if(matches.length!==1)throw Error(matches.length?'Meerdere actieve aanvragen met dit nummer. Laat de leerling opnieuw aanvragen.':'Geen actieve aanvraag met dit nummer. Controleer het nummer of vraag een nieuw nummer aan.');
+    const request=matches[0];
+    if(!confirm(`Koppel de Chromebook met nummer ${code.slice(0,3)} ${code.slice(3)} aan ${st.name}?`))return;
+    const token=await llEnsureStrongEnrollment(st);
+    // De leerling kan de gegevens pas openen als de leerkracht dit document vastlegt.
+    await llStudentSessionDoc(request.id).set({ownerId:llUser.uid,studentId:st.id,token});
+    await request.ref.update({status:'approved',approvedOwnerId:llUser.uid,approvedStudentId:st.id});
+    if(msg)msg.textContent='Koppeling goedgekeurd. De leerling kan op Verder klikken.';
+  }catch(e){if(msg)msg.textContent=llCloudError(e)}
+}
+const llPairOriginalTeacher=teacher;
+teacher=function(){
+  llPairOriginalTeacher();
+  if(!isTeacher()||!llUser)return;
+  const main=document.querySelector('main');if(!main)return;
+  const pane=document.createElement('section');pane.className='card';pane.style.marginBottom='16px';
+  pane.innerHTML=`<div class="panel-title"><h2>Chromebook koppelen</h2></div><p class="micro muted">De leerling ziet op de nieuwe Chromebook zes cijfers. Vul die hier in en kies de juiste leerling. Zonder jouw goedkeuring krijgt niemand toegang.</p><div class="row wrap"><label class="field" style="flex:1;min-width:170px">Koppelnummer<input id="ll-approve-code" type="text" inputmode="numeric" maxlength="7" placeholder="123 456" autocomplete="off"></label><label class="field" style="flex:2;min-width:170px">Leerling<select id="ll-approve-student"><option value="">Kies leerling</option>${db.students.filter(s=>s.id&&s.name).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.username)})</option>`).join('')}</select></label></div><button class="btn primary" type="button" onclick="llApprovePair()">Koppeling goedkeuren</button><p id="ll-approve-feedback" role="status" class="micro muted"></p>`;
+  main.insertBefore(pane,main.firstChild.nextSibling);
 };
 
 render();

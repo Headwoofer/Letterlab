@@ -48,11 +48,40 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
       allow update: if false;
     }
+    match /pairingRequests/{pupilUid} {
+      function teacherAccount() {
+        return signedIn() && request.auth.token.firebase.sign_in_provider == 'password';
+      }
+      // Leerling ziet uitsluitend het verzoek van zijn eigen anonieme Firebase-UID.
+      // De zescijferige code bewijst GEEN identiteit: pas een goedkeuring door de
+      // leerkracht plus een studentSession verleent toegang tot leerlinggegevens.
+      allow get: if signedIn() && (request.auth.uid == pupilUid || teacherAccount());
+      allow list: if teacherAccount();
+      allow create: if signedIn() && request.auth.uid == pupilUid
+        && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && request.resource.data.keys().hasOnly(['code','status','createdAt'])
+        && request.resource.data.code is string
+        && request.resource.data.code.matches('[0-9]{6}')
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow update: if teacherAccount() && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status','approvedOwnerId','approvedStudentId'
+        ])
+        && request.resource.data.status == 'approved'
+        && request.resource.data.approvedOwnerId == request.auth.uid
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.uid)/students/$(request.resource.data.approvedStudentId))
+        && resource.data.createdAt > request.time - duration.value(10, 'm');
+      allow delete: if signedIn() && request.auth.uid == pupilUid;
+    }
     match /studentSessions/{sessionId} {
       allow get: if signedIn() && request.auth.uid == sessionId;
       allow list: if false;
       allow create, update: if signedIn()
-        && request.auth.uid == sessionId
+        && (request.auth.uid == sessionId ||
+            (isOwner(request.resource.data.ownerId)
+             && exists(/databases/$(database)/documents/pairingRequests/$(sessionId))
+             && get(/databases/$(database)/documents/pairingRequests/$(sessionId)).data.status == 'pending'))
         && request.resource.data.keys().hasOnly(['ownerId','studentId','token'])
         && request.resource.data.token is string
         && exists(/databases/$(database)/documents/enrollmentTokens/$(request.resource.data.token))
