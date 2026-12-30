@@ -255,7 +255,7 @@ function findStudent(id){return db.students.find(s=>s.id===id)}
 function findList(id){return (isStudent()?publishedLists.find(l=>l.id===id):null)||db.lists.find(l=>l.id===id)||publishedLists.find(l=>l.id===id)}
 function app(){return document.getElementById('app')}
 function header(){return `<header class="top"><div class="brand" role="button" tabindex="0" onclick="navigate('${isTeacher()?'teacher':isStudent()?'student':'home'}')"><span class="brand-kicker">KEERPUNT</span><span class="brand-name"><span style="color:var(--red);margin-right:5px">*</span>Letterlab</span></div><nav class="top-actions">${auth?`<span class="pill">${isTeacher()?'Leerkracht':esc(findStudent(activeStudent)?.name||'Leerling')}</span><button class="chip" onclick="logout()">Uitloggen</button>`:`<button class="chip" onclick="navigate('home')">Start</button>`}</nav></header>`}
-function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 1.9.1<br><span>Leerlingvoortgang op dit apparaat · Maak regelmatig een reservekopie · Leerkrachtlijsten via Firebase</span></div></div>`}
+function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 1.9.2<br><span>Leerlingvoortgang op dit apparaat · Maak regelmatig een reservekopie · Leerkrachtlijsten via Firebase</span></div></div>`}
 function navigate(page,arg){if(session&&['practice','dictation'].includes(view)&&page!=='result'){if(!confirm('Oefening verlaten? De huidige ronde wordt niet tussentijds opgeslagen.'))return}session=null;view=page;if(arg!==undefined)activeStudent=arg;render()}
 function render(){document.getElementById('modal-root').innerHTML='';if(!window.letterlabCloudEnabled&&!db.teacherAuth&&(view==='login-teacher'||view==='setup')){view='setup';setupTeacher();return}if(!accessAllowed()){view=auth?.role==='teacher'?'teacher':auth?.role==='student'?'student':'home'}if(view==='home')home();else if(view==='login-teacher')teacherLoginView();else if(view==='login-student')studentLoginView();else if(view==='teacher')teacher();else if(view==='student')studentHome();else if(view==='edit')editList();else if(view==='reports')reports();else if(view==='practice')renderPractice();else if(view==='dictation')renderDictation();else if(view==='result')renderResult();else if(view==='avatar')editAvatar()}
 function home(){layout(`<section class="home-intro"><p class="eyebrow">KEERPUNT · SPELLING</p><h1>Letterlab</h1><p>Oefen je woorden in twee rondes. Ontdek wat je steeds beter kunt en maak daarna je eigen toets.</p></section><div class="grid two home-choices"><article class="card home-option"><span class="option-number">01 / LEERLING</span><h2>Ik ga oefenen</h2><p>Bekijk je woordenlijsten, oefen en volg je ontwikkeling.</p><button class="btn primary" onclick="navigate('login-student')">Inloggen als leerling →</button></article><article class="card home-option"><span class="option-number">02 / LEERKRACHT</span><h2>Woordenlijsten beheren</h2><p>Maak woordenlijsten, voeg afbeeldingen toe en bewaar een back-up.</p><button class="btn" onclick="navigate('login-teacher')">Inloggen als leerkracht →</button></article></div>`) }
@@ -382,8 +382,39 @@ const draftHints={};
 function currentWordList(){return document.getElementById('list-words')?.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)||[]}
 function preparePhotoRows(){const c=document.getElementById('photo-rows');if(!c)return;const words=[...new Map(currentWordList().map(w=>[norm(w),w])).values()];const lid=editingId||'draft';c.innerHTML=words.map(w=>`<div class="sb-photo-row" data-word="${esc(w)}"><strong>${esc(w)}</strong><img alt="Voorbeeldafbeelding" data-photo-preview="${esc(lid+'::'+norm(w))}"><label class="ll-word-hint-field">Hulpzin / omschrijving<input type="text" class="ll-word-hint-input" maxlength="240" placeholder="Bijvoorbeeld: Duizend ... en granaten!" value="${esc((draftHints[norm(w)]??(editingId?findList(editingId)?.hints?.[norm(w)]:''))||'')}" oninput="draftHints[norm(this.closest('[data-word]').dataset.word)]=this.value"></label><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Afbeelding bij ${esc(w)}" onchange="chooseWordPhoto(this)"><button type="button" class="btn small" onclick="removeWordPhoto(this)">Verwijder afbeelding</button><span class="micro muted" data-status></span></div>`).join('')||'<span class="micro muted">Typ eerst je woorden en klik daarna op Toon woorden.</span>';c.querySelectorAll('img[data-photo-preview]').forEach(async el=>{const data=await photoGet(el.dataset.photoPreview);if(data){el.src=data;el.style.display='block'}else el.style.display='none'});
 }
+// Firestore photos are base64 text, which is larger than the original image file.
+// Re-encode an uploaded or previously saved photo until it fits in one document.
+async function fitFirestorePhoto(data, limit=400000){
+  if(typeof data!=='string'||!data.startsWith('data:image/'))throw Error('Geen geldige afbeelding.');
+  if(new Blob([data]).size<=limit)return data;
+  return new Promise((resolve,reject)=>{
+    const im=new Image();
+    im.onload=()=>{
+      try{
+        const sourceMax=Math.max(im.naturalWidth,im.naturalHeight);
+        let lastSize=Infinity;
+        for(const maxEdge of [640,560,480,400,320,256,192]){
+          const scale=Math.min(1,maxEdge/sourceMax);
+          const canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(im.naturalWidth*scale));
+          canvas.height=Math.max(1,Math.round(im.naturalHeight*scale));
+          canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);
+          for(const quality of [.78,.65,.52,.4]){
+            const value=canvas.toDataURL('image/webp',quality);
+            const size=new Blob([value]).size;
+            lastSize=size;
+            if(size<=limit){resolve(value);return;}
+          }
+        }
+        reject(Error('Deze afbeelding kan niet voldoende worden verkleind ('+Math.round(lastSize/1024)+' KB).'));
+      }catch(error){reject(error)}
+    };
+    im.onerror=()=>reject(Error('Afbeelding kan niet opnieuw worden verwerkt.'));
+    im.src=data;
+  });
+}
 function compressPhoto(file){return new Promise((resolve,reject)=>{if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type))return reject(Error('Kies een JPG, PNG, GIF of WebP.'));if(file.size>15*1024*1024)return reject(Error('Maximaal 15 MB per bronafbeelding.'));let url=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{let scale=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight));let cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*scale));cv.height=Math.max(1,Math.round(im.naturalHeight*scale));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let result=cv.toDataURL('image/webp',.78);URL.revokeObjectURL(url);resolve(result)}catch(e){URL.revokeObjectURL(url);reject(e)}};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Afbeelding kan niet worden geopend.'))};im.src=url})}
-async function chooseWordPhoto(input){const row=input.closest('[data-word]'),word=row.dataset.word,key=(editingId||'draft')+'::'+norm(word),stat=row.querySelector('[data-status]');if(!input.files[0])return;stat.textContent='Verkleinen…';try{const value=await compressPhoto(input.files[0]);await photoPut(key,value);stat.textContent='Afbeelding bewaard';const img=row.querySelector('img');img.src=value;img.style.display='block'}catch(e){stat.textContent=e.message;input.value=''}}
+async function chooseWordPhoto(input){const row=input.closest('[data-word]'),word=row.dataset.word,key=(editingId||'draft')+'::'+norm(word),stat=row.querySelector('[data-status]');if(!input.files[0])return;stat.textContent='Verkleinen…';try{const value=await fitFirestorePhoto(await compressPhoto(input.files[0]));await photoPut(key,value);stat.textContent='Afbeelding bewaard';const img=row.querySelector('img');img.src=value;img.style.display='block'}catch(e){stat.textContent=e.message;input.value=''}}
 async function removeWordPhoto(button){const row=button.closest('[data-word]'),key=(editingId||'draft')+'::'+norm(row.dataset.word);await photoDelete(key);const img=row.querySelector('img');img.removeAttribute('src');img.style.display='none';row.querySelector('[data-status]').textContent='Verwijderd'}
 async function clearDraftPhotos(){try{const p=await allPhotos();for(const key of Object.keys(p))if(key.startsWith('draft::'))await photoDelete(key)}catch(e){}}
 async function moveDraftPhotos(newId,words){for(const word of words){const key='draft::'+norm(word),image=await photoGet(key);if(image){await photoPut(newId+'::'+norm(word),image);await photoDelete(key)}}}
@@ -567,11 +598,13 @@ async function llCloudWriteList(l){
   const current=new Set(l.words.map(w=>llPhotoId(w)));
   for(const doc of existing.docs)if(!current.has(doc.id))await doc.ref.delete();
   for(const word of l.words){
-    const value=await photoGet(l.id+'::'+norm(word));
+    const key=l.id+'::'+norm(word);
+    const value=await photoGet(key);
     const ref=imageCollection.doc(llPhotoId(word));
     if(value){
-      if(new Blob([value]).size>650000)throw Error('Afbeelding bij '+word+' is te groot voor Firestore. Verklein deze verder.');
-      await ref.set({ownerId:llUser.uid,image:value});
+      const optimized=await fitFirestorePhoto(value);
+      if(optimized!==value)await photoPut(key,optimized);
+      await ref.set({ownerId:llUser.uid,image:optimized});
     }else{
       await ref.delete().catch(e=>{if(e.code!=='not-found')throw e});
     }
