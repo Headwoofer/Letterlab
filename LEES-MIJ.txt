@@ -1,27 +1,22 @@
-LETTERLAB 2.1 — KOPPELEN MET 6 CIJFERS (PROEF)
+LETTERLAB 2.3 — PROEFVERSIE, 30 DECEMBER 2026
 
-De bestaande woordenlijsten, foto's, leerkrachtaccounts en leerlingvoortgang worden niet gewist.
-De website blijft op GitHub Pages; Firebase blijft de online gegevensopslag.
+Wat is aangepast
+- Bij het afronden van een oefenronde wordt de voortgang eerst lokaal en in een duurzame synchronisatiewachtrij bewaard.
+- Letterlab wacht op de bevestiging van Firebase voordat die ronde als online bewaard geldt.
+- Een verouderde of lege cloudweergave mag een nieuwere lokale oefenstand niet automatisch terugzetten naar 0/10.
+- Oefenmomenten blijven onderdeel van de leerlinggroeilijn; toetsresultaten worden niet tot oefengroei omgerekend.
+- Leerlingdashboard: duidelijkere groeilijn, beheersing, eerder moeilijke woorden en woorden die nog geoefend moeten worden.
+- Leerkrachtdashboard: per woordenlijst inzicht in oefenontwikkeling per leerling en woorden die bij meerdere leerlingen fouten opleveren.
 
-WERKING
-1. Leerling opent Letterlab op een nieuwe Chromebook en kiest de bestaande gebruikersnaam en vier plaatjes.
-2. Letterlab toont zes cijfers. Dit is een *aanvraagnummer*, geen wachtwoord.
-3. Leerkracht logt op eigen apparaat in, opent 'Chromebook koppelen', voert de zes cijfers in, kiest de juiste leerling en keurt goed.
-4. Leerling drukt op 'Leerkracht heeft gekoppeld · Verder'. Daarna kan de leerling de bestaande voortgang openen.
-5. Op de vertrouwde Chromebook blijven gebruikersnaam en vier plaatjes voldoende. Een nieuwe Chromebook vereist nieuwe goedkeuring.
-6. 'Toegang herstellen' bij een leerling trekt het oude geheime verbindingstoken in, en daarmee oude gekoppelde sessies. Een nieuwe Chromebook moet daarna opnieuw worden goedgekeurd. Voortgang blijft behouden.
+Installatie
+1. Maak eerst een reservekopie van de bestaande index.html op GitHub en exporteer leerlinggegevens in de huidige werkende sessie.
+2. Vervang ALLEEN index.html in de hoofdmap van de GitHub-repository.
+3. Firestore Rules blijven ongewijzigd: gebruik de bestaande regels van Letterlab 2.1/2.2. GEEN Firebase-instellingen wijzigen.
+4. Test eerst met een fictieve leerling. Rond een oefenronde af, ga terug naar het dashboard en controleer de status online bewaard. Meld af en opnieuw aan. Controleer of zowel beheersing als groeilijn blijven staan.
+5. Log in als leerkracht, open Leerontwikkeling, kies de woordenlijst en klik eventueel op Vernieuwen.
 
-INSTALLATIE (alleen met testleerling, nog geen echte leerlinggegevens)
-1. Maak altijd eerst een volledige back-up van bestaande gegevens.
-2. Open Firebase > Firestore Database > Rules. Plaats ALLE inhoud van het bijgevoegde firestore.rules en klik Publish.
-3. Controleer Firebase Authentication > Sign-in method: 'Anonymous' is ingeschakeld, plus Email/Password voor leerkrachten.
-4. Vervang uitsluitend index.html in de hoofdmap van GitHub Pages.
-5. Test met een fictieve leerling en twee aparte browsers/apparaten. Controleer ook bestaande afbeeldingen en oefenresultaten.
-
-BEVEILIGING EN BEPERKINGEN
-- Het zescijferige nummer geeft op zichzelf geen toegang. De leerkracht moet de aanvraag expliciet accepteren.
-- Er is daarom geen automatische blokkering na vijf pogingen naar het zescijferige nummer: de leerkracht voert dit nummer in en het is geen geheim. Toegang herstellen (intrekken van gekoppelde sessies) is wel ingebouwd.
-- Het nummer vervalt na tien minuten volgens de Firebase-beveiligingsregel. Er wordt niet automatisch een verzoek op de server verwijderd; voor een nieuwe poging kan de leerling opnieuw een code aanvragen.
-- De leerkracht moet de juiste leerling selecteren. Dit mag niet automatisch op basis van alleen de voornaam.
-- De Firestore-regels en Firebase-aanmelding zijn niet live tegen jouw project getest. Gebruik vooralsnog geen echte leerlinggegevens.
-- Extra beveiligingsmaatregelen (servermatige limieten voor verzoeken, auditlogs, privacydocumentatie) zijn nodig voor breed gebruik in scholen.
+Belangrijk
+- Geen wijzigingen in het online gegevensschema of de persoonsgegevens. Alleen voornaam blijft uitgangspunt.
+- Voor reeds verloren/overschreven oefenresultaten kan dit bestand geen data uit het niets reconstrueren.
+- De JavaScript-syntaxis is gecontroleerd en de synchronisatiewachtrij is getest met gesimuleerde offline/online synchronisatie. De Firebase-database van de gebruiker en een volledige browserflow zijn NIET rechtstreeks getest.
+- Als de verbinding wegvalt, blijft de ronde in de browserwachtrij. Gebruik hetzelfde apparaat om later te synchroniseren. Wis de browsergegevens niet totdat online opslaan bevestigd is.

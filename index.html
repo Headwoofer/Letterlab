@@ -102,6 +102,22 @@ input[type=text],input[type=password],textarea,select{border:1px solid #d5dddd;b
 .ll-word-hint-field{display:flex;flex-direction:column;gap:6px;flex:1 1 270px;color:var(--ink);font-size:13px;font-weight:600;}
 .ll-word-hint-input{font:inherit;font-weight:400;min-width:0;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;}
 @media (max-width:600px){.sb-word-photo.loaded{width:min(270px,90%);height:180px;}}
+
+/* Letterlab 2.3 — restrained instructional dashboards */
+.ll-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #e8e5e0;border-bottom:1px solid #e8e5e0;margin:18px 0;padding:16px 0}
+.ll-insight-grid>div{padding:4px 15px;border-right:1px solid #e8e5e0;display:flex;flex-direction:column;gap:5px}
+.ll-insight-grid>div:first-child{padding-left:0}.ll-insight-grid>div:last-child{border:0}
+.ll-insight-grid strong{font:700 clamp(23px,3vw,34px)/1.1 Inter,system-ui;color:#283238}
+.ll-insight-grid span{color:#69777a;font-size:12px;line-height:1.5}
+.ll-insight-note{font-size:13px;margin:8px 0 0;color:#58696d}
+.ll-teacher-insights{margin:0 0 18px}.ll-teacher-insight-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.ll-report-select{max-width:400px;margin:10px 0 16px}.ll-report-rows{display:flex;flex-direction:column}
+.ll-report-row{display:grid;grid-template-columns:1.4fr 1fr 60px;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid #edeae6}
+.ll-report-row small{display:block;color:#69777a;margin-top:3px;font-size:12px}.ll-report-row>b{text-align:right;font-size:13px}
+.ll-report-lower{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:23px}
+.ll-word-alert{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid #edeae6;padding:11px 0;align-items:center;font-size:13px}
+.ll-word-alert>span{color:#69777a;font-size:12px;text-align:right}
+@media(max-width:680px){.ll-insight-grid{gap:4px}.ll-insight-grid>div{padding:3px 8px}.ll-insight-grid strong{font-size:22px}.ll-report-lower{grid-template-columns:1fr}.ll-report-row{grid-template-columns:1fr 100px 40px;gap:7px}.ll-word-alert{align-items:flex-start;flex-direction:column}}
 </style>
 
 <style>
@@ -122,6 +138,28 @@ h1{font-weight:680;letter-spacing:-.055em}.header h1{margin-top:5px}.card{border
 .ll-scoreboard{background:#2e4144;color:#fff;padding:25px;border-radius:10px;text-align:left;margin:12px 0 26px}.ll-scoreboard-top{display:flex;justify-content:space-between;border-bottom:1px solid #617375;padding-bottom:15px;font-size:11px;letter-spacing:.1em;color:#d4dfdf}.ll-score-main{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:20px 0}.ll-score-main>strong{font-size:clamp(62px,10vw,110px);font-weight:680;line-height:1;letter-spacing:-.08em;font-variant-numeric:tabular-nums}.ll-score-main strong small{font-size:25px;letter-spacing:-.03em;color:#adbec0}.ll-score-main>div{display:flex;flex-direction:column;align-items:end;gap:5px}.ll-score-main>div span{font-size:12px;color:#b9c9c9}.ll-score-main>div b{font-size:25px}.ll-score-meta{border-top:1px solid #617375;padding-top:15px;display:flex;gap:30px;font-size:12px}.ll-score-meta span b{margin-left:7px}
 .sb-scoreboard{display:none}.sb-word-photo{border-radius:7px}.sb-student-bar{border-radius:10px}
 @media(max-width:750px){.ll-student-header{display:block}.ll-header-actions{justify-content:flex-start;margin-top:18px}.ll-dashboard{padding:19px}.ll-metrics>div{padding:15px 9px}.ll-metrics>div:first-child{padding-left:0}.ll-metric-number{font-size:29px}.ll-metric-label{font-size:11px}.ll-trend{grid-template-columns:1fr}.ll-list-grid{grid-template-columns:1fr}.ll-dashboard-head h2{font-size:22px}.ll-scoreboard{padding:18px}.ll-score-meta{gap:15px;flex-wrap:wrap}}
+</style>
+
+<style>
+/* Letterlab 2.2: rustige, voorspelbare oefenindeling. */
+.exercise{max-width:900px}
+.exercise .ll-exercise-card{padding:28px 30px 32px}
+.exercise .ll-exercise-card>.word-stage{min-height:590px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:0}
+.exercise .ll-exercise-card .word-display{min-height:92px;margin:6px auto 16px;display:flex;align-items:center;justify-content:center}
+.exercise .ll-exercise-card .sb-word-photo{width:320px;max-width:100%;height:210px;object-fit:contain;display:block;margin:10px auto;background:#f7f6f3}
+.exercise .ll-exercise-card .sb-word-photo:not([src]){display:none}
+.exercise .ll-exercise-card .ll-word-description{margin:10px auto 8px;max-width:460px}
+.exercise .ll-exercise-card .typing{width:min(580px,100%);box-sizing:border-box}
+.exercise .ll-exercise-card .letter-slots{min-height:52px}
+.exercise .ll-exercise-card:has(.ll-short-feedback)>.word-stage{min-height:220px}
+.ll-live-progress{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:14px 0 0;padding:13px 15px;border:1px solid #e4e1dc;background:#fff;border-radius:7px;font-size:13px;color:#667277}
+.ll-live-progress strong{color:#283238;font-weight:650}
+.ll-pupil-speech{margin-top:12px;border-top:1px solid #e3e1dd;padding:12px 3px;color:#69747a;font-size:13px;text-align:left}
+.ll-pupil-speech summary{cursor:pointer;list-style-position:inside}
+.ll-speech-fields{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px;padding:13px 0 6px}
+.ll-speech-fields .field{font-size:12px}
+.ll-student-header #ll-back-to-start{align-self:flex-start;white-space:nowrap;margin-right:8px}
+@media(max-width:680px){.exercise .ll-exercise-card>.word-stage{min-height:550px}.exercise .ll-exercise-card{padding:20px 14px}.ll-speech-fields{grid-template-columns:1fr}.ll-live-progress{display:block}.ll-live-progress span{display:block;margin-top:3px}}
 </style>
 </head>
 <body>
@@ -255,10 +293,10 @@ function findStudent(id){return db.students.find(s=>s.id===id)}
 function findList(id){return (isStudent()?publishedLists.find(l=>l.id===id):null)||db.lists.find(l=>l.id===id)||publishedLists.find(l=>l.id===id)}
 function app(){return document.getElementById('app')}
 function header(){return `<header class="top"><div class="brand" role="button" tabindex="0" onclick="navigate('${isTeacher()?'teacher':isStudent()?'student':'home'}')"><span class="brand-kicker">KEERPUNT</span><span class="brand-name"><span style="color:var(--red);margin-right:5px">*</span>Letterlab</span></div><nav class="top-actions">${auth?`<span class="pill">${isTeacher()?'Leerkracht':esc(findStudent(activeStudent)?.name||'Leerling')}</span><button class="chip" onclick="logout()">Uitloggen</button>`:`<button class="chip" onclick="navigate('home')">Start</button>`}</nav></header>`}
-function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 2.1 — proefversie<br><span>Bewaar regelmatig een reservekopie · Online voortgang voor gekoppelde leerlingen via Firebase</span></div></div>`}
+function layout(content){app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Letterlab 2.3 — proefversie<br><span>Bewaar regelmatig een reservekopie · Online voortgang voor gekoppelde leerlingen via Firebase</span></div></div>`}
 function navigate(page,arg){if(session&&['practice','dictation'].includes(view)&&page!=='result'){if(!confirm('Oefening verlaten? De huidige ronde wordt niet tussentijds opgeslagen.'))return}session=null;view=page;if(arg!==undefined)activeStudent=arg;render()}
 function render(){document.getElementById('modal-root').innerHTML='';if(!window.letterlabCloudEnabled&&!db.teacherAuth&&(view==='login-teacher'||view==='setup')){view='setup';setupTeacher();return}if(!accessAllowed()){view=auth?.role==='teacher'?'teacher':auth?.role==='student'?'student':'home'}if(view==='home')home();else if(view==='login-teacher')teacherLoginView();else if(view==='login-student')studentLoginView();else if(view==='teacher')teacher();else if(view==='student')studentHome();else if(view==='edit')editList();else if(view==='reports')reports();else if(view==='practice')renderPractice();else if(view==='dictation')renderDictation();else if(view==='result')renderResult();else if(view==='avatar')editAvatar()}
-function home(){layout(`<section class="home-intro"><p class="eyebrow">KEERPUNT · SPELLING</p><h1>Letterlab</h1><p>Oefen je woorden in twee rondes. Ontdek wat je steeds beter kunt en maak daarna je eigen toets.</p></section><div class="grid two home-choices"><article class="card home-option"><span class="option-number">01 / LEERLING</span><h2>Ik ga oefenen</h2><p>Bekijk je woordenlijsten, oefen en volg je ontwikkeling.</p><button class="btn primary" onclick="navigate('login-student')">Inloggen als leerling →</button></article><article class="card home-option"><span class="option-number">02 / LEERKRACHT</span><h2>Woordenlijsten beheren</h2><p>Maak woordenlijsten, voeg afbeeldingen toe en bewaar een back-up.</p><button class="btn" onclick="navigate('login-teacher')">Inloggen als leerkracht →</button></article></div>`) }
+function home(){layout(`<section class="home-intro"><p class="eyebrow">Spelling oefenen</p><h1>Welkom bij Letterlab</h1><p>Oefen je woorden in twee rondes. Ontdek wat je steeds beter kunt en maak daarna je eigen toets.</p></section><div class="grid two home-choices"><article class="card home-option"><span class="option-number">01 / LEERLING</span><h2>Ik ga oefenen</h2><p>Bekijk je woordenlijsten, oefen en volg je ontwikkeling.</p><button class="btn primary" onclick="navigate('login-student')">Inloggen als leerling →</button></article><article class="card home-option"><span class="option-number">02 / LEERKRACHT</span><h2>Woordenlijsten beheren</h2><p>Maak woordenlijsten, voeg afbeeldingen toe en bewaar een back-up.</p><button class="btn" onclick="navigate('login-teacher')">Inloggen als leerkracht →</button></article></div>`) }
 function openStudent(sid){if(!(isTeacher()||auth?.role==='student'&&auth.id===sid))return logout();activeStudent=sid;view='student';render()}
 function studentHome(){if(!isStudent())return logout();const s=findStudent(activeStudent);if(!s)return logout();const lists=availableStudentLists(s.id);const allResults=db.results.filter(r=>r.studentId===s.id).slice().sort((a,b)=>a.date.localeCompare(b.date));const practiced=lists.reduce((n,l)=>n+l.words.length,0);const masteredCount=lists.reduce((n,l)=>n+l.words.filter(w=>(getProgress(s.id,l.id).history?.[norm(w)]?.clean||0)>=2).length,0);const improved=lists.reduce((n,l)=>n+l.words.filter(w=>{const h=getProgress(s.id,l.id).history?.[norm(w)];return h&&(h.mistakes||h.hints)&&(h.clean||0)>=2}).length,0);layout(`<div class="ll-student-header"><div><p class="eyebrow">Jouw Letterlab</p><h1>Hoi, ${esc(s.name)}.</h1><p>Bekijk wat je hebt geleerd en kies je volgende oefening.</p></div><div class="ll-header-actions"><button class="btn small" onclick="exportStudent()">↓ Mijn gegevens exporteren</button><button class="btn small" onclick="importStudent()">↑ Mijn gegevens laden</button></div></div><section class="ll-dashboard" aria-label="Mijn ontwikkeling"><div class="ll-dashboard-head"><div><p class="eyebrow">Jouw ontwikkeling</p><h2>Dit gaat steeds beter</h2></div></div><div class="ll-metrics"><div><span class="ll-metric-number">${masteredCount}<small> / ${practiced}</small></span><span class="ll-metric-label">woorden beheerst</span></div><div><span class="ll-metric-number">${improved}</span><span class="ll-metric-label">moeilijke woorden geleerd</span></div><div><span class="ll-metric-number">${allResults.length}</span><span class="ll-metric-label">toetsen gemaakt</span></div></div>${allResults.length?`<div class="ll-trend"><div class="ll-trend-label"><strong>Je laatste toetsresultaten</strong><small>Percentage goed (verschillende woordenlijsten mogelijk)</small></div><div class="ll-trend-bars">${allResults.slice(-8).map((r,i)=>`<div class="ll-trend-bar-wrap" title="${esc(r.listName)}: ${r.correct} van ${r.total}"><span class="ll-trend-score">${Math.round(100*r.correct/(r.total||1))}%</span><div class="ll-trend-bar" style="height:${Math.max(4,Math.round(100*r.correct/(r.total||1)))}%"></div><small>${i+1}</small></div>`).join('')}</div></div>`:`<div class="ll-trend-empty">Na je eerste toets zie je hier je resultaten.</div>`}</section><div class="ll-section-title"><h2>Jouw woordenlijsten</h2><span class="muted micro">${lists.length} ${lists.length===1?'lijst':'lijsten'}</span></div><div class="ll-list-grid">${lists.map(l=>{const p=getProgress(s.id,l.id),pct=percentage(p,l),done=mastered(p,l)&&p.round>=2;const learned=l.words.filter(w=>(p.history?.[norm(w)]?.clean||0)>=2).length;const quiz=comparableResults(s.id,l.id,l.words);const best=quiz.length?quiz.reduce((a,b)=>a.correct>=b.correct?a:b):null;const latest=quiz.at(-1);const difficult=l.words.filter(w=>{const h=p.history?.[norm(w)];return h&&(h.mistakes||h.hints)&&(h.clean||0)<2});return `<article class="card ll-list-card"><div class="row between"><span class="pill">${esc(l.level)}</span><span class="pill ${done?'good':''}">${done?'Klaar voor de toets':p.round<2?'Oefenronde '+(Math.min(2,p.round+1))+' van 2':learned+' van '+l.words.length+' beheerst'}</span></div><h3>${esc(l.name)}</h3><div class="ll-list-progress"><span><b>${learned}</b> van ${l.words.length} woorden beheerst</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><p class="ll-list-info">${p.round<2?`${p.round} van 2 oefenrondes afgerond`:`${p.round} oefenrondes gemaakt`}${difficult.length?' · '+difficult.length+' moeilijke '+(difficult.length===1?'woord':'woorden')+' extra oefenen':''}</p>${quiz.length?`<p class="ll-list-info">Toets: eerste ${quiz[0].correct}/${quiz[0].total} · laatste ${latest.correct}/${latest.total} · beste ${best.correct}/${best.total}</p>`:''}${difficult.length?`<details class="ll-difficult"><summary>Woorden die aandacht vragen</summary><p>${difficult.map(esc).join(' · ')}</p></details>`:''}<div class="row wrap ll-list-actions"><button class="btn primary" onclick="startPractice('${esc(l.id)}')">${done?'Extra oefenen':'Verder oefenen'} →</button><button class="btn" ${done?'':'disabled title="Eerst beide rondes en moeilijke woorden afronden"'} onclick="startDictation('${esc(l.id)}')">${done?'Toets starten':'Toets nog vergrendeld'}</button></div></article>`}).join('')||'<section class="card"><h3>Er staan nog geen woordenlijsten klaar</h3><p>Vraag je leerkracht om een woordenlijst toe te wijzen.</p></section>'}</div>`) }
 function teacher(){if(!isTeacher())return logout();let latest=db.results.slice(-4).reverse();layout(`<div class="header"><p class="eyebrow">Beheeromgeving · online woordenlijsten</p><h1>Leerkracht</h1><p>Maak lijsten, wijs ze toe en bekijk hoe het oefenen verloopt. Beheer de leerlingaccounts en woordenlijsten.</p><button class="btn small" onclick="changeTeacherCredentials()">Mijn gebruikersnaam / wachtwoord wijzigen</button></div><div class="grid" style="margin-bottom:22px"><div class="card"><span class="muted micro">Leerlingen</span><div class="stat">${db.students.length}</div></div><div class="card"><span class="muted micro">Woordenlijsten</span><div class="stat">${db.lists.length}</div></div><div class="card"><span class="muted micro">Toetsen</span><div class="stat">${db.results.length}</div></div></div><section class="card" style="margin-bottom:18px"><div class="panel-title"><h2 style="margin:0">Woordenlijsten</h2><button class="btn primary" onclick="newList()">+ Nieuwe lijst</button></div>${db.lists.map(l=>`<div class="list-row"><div><h3>${esc(l.name)}</h3><p>${esc(l.level)} · ${l.words.length} woorden · ${l.assigned.length} leerlingen</p></div><div class="actions"><button class="btn small" onclick="openEdit('${esc(l.id)}')">Bewerken</button><button class="btn small" onclick="duplicateList('${esc(l.id)}')">Kopieer</button><button class="btn small danger" onclick="deleteList('${esc(l.id)}')">Verwijder</button></div></div>`).join('')||'<p>Nog geen woordenlijsten.</p>'}</section><div class="grid two"><section class="card"><div class="panel-title"><h2 style="margin:0">Leerlingen</h2><button class="btn small" onclick="addStudent()">+ Leerling</button></div>${db.students.map(s=>`<div class="list-row"><div><strong>${esc(s.name)}</strong><p class="micro">${esc(s.username||"Nog geen gebruikersnaam")} · ${s.pictureCode?"4 plaatjes ingesteld":"Plaatjes nog instellen"}</p></div><div class="actions"><button class="btn small" onclick="renameStudent('${esc(s.id)}')">Naam</button><button class="btn small" onclick="editStudentAccount('${esc(s.id)}')">Inlog wijzigen</button><button class="btn small danger" onclick="deleteStudent('${esc(s.id)}')">×</button></div></div>`).join('')}</section><section class="card"><div class="panel-title"><h2 style="margin:0">Laatste toetsen</h2><button class="btn small" onclick="navigate('reports')">Alle resultaten</button></div>${latest.length?latest.map(r=>`<div class="list-row"><div><strong>${esc(r.studentName)}</strong><p>${esc(r.listName)} · ${esc(new Date(r.date).toLocaleDateString('nl-NL'))}</p></div><span class="pill ${r.correct===r.total?'good':''}">${r.correct}/${r.total}</span></div>`).join(''):'<p>Er zijn nog geen toetsen gemaakt.</p>'}</section></div><section class="card" style="margin-top:18px;margin-bottom:18px"><div class="panel-title"><h2 style="margin:0">🔊 Nederlandse uitspraak</h2><span class="pill">Gratis · zonder abonnement</span></div><p>Letterlab leest nieuwe woordenlijsten automatisch voor met een Nederlandse stem die beschikbaar is op dit apparaat. Kies hieronder de prettigste stem. Zie je alleen Xander en Ellen? Dan zijn dat op dit apparaat de stemmen die Edge op dit moment aan websites beschikbaar stelt; Letterlab kan geen extra systeemstemmen afdwingen.</p><div class="form-grid"><label class="field">Nederlandse stem<select id="voice-choice" onchange="setVoiceChoice(this.value)"><option value="auto">Automatisch beste Nederlandse stem</option></select></label><label class="field">Spreeksnelheid<select id="voice-rate" onchange="setVoiceRate(this.value)"><option value="0.75">Extra rustig</option><option value="0.9">Rustig</option><option value="1">Normaal</option><option value="1.1">Iets sneller</option></select></label></div><div class="row wrap" style="margin-top:16px"><button class="btn primary" onclick="testVoice()">▶ Test de uitspraak</button><button class="btn" onclick="refreshVoices(true)">↻ Stemmen opnieuw zoeken</button></div><div id="voice-status" class="notice" style="margin-top:14px" aria-live="polite">Nederlandse stemmen worden opgezocht… Klik op vernieuwen als er maar twee verschijnen.</div><p class="micro muted" style="margin-top:12px;margin-bottom:0">Let op: de stemkwaliteit hangt af van iPhone, iPad, Mac of computer. Als de browser geen Nederlandse stem heeft, kun je die via de apparaatinstellingen toevoegen. De spraakfunctie vereist een browser die tekst-naar-spraak ondersteunt; in een bestandsvoorvertoning werkt dit soms niet.</p></section><div class="row wrap" style="margin-top:22px"><button class="btn primary" onclick="exportPublishedLists()">↓ GitHub-publicatie downloaden</button><button class="btn" onclick="exportData()">↓ Woordenlijsten exporteren</button><button class="btn" onclick="importData()">↑ Woordenlijsten importeren</button><span class="micro muted" style="display:block;max-width:440px">Publiceer het gedownloade bestand als <code>data/woordenlijsten.json</code> in je GitHub-repository. Geen leerlinggegevens worden meegenomen.</span><button class="btn danger" onclick="resetAll()">Proefgegevens herstellen</button></div><p class="micro muted" style="margin-top:11px">Gebruik dit zonder echte gevoelige leerlinggegevens. De lokale inlogschermen zijn geen serverbeveiliging en bieden geen centrale opslag.</p>`);setTimeout(()=>refreshVoices(false),0);setTimeout(()=>refreshVoices(false),650);setTimeout(()=>refreshVoices(false),1800);setTimeout(teacherExtras,0)}
@@ -329,38 +367,54 @@ function encouragement(clean,at){
 function sessionMilestones(clean){
  return `<div class="milestones" aria-label="Oefenmijlpalen">${[2,5,10].map(n=>`<span class="milestone ${clean>=n?'earned':''}">${clean>=n?'★':'☆'} ${n} zelfstandig</span>`).join('')}</div>`;
 }
+function llPupilVoiceControls(){
+  const available=dutchVoices();
+  return `<details class="ll-pupil-speech"><summary>Stem en spreeksnelheid</summary><div class="ll-speech-fields"><label class="field">Nederlandse stem<select id="ll-pupil-voice" onchange="llPupilVoiceChange(this.value)"><option value="auto">Automatisch</option>${available.map(v=>`<option value="${esc(voiceId(v))}" ${voicePrefs.id===voiceId(v)?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><label class="field">Spreeksnelheid<select onchange="llPupilVoiceRate(this.value)"><option value="0.75" ${voicePrefs.rate===0.75?'selected':''}>Langzaam</option><option value="0.9" ${voicePrefs.rate!==0.75&&voicePrefs.rate!==1?'selected':''}>Rustig</option><option value="1" ${voicePrefs.rate===1?'selected':''}>Normaal</option></select></label><button class="btn small" type="button" onclick="speak('vandaag')">Test stem</button></div></details>`;
+}
+function llPupilVoiceChange(value){voicePrefs.id=value;saveVoicePrefs()}
+function llPupilVoiceRate(value){voicePrefs.rate=Number(value)||0.9;saveVoicePrefs()}
 function motivationalStart(p,l){let pct=percentage(p,l);return pct===0?'Vandaag zet je de eerste stap. Je kunt dit!':pct>=80?'Je bent dicht bij je oefendoel. Nog even doorzetten!':pct>=40?'Je bent al flink op weg. Pak je volgende woord!':'Elke goede poging brengt je verder.'}
 function startPractice(lid){if(!isStudent())return;const l=findList(lid),s=findStudent(activeStudent);if(!l||!s)return;let p=getProgress(s.id,l.id);let remaining=p.round<2?l.words.slice():l.words.filter(w=>(p.history[norm(w)]?.clean||0)<2);if(!remaining.length)remaining=l.words.slice();let order=remaining.slice().sort(()=>Math.random()-.5);session={type:'practice',lid,sid:s.id,words:order,index:0,phase:'look',mistakes:0,hints:0,trials:[],streak:0,shownSince:Date.now(),retryCount:{}};view='practice';renderPractice();speak(order[0])}
-function exerciseShell(inner,mode){let l=findList(session.lid),s=findStudent(session.sid),max=session.words.length,i=session.index;layout(`<div class="exercise"><div class="exercise-head"><button class="btn small ghost" onclick="exitExercise()">← Stoppen</button><span class="pill">${esc(s.name)} · ${esc(mode)}</span></div><div class="row between" style="margin-bottom:9px"><b>${esc(l.name)}</b><span class="progress-label">Woord ${i+1} van ${max}</span></div><div class="bar" style="margin-bottom:22px"><i style="width:${i/max*100}%"></i></div><section class="card">${inner}</section></div>`)}
+function llPracticeProgress(){
+ if(!session||session.type!=='practice')return '';
+ const list=findList(session.lid),saved=getProgress(session.sid,session.lid),remaining=Math.max(0,session.words.length-session.index-1);
+ const successful=session.trials.filter(t=>t.clean).length;
+ const total=session.words.length;
+ const alreadyMastered=list.words.filter(w=>(saved.history?.[norm(w)]?.clean||0)>=2).length;
+ const round= Math.max(1,Math.min(2,(saved.round||0)+1));
+ return `<div class="ll-live-progress" aria-label="Voortgang tijdens oefenen"><strong>Oefenronde ${round} van 2</strong><span>${successful} goed in deze ronde · ${remaining} ${remaining===1?'woord':'woorden'} hierna · ${alreadyMastered}/${list.words.length} beheerst</span></div>`;
+}
+function exerciseShell(inner,mode){let l=findList(session.lid),s=findStudent(session.sid),max=session.words.length,i=session.index;layout(`<div class="exercise"><div class="exercise-head"><button class="btn small ghost" onclick="exitExercise()">← Stoppen</button><span class="pill">${esc(s.name)} · ${esc(mode)}</span></div><div class="row between" style="margin-bottom:9px"><b>${esc(l.name)}</b><span class="progress-label">Woord ${i+1} van ${max}</span></div><div class="bar" style="margin-bottom:22px"><i style="width:${i/max*100}%"></i></div><section class="card ll-exercise-card">${inner}</section>${llPracticeProgress()}${llPupilVoiceControls()}</div>`)}
 function exitExercise(){navigate('student')}
 function renderPractice(){if(!session||session.type!=='practice')return;let w=session.words[session.index];if(!w)return finishPractice();if(session.phase==='look'){exerciseShell(`<p class="eyebrow">Stap 1 · Kijk en luister</p><p class="instruction">Onthoud hoe je dit schrijft</p><div class="word-stage"><div class="word-display">${esc(w)}</div>${wordPhoto(w)}${wordHint(w)}<button class="listen" onclick="speakCurrent()" aria-label="Luister opnieuw">🔊</button></div><button class="btn primary big" onclick="hideWord()" style="margin-top:19px">Ik heb goed gekeken →</button>`,'Oefenen')}
 else if(session.phase==='type'){exerciseShell(`<p class="eyebrow">Stap 2 · Schrijf het woord</p><p class="instruction">Wat hoorde je?</p><div class="word-stage"><button class="listen" onclick="speakCurrent()" aria-label="Luister naar het woord">🔊</button>${wordPhoto(w)}${wordHint(w)}<label for="practice-input" class="micro muted" style="margin-top:15px">Elk sterretje (*) geeft de plaats van een letter aan.</label>${letterPlaces(w)}<input id="practice-input" class="typing" type="text" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Typ het gehoorde woord" oninput="practiceInput(this)" onkeydown="practiceKey(event)"><div class="helper"><p class="hint" id="practice-hint" role="status" aria-live="polite">Een verkeerde letter wordt direct tegengehouden.</p></div><button id="gentle-sound-toggle" class="btn small ghost gentle-feedback" type="button" aria-pressed="${gentleSoundEnabled}" onclick="toggleGentleSound()">${gentleSoundEnabled?'🔉 Zacht signaal aan':'🔇 Signaal uit'}</button></div><div class="row wrap" style="justify-content:center"><button class="btn" onclick="showHint()">💡 Laat het woord even zien</button><button class="btn ghost" onclick="speakCurrent()">🔁 Nog eens luisteren</button></div>`,'Oefenen');document.getElementById('practice-input')?.focus()}
-else if(session.phase==='done'){exerciseShell(`<p class="eyebrow">Goed gedaan</p><div class="word-stage"><div class="word-display correct" style="margin:16px">✓ ${esc(w)}</div></div><p class="ll-short-feedback">${session.mistakes===0&&session.hints===0?'In één keer goed.':'Dit woord komt straks nog eens terug.'}</p><button class="btn primary big" onclick="nextPractice()">${session.index+1===session.words.length?'Ronde afronden':'Volgende woord →'}</button>`,'Oefenen')}
+else if(session.phase==='done'){exerciseShell(`<p class="eyebrow">Goed gedaan</p><div class="word-stage"><div class="word-display correct" style="margin:16px">✓ ${esc(w)}</div></div><p class="ll-short-feedback">${session.mistakes===0&&session.hints===0?'In één keer goed.':'Dit woord komt straks nog eens terug.'}</p><button id="ll-next-practice" class="btn primary big" onclick="nextPractice()">${session.index+1===session.words.length?'Ronde afronden':'Volgende woord →'}</button>`,'Oefenen')}
 }
 function hideWord(){session.phase='type';session.mistakes=0;session.hints=0;renderPractice()}
-function practiceKey(e){if(e.key==='Enter')e.preventDefault()}
+function practiceKey(e){if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();if(!session||session.type!=='practice')return;if(session.phase==='done')nextPractice();else if(session.phase==='look')hideWord();}
+document.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.repeat||e.isComposing||e.target?.closest('input,textarea,select,button,[contenteditable=true]'))return;if(view!=='practice'||session?.type!=='practice')return;if(session.phase==='done'){e.preventDefault();nextPractice()}else if(session.phase==='look'){e.preventDefault();hideWord()}});
 function practiceInput(el){
  if(!session||session.phase!=='type'||el.isComposing)return;
- const w=session.words[session.index],val=el.value.normalize('NFC'),expected=w.toLocaleLowerCase('nl-NL');
+ const w=session.words[session.index].normalize('NFC'),val=el.value.normalize('NFC'),expected=w;
  let ok='',rejected=0;
- for(const ch of [...val]){const candidate=ok+ch;if(expected.startsWith(candidate.toLocaleLowerCase('nl-NL')))ok=candidate;else rejected++}
+ for(const ch of [...val]){const candidate=ok+ch;if(expected.startsWith(candidate))ok=candidate;else rejected++}
  if(rejected){
    session.mistakes+=rejected;el.value=ok;gentleErrorSound();
    const msg=document.getElementById('practice-hint');
-   if(msg)msg.textContent='Probeer rustig een andere letter. Je kunt verder!';
+   if(msg)msg.textContent='Let ook op hoofdletters en kleine letters.';
  }else{
    const msg=document.getElementById('practice-hint');
    if(msg)msg.textContent='Goed bezig. Kijk naar de letterplaatsen.';
  }
  updateLetterPlaces(w,ok);
- if(norm(ok)===norm(w)){session.phase='done';renderPractice()}
+ if(ok===w){session.phase='done';renderPractice();document.getElementById('ll-next-practice')?.focus()}
 }
 function showHint(){if(!session||session.phase!=='type')return;session.hints++;let w=session.words[session.index];let el=document.getElementById('practice-hint');if(el){el.innerHTML=`Kijk nog eens: <strong style="color:var(--green)">${esc(w)}</strong>`;setTimeout(()=>{if(session&&session.phase==='type'&&document.getElementById('practice-hint')===el)el.textContent='Nu zelf verder typen.'},2500)}}
 function nextPractice(){let w=session.words[session.index];const clean=session.mistakes===0&&session.hints===0;session.trials.push({word:w,mistakes:session.mistakes,hints:session.hints,clean});if(!clean){const k=norm(w);session.retryCount[k]=(session.retryCount[k]||0)+1;session.words.push(w)}session.index++;if(session.index>=session.words.length)return finishPractice();session.phase='look';session.mistakes=0;session.hints=0;renderPractice();speak(session.words[session.index])}
 function finishPractice(){if(!isStudent())return;let p=getProgress(session.sid,session.lid);for(let t of session.trials){let k=norm(t.word),h=p.history[k]||{clean:0,attempts:0,mistakes:0,hints:0};h.attempts++;h.mistakes+=t.mistakes;h.hints+=t.hints;if(t.clean)h.clean=Math.min(2,h.clean+1);else h.clean=0;p.history[k]=h}p.round++;p.lastPractice=new Date().toISOString();updateProgress(session.sid,session.lid,p);let l=findList(session.lid),done=mastered(p,l),good=session.trials.filter(t=>t.clean).length;let sid=session.sid,roundSize=session.trials.length;session=null;view='result';session={type:'practice-result',lid:l.id,sid,good,roundSize,done,pct:percentage(p,l)};renderResult()}
 function startDictation(lid){if(!isStudent())return;let l=findList(lid),s=findStudent(activeStudent);if(!l||!s)return;if(!(mastered(getProgress(s.id,l.id),l)&&getProgress(s.id,l.id).round>=2)){toast('Oefen eerst ieder woord twee keer zelfstandig goed.');return}let order=l.words.slice();for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}session={type:'dictation',sid:s.id,lid,words:order,index:0,answers:[]};view='dictation';renderDictation();speak(order[0])}
 function renderDictation(){if(!session||session.type!=='dictation')return;let w=session.words[session.index];exerciseShell(`<p class="eyebrow">Toets · Zonder hulp</p><p class="instruction">Luister en typ het woord</p><p class="micro muted">Fouten mogen nu: we kijken pas na afloop na.</p><div class="word-stage"><button class="listen" onclick="speakCurrent()" aria-label="Luister naar het woord">🔊</button>${wordPhoto(w)}${wordHint(w)}${letterPlaces(w)}<label for="dict-input" class="micro muted" style="margin-top:16px">Jouw antwoord</label><input id="dict-input" class="typing" type="text" oninput="updateLetterPlaces(session.words[session.index],this.value)" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Typ je antwoord" onkeydown="if(event.key==='Enter'){event.preventDefault();dictNext()}"></div><div class="row wrap" style="justify-content:center"><button class="btn primary big" onclick="dictNext()">${session.index+1>=session.words.length?'Toets nakijken':'Volgende woord →'}</button><button class="btn" onclick="speakCurrent()">🔁 Luister opnieuw</button></div>`,'Toets');document.getElementById('dict-input')?.focus()}
-function dictNext(){if(!session||session.type!=='dictation')return;let val=document.getElementById('dict-input')?.value.trim()||'';if(!val&&!confirm('Je hebt nog niets ingevuld. Toch verdergaan?'))return;session.answers.push({word:session.words[session.index],typed:val,correct:norm(val)===norm(session.words[session.index])});session.index++;if(session.index>=session.words.length)return finishDict();renderDictation();speak(session.words[session.index])}
+function dictNext(){if(!session||session.type!=='dictation')return;let val=document.getElementById('dict-input')?.value.trim()||'';if(!val&&!confirm('Je hebt nog niets ingevuld. Toch verdergaan?'))return;session.answers.push({word:session.words[session.index],typed:val,correct:val.normalize('NFC')===session.words[session.index].normalize('NFC')});session.index++;if(session.index>=session.words.length)return finishDict();renderDictation();speak(session.words[session.index])}
 function finishDict(){if(!isStudent())return;let s=findStudent(session.sid),l=findList(session.lid),answers=session.answers,correct=answers.filter(a=>a.correct).length;let r={id:'r_'+id(),studentId:s.id,studentName:s.name,listId:l.id,listName:l.name,date:new Date().toISOString(),total:answers.length,correct,answers};db.results.push(r);if(db.results.length>500)db.results=db.results.slice(-500);save();session={type:'dict-result',lid:l.id,sid:s.id,result:r};view='result';renderResult()}
 function renderResult(){if(!session)return navigate('student');if(session.type==='practice-result'){let x=session;layout(`<div class="exercise"><p class="eyebrow">Oefenronde afgerond</p><h1>${x.done?'Doel bereikt! 🏆':'Goed gewerkt! 🌟'}</h1><div class="card"><div class="motivation"><strong>${x.done?'Je hebt alle oefendoelen gehaald!':x.good===x.roundSize?'Alle woorden in deze ronde zelfstandig goed!':'Je bent sterker geworden door te oefenen.'}</strong><small>${x.done?'Je hebt het solotoets verdiend.':'De woorden die nog aandacht vragen, krijg je opnieuw. Dat is slim oefenen.'}</small></div><div class="result-number">${x.good}</div><p>van de ${x.roundSize} woorden deze ronde zelfstandig en zonder verkeerde letter getypt. </p><div class="divider"></div><h3>${x.pct}% van de oefendoelen behaald</h3><div class="bar"><i style="width:${x.pct}%"></i></div><p style="margin-top:15px">${x.done?'Alle woorden zijn twee keer foutloos en zonder hulp getypt. Je soloquiz is vrijgegeven!':'Woorden die nog moeilijk zijn, komen opnieuw terug. Je mag de ronde zo vaak oefenen als je wilt.'}</p><div class="row wrap" style="justify-content:center"><button class="btn primary" onclick="openStudent('${esc(x.sid)}')">Naar mijn lijsten</button>${x.done?`<button class="btn" onclick="startDictation('${esc(x.lid)}')">Begin toets</button>`:`<button class="btn" onclick="activeStudent='${esc(x.sid)}';startPractice('${esc(x.lid)}')">Nog een ronde</button>`}</div></div></div>`);return}
 if(session.type==='dict-result'){let r=session.result;layout(`<div class="exercise"><p class="eyebrow">Toets afgerond</p><h1>Dit is je resultaat</h1><section class="card">${scoreboard(r)}<p>${r.correct===r.total?'Fantastisch! Alle woorden goed geschreven! 🏆':r.correct>=Math.ceil(r.total*.8)?'Sterk resultaat! Je bent dicht bij je doel. 🌟':'Je hebt geoefend en ontdekt welke woorden nog aandacht verdienen. Goed doorgezet! 💪'}</p><div class="divider"></div><div style="text-align:left">${r.answers.map(a=>`<div class="mini-result"><div><strong>${esc(a.word)}</strong>${a.correct?'':`<div class="micro muted">Jouw antwoord: ${esc(a.typed||'(leeg)')}</div>`}</div><strong class="${a.correct?'correct':'incorrect'}">${a.correct?'✓ Goed':'✗ Oefenen'}</strong></div>`).join('')}</div><div class="row wrap" style="justify-content:center;margin-top:25px"><button class="btn primary" onclick="openStudent('${esc(session.sid)}')">Terug naar mijn lijsten</button>${r.correct!==r.total?`<button class="btn" onclick="startPractice('${esc(r.listId)}')">Moeilijke woorden oefenen</button>`:''}</div></section></div>`)}
@@ -950,10 +1004,14 @@ async function llLoadPupilCloudState(ownerId,sid){
   // One pupil is only allowed to see their own Firestore record.
   const st={id:sid,name:data.name,username:data.username,pictureCode:data.pictureCode||null};
   db.students=db.students.filter(s=>s.id!==sid).concat(st);
-  Object.keys(db.progress).filter(k=>k.startsWith(sid+'::')).forEach(k=>delete db.progress[k]);
-  progress.docs.forEach(d=>{const p=d.data();db.progress[progressKey(sid,d.id)]={round:p.round||0,history:p.history||{},lastPractice:p.lastPractice||null,practiceSnapshots:Array.isArray(p.practiceSnapshots)?p.practiceSnapshots:[]};});
+  // Keep the locally confirmed practice work until it has been acknowledged by Firestore.
+  // In particular, an empty/stale cloud result must never reset a pupil to 0/10.
+  llMergePupilProgress(ownerId,sid,progress.docs);
   db.results=db.results.filter(r=>r.studentId!==sid).concat(results.docs.map(d=>({...d.data(),id:d.id})).filter(r=>r.studentId===sid));
-  save();return st;
+  save();
+  // Retry unacknowledged writes from an interrupted or previous browser session.
+  llFlushPendingProgress(ownerId,sid).catch(e=>console.warn('Oefenvoortgang in wachtrij',e));
+  return st;
 }
 async function llEnterPupilSession(u,ownerId,sid,token){
   llPupilSession={uid:u.uid,ownerId,studentId:sid,token};
@@ -1056,9 +1114,17 @@ function llDrawPracticeGrowth(){
   const last=series.at(-1);
   node.innerHTML=`<svg viewBox="0 0 600 150" role="img" aria-label="Groeilijn: ${last.mastered} van ${last.total} woorden beheerst" style="display:block;width:100%;max-height:210px"><line x1="24" y1="126" x2="576" y2="126" stroke="#cfd9d4"/><line x1="24" y1="24" x2="576" y2="24" stroke="#e9eeeb" stroke-dasharray="3 6"/><polyline points="${line}" fill="none" stroke="#638c80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${points.map(v=>`<circle cx="${v.x}" cy="${v.y}" r="4.5" fill="#638c80" stroke="white" stroke-width="2"/>`).join('')}</svg><p class="micro muted">${last.mastered} van ${last.total} woorden beheerst · ${n} ${n===1?'oefenmoment':'oefenmomenten'} geregistreerd</p>`;
 }
+function llStudentStartButton(){
+  if(!isStudent())return;
+  const wrap=document.querySelector('.ll-student-header');
+  if(!wrap||wrap.querySelector('#ll-back-to-start'))return;
+  const btn=document.createElement('button');btn.id='ll-back-to-start';btn.className='btn small';btn.textContent='← Terug naar start';
+  btn.onclick=()=>{if(confirm('Terug naar het startscherm?'))logout()};
+  wrap.insertBefore(btn,wrap.firstChild);
+}
 const llOriginalStudentHomeV2=studentHome;
 studentHome=function(){
-  llOriginalStudentHomeV2();if(!isStudent())return;
+  llOriginalStudentHomeV2();if(!isStudent())return;llStudentStartButton();
   const growthTarget=document.querySelector('.ll-trend,.ll-trend-empty');
   const lists=availableStudentLists(activeStudent);
   if(growthTarget){growthTarget.outerHTML=llPracticeGrowthMarkup(activeStudent,lists);llDrawPracticeGrowth();}
@@ -1090,11 +1156,8 @@ updateProgress=function(sid,lid,p){
   }
   llOriginalUpdateProgress(sid,lid,p);
   if(!llPupilSession||llPupilSession.studentId!==sid)return;
-  llCloudPupilProgress(llPupilSession.ownerId,sid).doc(lid)
-    .set({round:p.round||0,history:p.history||{},lastPractice:p.lastPractice||null,practiceSnapshots:p.practiceSnapshots||[],
-      updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
-    .then(()=>toast('Oefenvoortgang online bewaard.'))
-    .catch(e=>{console.error('Oefenvoortgang:',e);alert('Oefenvoortgang alleen op dit apparaat bewaard: '+llCloudError(e));});
+  // Store the exact snapshot in a durable per-pupil outbox BEFORE touching the network.
+  llQueueProgress(llPupilSession.ownerId,sid,lid,p);
 };
 const llOriginalFinishDict=finishDict;
 finishDict=function(){
@@ -1250,6 +1313,204 @@ teacher=function(){
   const pane=document.createElement('section');pane.className='card';pane.style.marginBottom='16px';
   pane.innerHTML=`<div class="panel-title"><h2>Chromebook koppelen</h2></div><p class="micro muted">De leerling ziet op de nieuwe Chromebook zes cijfers. Vul die hier in en kies de juiste leerling. Zonder jouw goedkeuring krijgt niemand toegang.</p><div class="row wrap"><label class="field" style="flex:1;min-width:170px">Koppelnummer<input id="ll-approve-code" type="text" inputmode="numeric" maxlength="7" placeholder="123 456" autocomplete="off"></label><label class="field" style="flex:2;min-width:170px">Leerling<select id="ll-approve-student"><option value="">Kies leerling</option>${db.students.filter(s=>s.id&&s.name).map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.username)})</option>`).join('')}</select></label></div><button class="btn primary" type="button" onclick="llApprovePair()">Koppeling goedkeuren</button><p id="ll-approve-feedback" role="status" class="micro muted"></p>`;
   main.insertBefore(pane,main.firstChild.nextSibling);
+};
+
+
+// 2.3 - VERIFIED-DATA FIRST: robust pupil practice persistence and teaching dashboards.
+// This does not alter Firestore rules or share pupil progress publicly.
+const LL_PROGRESS_OUTBOX='letterlab-practice-outbox-v1';
+const llProgressFlights=new Map();
+let llProgressCloudStatus='';
+function llOutbox(){try{return JSON.parse(localStorage.getItem(LL_PROGRESS_OUTBOX)||'{}')||{}}catch(e){return {}}}
+function llOutboxSave(box){localStorage.setItem(LL_PROGRESS_OUTBOX,JSON.stringify(box))}
+function llOutboxKey(owner,sid,lid){return [owner,sid,lid].join('::')}
+function llValidPractice(p){return !!p&&typeof p==='object'&&!!p.history&&typeof p.history==='object'}
+function llDateNumber(v){const n=Date.parse(v||'');return Number.isFinite(n)?n:0}
+function llPracticeRank(p){return [llDateNumber(p?.lastPractice),(p?.practiceSnapshots||[]).length,Number(p?.round||0)]}
+function llIsNewerPractice(a,b){
+  const A=llPracticeRank(a),B=llPracticeRank(b);
+  for(let i=0;i<3;i++){if(A[i]>B[i])return true;if(A[i]<B[i])return false;}
+  return false;
+}
+function llPracticePayload(p){return {round:p.round||0,history:JSON.parse(JSON.stringify(p.history||{})),lastPractice:p.lastPractice||null,practiceSnapshots:JSON.parse(JSON.stringify(p.practiceSnapshots||[]))}}
+function llQueueProgress(owner,sid,lid,p){
+  const out=llOutbox(),k=llOutboxKey(owner,sid,lid);
+  const revision=(out[k]?.revision||0)+1;
+  out[k]={owner,sid,lid,revision,payload:llPracticePayload(p)};
+  try{llOutboxSave(out)}catch(e){alert('Let op: de browser kon de oefenvoortgang niet veilig bewaren. Maak een export van je leerlinggegevens.');return}
+  llProgressCloudStatus='Oefenronde wacht op online bevestiging';llUpdateSaveBadge();
+  llFlushPendingProgress(owner,sid).catch(e=>console.warn('Oefenronde nog niet online',e));
+}
+async function llFlushPendingProgress(owner,sid){
+  const keys=Object.keys(llOutbox()).filter(k=>{const v=llOutbox()[k];return v.owner===owner&&v.sid===sid});
+  const tasks=keys.map(k=>{
+    if(llProgressFlights.has(k))return llProgressFlights.get(k);
+    const task=(async()=>{
+      while(true){
+        const item=llOutbox()[k];if(!item)break;
+        if(!llPupilSession||llPupilSession.ownerId!==owner||llPupilSession.studentId!==sid)break;
+        if(!llCloudAuth.currentUser||llCloudAuth.currentUser.uid!==llPupilSession.uid)break;
+        try{
+          await llCloudPupilProgress(owner,sid).doc(item.lid).set({
+            ...item.payload, updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+          });
+          const box=llOutbox();
+          if(box[k]?.revision===item.revision){delete box[k];llOutboxSave(box);llProgressCloudStatus='Online bewaard';llUpdateSaveBadge();break}
+          // If the user finished another round while we were writing, save that too.
+        }catch(e){llProgressCloudStatus='Nog niet online — voortgang veilig op dit apparaat';console.error('Online oefenvoortgang:',e);break}
+      }
+    })().finally(()=>llProgressFlights.delete(k));
+    llProgressFlights.set(k,task);return task;
+  });
+  await Promise.all(tasks);
+}
+function llMergePupilProgress(owner,sid,cloudDocs){
+  const out=llOutbox();
+  const online=new Map(cloudDocs.map(d=>[d.id,llPracticePayload(d.data())]));
+  const listIds=new Set([...online.keys(),...Object.keys(db.progress).filter(k=>k.startsWith(sid+'::')).map(k=>k.slice((sid+'::').length))]);
+  for(const key of Object.keys(out)){const x=out[key];if(x.owner===owner&&x.sid===sid)listIds.add(x.lid)}
+  for(const lid of listIds){
+    const key=progressKey(sid,lid),outKey=llOutboxKey(owner,sid,lid);
+    const local=llValidPractice(db.progress[key])?db.progress[key]:null;
+    let pending=out[outKey]?.payload||null;
+    const remote=online.get(lid)||null;
+    if(pending&&remote&&llIsNewerPractice(remote,pending)){
+      const refreshed=llOutbox();delete refreshed[outKey];llOutboxSave(refreshed);pending=null;
+    }
+    // Priority: unacknowledged work, then strictly newer local work, then cloud.
+    let best=pending||remote||local;
+    if(local&&(!best||llIsNewerPractice(local,best)))best=local;
+    if(remote&&(!best||llIsNewerPractice(remote,best)))best=remote;
+    if(best){db.progress[key]=llPracticePayload(best);
+      if(!pending&&local&&llIsNewerPractice(local,remote)){
+        // Pre-2.3 versions had fire-and-forget writes; recover this work once.
+        const saved=llOutbox(); saved[outKey]={owner,sid,lid,revision:1,payload:llPracticePayload(local)};
+        llOutboxSave(saved);
+      }
+    }
+  }
+  save();
+}
+function llMasteredWords(p,l){return (l?.words||[]).filter(w=>(p?.history?.[norm(w)]?.clean||0)>=2)}
+function llLearnedDifficult(p,l){return (l?.words||[]).filter(w=>{const h=p?.history?.[norm(w)];return h&&(h.mistakes||h.hints)&&(h.clean||0)>=2})}
+function llNeedsPractice(p,l){return (l?.words||[]).filter(w=>(p?.history?.[norm(w)]?.clean||0)<2)}
+function llGrowthSvg(snapshots,total,compact=false){
+  const data=Array.isArray(snapshots)?snapshots:[];
+  if(!data.length)return '<p class="micro muted">Nog geen afgeronde oefenmomenten. Hier verschijnt straks de ontwikkeling.</p>';
+  const W=600,H=compact?120:185,left=43,right=18,top=16,bottom=28;
+  const x=i=>left+(W-left-right)*(data.length===1?.5:i/(data.length-1));
+  const y=v=>top+(H-top-bottom)*(1-Math.max(0,Math.min(1,Number(v)/Math.max(1,total))));
+  const path=data.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p.mastered).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-height:${compact?155:230}px" role="img" aria-label="Groeilijn van ${data.length} oefenmomenten"><line x1="${left}" x2="${W-right}" y1="${y(0)}" y2="${y(0)}" stroke="#d5dedb"/><line x1="${left}" x2="${W-right}" y1="${y(total)}" y2="${y(total)}" stroke="#e9eeeb" stroke-dasharray="3 5"/><text x="4" y="${y(total)+4}" font-size="12" fill="#66777a">${total}</text><text x="12" y="${y(0)+4}" font-size="12" fill="#66777a">0</text><path d="${path}" fill="none" stroke="#638c80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${data.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.mastered)}" r="${compact?4:5}" fill="#638c80" stroke="white" stroke-width="2"><title>Oefenmoment ${i+1}: ${p.mastered} van ${total} beheerst</title></circle>`).join('')}</svg><p class="micro muted">${data.length} oefenmomenten · laatste stand: ${data.at(-1).mastered}/${total} woorden</p>`;
+}
+// Student: one coherent chart and useful next practice action, no exam-score comparisons.
+llPracticeGrowthMarkup=function(sid,lists){
+  if(!lists.length)return '<div class="ll-trend">Er zijn nog geen woordenlijsten.</div>';
+  const selected=window.llSelectedGrowthList&&lists.some(l=>l.id===window.llSelectedGrowthList)?window.llSelectedGrowthList:lists[0].id;
+  return `<div class="ll-trend ll-practice-growth" style="display:block"><div class="ll-trend-label"><strong>Zo groei ik tijdens het oefenen</strong><small>Beheersing na ieder oefenmoment, niet de toetscijfers</small></div><label class="field" style="max-width:380px;margin:16px 0">Woordenlijst<select id="ll-growth-list" onchange="window.llSelectedGrowthList=this.value;llDrawPracticeGrowth()">${lists.map(l=>`<option value="${esc(l.id)}" ${l.id===selected?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label><div id="ll-growth-visual" aria-live="polite"></div><div id="ll-growth-details"></div></div>`;
+};
+llDrawPracticeGrowth=function(){
+  if(!isStudent())return;
+  const lid=document.getElementById('ll-growth-list')?.value;
+  const graph=document.getElementById('ll-growth-visual');const info=document.getElementById('ll-growth-details');
+  if(!graph||!info)return;
+  const l=availableStudentLists(activeStudent).find(l=>l.id===lid);if(!l)return;
+  const p=getProgress(activeStudent,lid);
+  graph.innerHTML=llGrowthSvg(p.practiceSnapshots||[],l.words.length);
+  const learned=llLearnedDifficult(p,l),remaining=llNeedsPractice(p,l);
+  info.innerHTML=`<div class="ll-insight-grid"><div><strong>${llMasteredWords(p,l).length} / ${l.words.length}</strong><span>woorden beheerst</span></div><div><strong>${learned.length}</strong><span>eerder lastig, nu goed</span></div><div><strong>${remaining.length}</strong><span>woorden nog oefenen</span></div></div><p class="ll-insight-note">${remaining.length?`Je werkt verder aan ${remaining.length} ${remaining.length===1?'woord':'woorden'}. ${esc(remaining.slice(0,3).join(', '))}${remaining.length>3?'…':''}`:'Alle woorden zijn volgens de oefencriteria beheerst. Je kunt extra oefenen of de toets maken.'}</p>`;
+};
+
+// Teacher: read only the signed-in teacher's pupils and their protected subcollections.
+let llTeacherInsights={owner:null,loading:false,error:null,students:{},timestamp:null};
+async function llLoadTeacherInsights(refresh=false){
+  if(!llUser||!isTeacher())return;
+  const owner=llUser.uid;
+  if(llTeacherInsights.loading)return;
+  if(!refresh&&llTeacherInsights.owner===owner&&llTeacherInsights.timestamp)return;
+  llTeacherInsights={owner,loading:true,error:null,students:{},timestamp:null};
+  llRenderTeacherInsights();
+  const entries=await Promise.all(db.students.map(async s=>{
+    try{
+      const [progress,results]=await Promise.all([
+        llCloudPupilProgress(owner,s.id).get(),llCloudPupilResults(owner,s.id).get()
+      ]);
+      return [s.id,{name:s.name,progress:Object.fromEntries(progress.docs.map(d=>[d.id,d.data()])),results:results.docs.map(d=>({...d.data(),id:d.id}))}];
+    }catch(e){return [s.id,{name:s.name,error:llCloudError(e),progress:{},results:[]}];}
+  }));
+  if(llUser?.uid!==owner)return;
+  llTeacherInsights={owner,loading:false,error:null,students:Object.fromEntries(entries),timestamp:Date.now()};
+  llRenderTeacherInsights();
+}
+function llTeacherListForPupil(id){
+  const pref=llTeacherInsights.owner+'_';
+  return db.lists.find(l=>l.id===id)||db.lists.find(l=>pref+l.id===id)||null;
+}
+function llTeacherListChoices(){
+  const owner=llTeacherInsights.owner,ids=new Set();
+  for(const st of Object.values(llTeacherInsights.students))for(const id of Object.keys(st.progress||{}))ids.add(id);
+  const lists=db.lists.filter(l=>ids.has(l.id)||ids.has(owner+'_'+l.id));
+  // Include lists with no practice sessions, so absence of progress is visible.
+  return db.lists.length?db.lists:lists;
+}
+function llRenderTeacherInsights(){
+  const target=document.getElementById('ll-teacher-insights');if(!target)return;
+  const state=llTeacherInsights;
+  if(state.loading){target.innerHTML='<p class="micro muted">Leerlingontwikkeling wordt veilig opgehaald…</p>';return}
+  if(!state.timestamp){target.innerHTML='<p class="micro muted">Nog geen online oefengegevens geladen.</p>';return}
+  const choices=llTeacherListChoices();
+  if(!choices.length){target.innerHTML='<p class="micro muted">Maak eerst een woordenlijst.</p>';return}
+  const lid=window.llTeacherSelectedList&&choices.some(l=>l.id===window.llTeacherSelectedList)?window.llTeacherSelectedList:choices[0].id;
+  const l=choices.find(l=>l.id===lid);
+  window.llTeacherSelectedList=lid;
+  const owner=state.owner,records=Object.entries(state.students);
+  const rows=records.map(([sid,st])=>{
+    const p=st.progress[owner+'_'+lid]||st.progress[lid]||null;
+    const count=p?llMasteredWords(p,l).length:null;
+    return {sid,st,p,count,learned:p?llLearnedDifficult(p,l).length:0,needs:p?llNeedsPractice(p,l).length:0};
+  });
+  const active=rows.filter(x=>x.p),complete=active.filter(x=>x.count===l.words.length&&Number(x.p.round)>=2);
+  const needsSupport=active.filter(x=>x.needs>0);
+  const counts=l.words.map(w=>({w,count:active.reduce((sum,row)=>sum+(row.p?.history?.[norm(w)]?.mistakes>0?1:0),0),needed:active.reduce((sum,row)=>sum+(row.p&&((row.p.history?.[norm(w)]?.clean||0)<2)?1:0),0)})).sort((a,b)=>b.count-a.count);
+  const safeName=esc(l.name);
+  target.innerHTML=`<div class="ll-teacher-insight-top"><div><h2 style="margin-bottom:5px">Leerontwikkeling</h2><p class="micro muted">Per woordenlijst · groei tijdens oefenen · toetsuitslagen afzonderlijk</p></div><button class="btn small" onclick="llLoadTeacherInsights(true)">↻ Vernieuwen</button></div><label class="field ll-report-select">Woordenlijst<select onchange="window.llTeacherSelectedList=this.value;llRenderTeacherInsights()">${choices.map(c=>`<option value="${esc(c.id)}" ${c.id===lid?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label><div class="ll-insight-grid ll-teacher-stats"><div><strong>${active.length} / ${records.length}</strong><span>leerlingen met oefengegevens</span></div><div><strong>${complete.length}</strong><span>oefendoel bereikt</span></div><div><strong>${needsSupport.length}</strong><span>nog woorden oefenen</span></div></div><h3>Per leerling</h3><div class="ll-report-rows">${rows.map(({st,p,count,learned,needs})=>`<div class="ll-report-row"><div><strong>${esc(st.name)}</strong><small>${st.error?'Gegevens niet geladen':!p?'Nog niet geoefend':`${p.practiceSnapshots?.length||0} oefenmomenten · ${learned} lastige woorden geleerd`}</small></div><div class="ll-report-bar"><div class="bar"><i style="width:${p?Math.round(100*count/l.words.length):0}%"></i></div></div><b>${p?count+'/'+l.words.length:'—'}</b></div>`).join('')||'<p class="micro muted">Nog geen leerlingen.</p>'}</div><div class="ll-report-lower"><div><h3>Welke woorden vragen aandacht?</h3>${active.length?counts.filter(x=>x.count||x.needed).slice(0,6).map(x=>`<div class="ll-word-alert"><strong>${esc(x.w)}</strong><span>${x.count} van ${active.length} maakten fouten · ${x.needed} oefenen nog</span></div>`).join('')||'<p class="micro muted">Nog geen foutwoorden geregistreerd.</p>':'<p class="micro muted">Er zijn nog geen oefenresultaten voor deze lijst.</p>'}</div><div><h3>Oefenontwikkeling</h3>${active.length?active.slice(0,3).map(x=>`<p class="micro muted" style="margin:8px 0 2px">${esc(x.st.name)}</p>${llGrowthSvg(x.p.practiceSnapshots||[],l.words.length,true)}`).join(''):'<p class="micro muted">De groeilijnen verschijnen na de eerste afgeronde oefenronde.</p>'}</div></div><p class="micro muted" style="margin-bottom:0">Toetsuitslagen blijven apart beschikbaar onder ‘Alle resultaten’. Een lagere toetsuitslag over andere leerstof betekent niet automatisch achteruitgang.</p>`;
+}
+const llTeacherBeforeDashboard=teacher;
+teacher=function(){
+  llTeacherBeforeDashboard();if(!isTeacher()||!llUser)return;
+  const main=document.querySelector('main');if(!main)return;
+  const panel=document.createElement('section');panel.className='card ll-teacher-insights';panel.id='ll-teacher-insights';
+  const listsPanel=Array.from(main.querySelectorAll('section.card')).find(el=>el.querySelector('h2')?.textContent.trim()==='Woordenlijsten');
+  if(listsPanel)listsPanel.parentNode.insertBefore(panel,listsPanel);else main.appendChild(panel);
+  llRenderTeacherInsights();
+  if(llTeacherInsights.owner!==llUser.uid||!llTeacherInsights.timestamp)llLoadTeacherInsights().catch(e=>{llTeacherInsights.loading=false;llTeacherInsights.error=String(e);llRenderTeacherInsights()});
+};
+
+
+function llPendingProgressCount(){
+ if(!llPupilSession)return 0;
+ return Object.values(llOutbox()).filter(x=>x.owner===llPupilSession.ownerId&&x.sid===llPupilSession.studentId).length;
+}
+function llUpdateSaveBadge(){
+ const node=document.getElementById('ll-online-save-status');if(!node)return;
+ const n=llPendingProgressCount();
+ node.textContent=n?'Oefenvoortgang op dit apparaat bewaard · wacht op online synchronisatie':'Oefenvoortgang online bijgewerkt';
+ node.style.color=n?'#995e40':'#638c80';
+}
+const llStudentHomeWithStatus=studentHome;
+studentHome=function(){
+ llStudentHomeWithStatus();if(!isStudent()||!llPupilSession)return;
+ const dash=document.querySelector('.ll-dashboard');if(!dash)return;
+ const tag=document.createElement('p');tag.id='ll-online-save-status';tag.className='micro';tag.style.marginTop='9px';
+ dash.appendChild(tag);llUpdateSaveBadge();
+};
+const llOldResultWithStatus=renderResult;
+renderResult=function(){
+ llOldResultWithStatus();
+ if(!isStudent()||!llPupilSession)return;
+ const main=document.querySelector('main');if(!main)return;
+ const tag=document.createElement('p');tag.id='ll-online-save-status';tag.className='micro';tag.style.textAlign='center';
+ main.appendChild(tag);llUpdateSaveBadge();
 };
 
 render();
