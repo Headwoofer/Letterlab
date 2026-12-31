@@ -445,7 +445,7 @@ function findList(id){return (isStudent()?publishedLists.find(l=>l.id===id):null
 function app(){return document.getElementById('app')}
 function header(){return `<header class="top"><div class="brand" role="button" tabindex="0" onclick="navigate('${isTeacher()?'teacher':isStudent()?'student':'home'}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="ll-brand-icon" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23.6 77.3H76.4"/><path d="M50 17.9V50.9M35.7 26.15L64.3 42.65M64.3 26.15L35.7 42.65"/></g></svg><span class="brand-text"><span class="brand-kicker">KEERPUNT</span><span class="brand-name">Letterlab</span></span></div><nav class="top-actions">${auth?`<span class="pill">${isTeacher()?'Leerkracht':esc(findStudent(activeStudent)?.name||'Leerling')}</span><button class="chip" onclick="llAskLogout()">Uitloggen</button>`:``}</nav></header>`}
 let llPreviousLayoutView=null;
-function layout(content){const changedView=llPreviousLayoutView!==view;if(changedView){if(speechRequest?.session||pendingSpeech?.session||['practice','dictation'].includes(llPreviousLayoutView))resetSpeech(true);llPreviousLayoutView=view;}app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Versie 5.4<br><span>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</span></div></div>`;if(changedView)window.scrollTo(0,0);}
+function layout(content){const changedView=llPreviousLayoutView!==view;if(changedView){if(speechRequest?.session||pendingSpeech?.session||['practice','dictation'].includes(llPreviousLayoutView))resetSpeech(true);llPreviousLayoutView=view;}app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Versie 5.5<br><span>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</span></div></div>`;if(changedView)window.scrollTo(0,0);}
 function exitExercise(){if(session&&['practice','dictation'].includes(view))navigate('student');}
 function llConfirmExerciseExit(action){
  if(document.getElementById('ll-exit-dialog'))return;
@@ -1112,7 +1112,12 @@ async function llCloudDeleteList(lid){
 async function llLoadPublished(){
   if(!llCloudReady)return;
   try{
-    const snap=await llFirestore.collection('publishedLists').limit(200).get();
+    const collection=llFirestore.collection('publishedLists');
+     // No cross-school list scans: query only the signed-in teacher or the pupil's assigned lists.
+     if(!llUser && !llPupilSession){publishedLists=[];publishedPhotos={};publishedStatus='Log in om woordenlijsten te bekijken.';return;}
+     const snap=llPupilSession
+       ? await collection.where('ownerId','==',llPupilSession.ownerId).where('assigned','array-contains',llPupilSession.studentId).get()
+       : await collection.where('ownerId','==',llUser.uid).get();
     const good=[];const images={};
     for(const doc of snap.docs){
       const p=doc.data();if(!Array.isArray(p.words)||typeof p.name!=='string')continue;
