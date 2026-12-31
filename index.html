@@ -472,7 +472,7 @@ function findList(id){return (isStudent()?publishedLists.find(l=>l.id===id):null
 function app(){return document.getElementById('app')}
 function header(){return `<header class="top"><div class="brand" role="button" tabindex="0" onclick="navigate('${isTeacher()?'teacher':isStudent()?'student':'home'}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="ll-brand-icon" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23.6 77.3H76.4"/><path d="M50 17.9V50.9M35.7 26.15L64.3 42.65M64.3 26.15L35.7 42.65"/></g></svg><span class="brand-text"><span class="brand-kicker">KEERPUNT</span><span class="brand-name">Letterlab</span></span></div><nav class="top-actions">${auth?`<span class="pill">${isTeacher()?'Leerkracht':esc(findStudent(activeStudent)?.name||'Leerling')}</span><button class="chip" onclick="llAskLogout()">Uitloggen</button>`:``}</nav></header>`}
 let llPreviousLayoutView=null;
-function layout(content){const changedView=llPreviousLayoutView!==view;if(changedView){if(speechRequest?.session||pendingSpeech?.session||['practice','dictation'].includes(llPreviousLayoutView))resetSpeech(true);llPreviousLayoutView=view;}app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Versie 5.7<br><span>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</span></div></div>`;if(changedView)window.scrollTo(0,0);}
+function layout(content){const changedView=llPreviousLayoutView!==view;if(changedView){if(speechRequest?.session||pendingSpeech?.session||['practice','dictation'].includes(llPreviousLayoutView))resetSpeech(true);llPreviousLayoutView=view;}app().innerHTML=`<div class="shell">${header()}<main>${content}</main><div class="footer">© 2026 Bart Vermeulen | KEERPUNT | Versie 5.8<br><span>Ontwikkeld voor het basisonderwijs. Vrij te gebruiken voor educatieve, niet-commerciële doeleinden. Zonder voorafgaande toestemming is commerciële exploitatie, wijziging of herpublicatie niet toegestaan, voor zover wettelijk toegestaan. Alle rechten voorbehouden.</span></div></div>`;if(changedView)window.scrollTo(0,0);}
 function exitExercise(){if(session&&['practice','dictation'].includes(view))navigate('student');}
 function llConfirmExerciseExit(action){
  if(document.getElementById('ll-exit-dialog'))return;
@@ -557,10 +557,10 @@ function studentHome(){
   <section class="card ll-dashboard ll-dash-growth" aria-label="Mijn ontwikkeling"><div class="ll-dash-title"><h2>Mijn ontwikkeling</h2></div><p>Woorden beheerst na elke oefenronde</p><div class="ll-dash-chart" id="ll-growth-visual">${llStudentGrowthSvg(series,total)}</div><div class="ll-dash-growth-footer"><span>${delta>0?`<b>+${delta} ${delta===1?'woord':'woorden'}</b> sinds vorige ronde`:series.length?`${series.length} ${series.length===1?'oefenmoment':'oefenmomenten'}`:'Nog geen oefenmomenten'}</span><span>${results.length?`${results.length} ${results.length===1?'toets':'toetsen'} gemaakt`:'Nog geen toets gemaakt'}</span></div>${latest?`<details class="ll-dash-test-results"><summary>Toetsresultaten · laatste ${latest.correct}/${latest.total}</summary><p>Eerste toets ${results[0].correct}/${results[0].total} · Beste toets ${best.correct}/${best.total}</p></details>`:''}</section>
   ${total?`<section class="card ll-dash-words"><div class="ll-dash-title"><h2>Mijn woorden</h2></div><div class="ll-word-grid"><div class="ll-word-group pending"><div class="ll-word-title"><b>${remaining.length}</b><h3>Nog oefenen</h3></div><p>${remaining.length?'Deze woorden komen nog terug tijdens het oefenen.':'Je hoeft geen extra woorden meer te oefenen.'}</p><div class="ll-word-chips" id="ll-pending-words">${llStudentWordChips(remaining,p,'next')}</div></div><div class="ll-word-group good"><div class="ll-word-title"><b>${improved.length}</b><h3>Eerder lastig, nu goed</h3></div><p>Deze woorden heb ik door oefenen geleerd.</p><div class="ll-word-chips" id="ll-learned-words">${llStudentWordChips(improved,p,'learned')}</div></div></div></section>`:''}`;
  }else{
-   panels=`<section class="card ll-study-panel ll-dash-current"><h2>Mijn woordenlijst</h2><div class="ll-no-lists"><h3>Er staan nog geen woordenlijsten klaar</h3><p>Vraag je leerkracht om een woordenlijst toe te wijzen.</p></div></section><section class="card ll-dashboard ll-dash-growth"><div class="ll-dash-title"><h2>Mijn ontwikkeling</h2></div><p class="ll-growth-empty">Je ontwikkeling verschijnt zodra je oefent.</p>${allResults.length?`<p>${allResults.length} toetsen gemaakt</p>`:''}</section>`;
+   panels=`<section class="card ll-study-panel ll-dash-current"><h2>Mijn woordenlijst</h2><div class="ll-no-lists">${ll58PublishedError?`<h3>Woordenlijsten niet opgehaald</h3><p>${esc(ll58PublishedError)}</p><p>Klik op Vernieuwen of vraag je leerkracht om hulp.</p>`:'<h3>Er staan nog geen woordenlijsten klaar</h3><p>Vraag je leerkracht om een woordenlijst toe te wijzen.</p>'}</div></section><section class="card ll-dashboard ll-dash-growth"><div class="ll-dash-title"><h2>Mijn ontwikkeling</h2></div><p class="ll-growth-empty">Je ontwikkeling verschijnt zodra je oefent.</p>${allResults.length?`<p>${allResults.length} toetsen gemaakt</p>`:''}</section>`;
  }
  const allTotal=lists.reduce((a,v)=>a+v.words.length,0),allMastered=lists.reduce((a,v)=>a+llMasteredWords(getProgress(s.id,v.id),v).length,0),allImproved=lists.reduce((a,v)=>a+llLearnedDifficult(getProgress(s.id,v.id),v).length,0);
- layout(`<div class="ll-student-header"><h1>Hoi, ${esc(s.name)}.</h1><button class="btn small ll-dash-refresh" type="button" onclick="llRefreshStudentLists(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>Vernieuwen</button></div><div class="ll-student-workspace">${panels}</div>${lists.length>1?`<details class="ll-all-progress"><summary>Alle woordenlijsten samen</summary><div class="ll-all-metrics"><span><strong>${allMastered} / ${allTotal}</strong> woorden beheerst</span><span><strong>${allImproved}</strong> eerder lastig, nu goed</span><span><strong>${allResults.length}</strong> toetsen gemaakt</span></div></details>`:''}<details class="ll-student-data"><summary>Mijn gegevens</summary><div class="ll-student-data-content"><p id="ll-online-status" class="micro muted" role="status"></p><div class="ll-student-data-actions"><button class="btn small" onclick="exportStudent()">Mijn gegevens exporteren</button><button class="btn small" onclick="importStudent()">Mijn gegevens laden</button></div><div id="ll-student-save-holder"></div></div></details>`);
+ layout(`<div class="ll-student-header"><h1>Hoi, ${esc(s.name)}.</h1><button class="btn small ll-dash-refresh" type="button" onclick="llRefreshStudentLists(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>Vernieuwen</button></div><div class="ll-student-workspace">${ll58PublishedError&&lists.length?`<p class="notice" role="status">${esc(ll58PublishedError)}</p>`:''}${panels}</div>${lists.length>1?`<details class="ll-all-progress"><summary>Alle woordenlijsten samen</summary><div class="ll-all-metrics"><span><strong>${allMastered} / ${allTotal}</strong> woorden beheerst</span><span><strong>${allImproved}</strong> eerder lastig, nu goed</span><span><strong>${allResults.length}</strong> toetsen gemaakt</span></div></details>`:''}<details class="ll-student-data"><summary>Mijn gegevens</summary><div class="ll-student-data-content"><p id="ll-online-status" class="micro muted" role="status"></p><div class="ll-student-data-actions"><button class="btn small" onclick="exportStudent()">Mijn gegevens exporteren</button><button class="btn small" onclick="importStudent()">Mijn gegevens laden</button></div><div id="ll-student-save-holder"></div></div></details>`);
 }
 function newList(){if(!isTeacher())return;editingId=null;clearDraftPhotos().then(()=>{view='edit';render()})}
 function openEdit(id){if(!isTeacher())return;editingId=id;view='edit';render()}
@@ -816,14 +816,16 @@ async function photoPut(key,value){let d=await openAssetDB();return new Promise(
 async function photoDelete(key){let d=await openAssetDB();return new Promise((ok,no)=>{let tx=d.transaction('photos','readwrite');tx.objectStore('photos').delete(key);tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})}
 function wordHint(w){const val=findList(session?.lid)?.hints?.[norm(w)];return val?`<p class="ll-word-description">${esc(val)}</p>`:''}
 function wordPhoto(w){return `<div class="ll-photo-frame"><img class="sb-word-photo" data-photo-key="${esc(session.lid+'::'+norm(w))}" alt="Afbeelding bij dit woord"></div>`}
-async function fillPhotos(){for(const img of document.querySelectorAll('img[data-photo-key]')){const key=img.dataset.photoKey;const val=publishedPhotos[key]||await photoGet(key);if(!img.isConnected||img.dataset.photoKey!==key)continue;if(val){img.src=val;img.classList.add('loaded')}else{img.removeAttribute('src');img.classList.remove('loaded')}}}
+async function fillPhotos(){for(const img of document.querySelectorAll('img[data-photo-key]')){const key=img.dataset.photoKey;const val=llPupilSession?(publishedPhotos[key]||null):(publishedPhotos[key]||await photoGet(key));if(!img.isConnected||img.dataset.photoKey!==key)continue;if(val){img.src=val;img.classList.add('loaded')}else{img.removeAttribute('src');img.classList.remove('loaded')}}}
 // Runs after each page render; no network access is needed for local image viewing.
 const sbMutation=new MutationObserver(()=>{clearTimeout(window.sbPhotoTimer);window.sbPhotoTimer=setTimeout(fillPhotos,40)});
 sbMutation.observe(document.getElementById('app'),{childList:true,subtree:true});
 const llExplicitPhotoDeletes=new Set();
+const ll58PhotoEdits=new Map();let ll58OwnPhotos=new Map(),ll58PhotoLoads=0,ll58Saving=false,ll58Importing=false,ll58Restoring=false;
+function ll58EditorPhoto(key){return ll58PhotoEdits.has(key)?ll58PhotoEdits.get(key):ll58OwnPhotos.get(key)||null;}
 const draftHints={};
 function currentWordList(){return document.getElementById('list-words')?.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)||[]}
-function preparePhotoRows(){const c=document.getElementById('photo-rows');if(!c)return;const words=[...new Map(currentWordList().map(w=>[norm(w),w])).values()];const lid=editingId||'draft';c.innerHTML=words.map(w=>`<div class="sb-photo-row" data-word="${esc(w)}"><strong>${esc(w)}</strong><div class="ll-editor-thumb"><img alt="Afbeelding bij ${esc(w)}" data-photo-preview="${esc(lid+'::'+norm(w))}"><span class="ll-thumb-empty">Geen foto</span></div><label class="ll-word-hint-field"><span class="ll-hint-label">Hulpzin / omschrijving</span><textarea rows="2" class="ll-word-hint-input" maxlength="240" placeholder="Hulpzin (optioneel)" oninput="draftHints[norm(this.closest('[data-word]').dataset.word)]=this.value">${esc((draftHints[norm(w)]??(editingId?findList(editingId)?.hints?.[norm(w)]:''))||'')}</textarea></label><div class="ll-editor-actions"><label class="btn small ll-file-button ll-icon-action" title="Afbeelding toevoegen of vervangen" aria-label="Afbeelding toevoegen of vervangen bij ${esc(w)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg><span class="sr-only" data-file-label>Toevoegen</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Afbeelding toevoegen of vervangen bij ${esc(w)}" title="Afbeelding toevoegen of vervangen" onchange="chooseWordPhoto(this)"></label><button type="button" class="btn small ll-remove-photo ll-icon-action" onclick="removeWordPhoto(this)" aria-label="Afbeelding verwijderen bij ${esc(w)}" title="Afbeelding verwijderen" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 10v7M14 10v7"/></svg></button><span class="micro muted" data-status role="status"></span></div></div>`).join('')||'<span class="micro muted">Voeg eerst woorden toe.</span>';c.querySelectorAll('img[data-photo-preview]').forEach(async el=>{const data=await photoGet(el.dataset.photoPreview);if(!el.isConnected)return;if(data){el.src=data;el.style.display='block';llEditorPhotoState(el.closest('[data-word]'),true)}else{el.style.display='none';llEditorPhotoState(el.closest('[data-word]'),false)}});llEditorCount();
+function preparePhotoRows(){const c=document.getElementById('photo-rows');if(!c)return;const words=[...new Map(currentWordList().map(w=>[norm(w),w])).values()];const lid=editingId||'draft';c.innerHTML=words.map(w=>`<div class="sb-photo-row" data-word="${esc(w)}"><strong>${esc(w)}</strong><div class="ll-editor-thumb"><img alt="Afbeelding bij ${esc(w)}" data-photo-preview="${esc(lid+'::'+norm(w))}"><span class="ll-thumb-empty">Geen foto</span></div><label class="ll-word-hint-field"><span class="ll-hint-label">Hulpzin / omschrijving</span><textarea rows="2" class="ll-word-hint-input" maxlength="240" placeholder="Hulpzin (optioneel)" oninput="draftHints[norm(this.closest('[data-word]').dataset.word)]=this.value">${esc((draftHints[norm(w)]??(editingId?findList(editingId)?.hints?.[norm(w)]:''))||'')}</textarea></label><div class="ll-editor-actions"><label class="btn small ll-file-button ll-icon-action" title="Afbeelding toevoegen of vervangen" aria-label="Afbeelding toevoegen of vervangen bij ${esc(w)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L9 17l-4 1 1-4Z"/></svg><span class="sr-only" data-file-label>Toevoegen</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Afbeelding toevoegen of vervangen bij ${esc(w)}" title="Afbeelding toevoegen of vervangen" onchange="chooseWordPhoto(this)"></label><button type="button" class="btn small ll-remove-photo ll-icon-action" onclick="removeWordPhoto(this)" aria-label="Afbeelding verwijderen bij ${esc(w)}" title="Afbeelding verwijderen" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 10v7M14 10v7"/></svg></button><span class="micro muted" data-status role="status"></span></div></div>`).join('')||'<span class="micro muted">Voeg eerst woorden toe.</span>';c.querySelectorAll('img[data-photo-preview]').forEach(async el=>{const data=llUser?ll58EditorPhoto(el.dataset.photoPreview):await photoGet(el.dataset.photoPreview);if(!el.isConnected)return;if(data){el.src=data;el.style.display='block';llEditorPhotoState(el.closest('[data-word]'),true)}else{el.style.display='none';llEditorPhotoState(el.closest('[data-word]'),false)}});llEditorCount();
 }
 function llEditorPhotoState(row,has){if(!row)return;row.classList.toggle('has-photo',has);const label=row.querySelector('[data-file-label]');if(label)label.textContent=has?'Vervangen':'Toevoegen';const remove=row.querySelector('.ll-remove-photo');if(remove)remove.hidden=!has;}
 function llEditorCount(){const el=document.getElementById('ll-list-word-count'),field=document.getElementById('list-words');if(!el||!field)return;const n=new Set(currentWordList().map(norm)).size;el.textContent=n+' '+(n===1?'woord':'woorden')+' · dubbele woorden worden verwijderd';field.rows=Math.max(5,Math.min(10,currentWordList().length+1));}
@@ -860,8 +862,21 @@ async function fitFirestorePhoto(data, limit=400000){
   });
 }
 function compressPhoto(file){return new Promise((resolve,reject)=>{if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type))return reject(Error('Kies een JPG, PNG, GIF of WebP.'));if(file.size>15*1024*1024)return reject(Error('Maximaal 15 MB per bronafbeelding.'));let url=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{let scale=Math.min(1,640/Math.max(im.naturalWidth,im.naturalHeight));let cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*scale));cv.height=Math.max(1,Math.round(im.naturalHeight*scale));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let result=cv.toDataURL('image/webp',.78);URL.revokeObjectURL(url);resolve(result)}catch(e){URL.revokeObjectURL(url);reject(e)}};im.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Afbeelding kan niet worden geopend.'))};im.src=url})}
-async function chooseWordPhoto(input){const row=input.closest('[data-word]'),word=row.dataset.word,key=(editingId||'draft')+'::'+norm(word),stat=row.querySelector('[data-status]');if(!input.files[0])return;stat.textContent='Verkleinen…';try{const value=await fitFirestorePhoto(await compressPhoto(input.files[0]));await photoPut(key,value);llExplicitPhotoDeletes.delete(key);stat.textContent='Afbeelding bewaard';const img=row.querySelector('img');img.src=value;img.style.display='block';llEditorPhotoState(row,true);input.value=''}catch(e){stat.textContent=e.message;input.value=''}}
-async function removeWordPhoto(button){const row=button.closest('[data-word]'),key=(editingId||'draft')+'::'+norm(row.dataset.word);await photoDelete(key);llExplicitPhotoDeletes.add(key);const img=row.querySelector('img');img.removeAttribute('src');img.style.display='none';row.querySelector('[data-status]').textContent='Verwijderd';llEditorPhotoState(row,false)}
+async function chooseWordPhoto(input){
+ const row=input.closest('[data-word]'),word=row.dataset.word,key=(editingId||'draft')+'::'+norm(word),stat=row.querySelector('[data-status]');
+ if(!input.files[0]||ll58Saving)return;stat.textContent='Verkleinen…';ll58PhotoLoads++;
+ try{const value=await fitFirestorePhoto(await compressPhoto(input.files[0]));
+  if(!row.isConnected)return;
+  if(llUser)ll58PhotoEdits.set(key,value);else await photoPut(key,value);
+  llExplicitPhotoDeletes.delete(key);stat.textContent='Klaar om op te slaan';const img=row.querySelector('img');img.src=value;img.style.display='block';llEditorPhotoState(row,true);
+ }catch(e){stat.textContent=e.message;}finally{ll58PhotoLoads--;input.value='';}
+}
+async function removeWordPhoto(button){
+ if(ll58Saving)return;
+ const row=button.closest('[data-word]'),key=(editingId||'draft')+'::'+norm(row.dataset.word);
+ if(llUser)ll58PhotoEdits.set(key,null);else await photoDelete(key);
+ llExplicitPhotoDeletes.add(key);const img=row.querySelector('img');img.removeAttribute('src');img.style.display='none';row.querySelector('[data-status]').textContent='Wordt verwijderd bij opslaan';llEditorPhotoState(row,false);
+}
 async function clearDraftPhotos(){try{const p=await allPhotos();for(const key of Object.keys(p))if(key.startsWith('draft::'))await photoDelete(key)}catch(e){}}
 async function moveDraftPhotos(newId,words){for(const word of words){const key='draft::'+norm(word),image=await photoGet(key);if(image){await photoPut(newId+'::'+norm(word),image);await photoDelete(key)}}}
 const sbSaveList=saveList;
@@ -890,56 +905,64 @@ function setAvatar(key,v){const s=findStudent(activeStudent);s.avatar=s.avatar||
 function randomAvatar(){const s=findStudent(activeStudent);s.avatar={base:Math.floor(Math.random()*avatarBases.length),hat:Math.floor(Math.random()*avatarHats.length),extra:Math.floor(Math.random()*avatarExtras.length)};save();editAvatar()}
 function downloadJSON(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 async function allPhotos(){const d=await openAssetDB();return new Promise((ok,no)=>{let tx=d.transaction('photos','readonly'),st=tx.objectStore('photos'),keys=st.getAllKeys(),vals=st.getAll();tx.oncomplete=()=>ok(Object.fromEntries(keys.result.map((k,i)=>[k,vals.result[i]])));tx.onerror=()=>no(tx.error)})}
-// Version 5.3: exports are scoped to lists, with local-first/cloud fallback.
+// 5.8: Online backup reads the server, not the browser cache.
 async function ll52Export(listId=null){
- if(!isTeacher())return;
+ if(!isTeacher()||!llUser)return toast('Log eerst online in als leerkracht.');
  try{
-  const lists=listId?db.lists.filter(l=>l.id===listId):db.lists.slice();
+  const owner=llUser.uid, snap=await llFirestore.collection('teachers').doc(owner).collection('lists').get({source:'server'});
+  const lists=snap.docs.filter(d=>!listId||d.id===listId).map(d=>ll58ListFromDoc(d));
   if(!lists.length)throw Error('Geen woordenlijsten gevonden.');
-  const photos={};let missing=[];
-  for(const list of lists){
-   let cloudPhotos=null;
-   for(const word of list.words){
-    const key=list.id+'::'+norm(word);
-    let photo=await photoGet(key);
-    if(!photo&&llUser&&llFirestore){
-     if(cloudPhotos===null){
-      try{const snap=await llPublic(llUser.uid,list.id).collection('photos').get();cloudPhotos=new Map(snap.docs.map(d=>[d.id,d.data().image]));}
-      catch(e){cloudPhotos=new Map();console.warn('Foto’s uit Firebase ophalen:',e)}
-     }
-     photo=cloudPhotos.get(llPhotoId(word));
-     if(typeof photo==='string'&&photo.startsWith('data:image/'))await photoPut(key,photo);
-    }
-    if(typeof photo==='string'&&photo.startsWith('data:image/'))photos[key]=photo;
-    else missing.push(list.name+' / '+word);
-   }
-  }
-  // Not every word has an image: report coverage, without falsely claiming completeness.
-  const payload={format:'letterlab-lijsten-v1',exportedAt:new Date().toISOString(),lists:clone(lists),photos};
-  const file='letterlab-'+(listId?'woordenlijst-':'woordenlijsten-')+new Date().toISOString().slice(0,10)+'.json';
-  downloadJSON(payload,file);
+  const photos={};
+  for(const l of lists){const imgs=await ll58ReadPhotos(owner,l.id,l.words);for(const [k,v] of imgs)photos[k]=v;}
+  if(llUser?.uid!==owner)throw Error('Account gewijzigd.');
+  downloadJSON({format:'letterlab-lijsten-v1',exportedAt:new Date().toISOString(),lists,photos},'letterlab-'+(listId?'woordenlijst-':'woordenlijsten-')+new Date().toISOString().slice(0,10)+'.json');
   toast(lists.length+' lijst(en), '+Object.keys(photos).length+' afbeelding(en) geëxporteerd.');
- }catch(e){toast('Export mislukt: '+e.message)}
+ }catch(e){alert('Export mislukt; geen onvolledige reservekopie gemaakt. '+llCloudError(e));}
 }
 exportData=()=>ll52Export();
+function ll58ParseBackup(x){
+ if(!x||typeof x!=='object'||(!Array.isArray(x.lists)||!x.lists.length))throw Error('Geen geldige Letterlab-woordenlijstenback-up.');
+ if(x.format&&!['letterlab-lijsten-v1','letterlab-public-v1'].includes(x.format))throw Error('Dit is geen leerkracht-woordenlijstenback-up.');
+ if(x.photos!=null&&(typeof x.photos!=='object'||Array.isArray(x.photos)))throw Error('Ongeldige afbeeldingen in reservekopie.');
+ const seen=new Set(),lists=[];
+ for(const a of x.lists){
+  if(!a||typeof a.id!=='string'||!a.id||a.id.includes('/')||a.id.includes('::')||a.id==='.'||a.id==='..'||typeof a.name!=='string'||!a.name.trim()||!Array.isArray(a.words)||!a.words.length||a.words.length>150||a.words.some(w=>typeof w!=='string'||!w.trim()||w.length>60)||seen.has(a.id))throw Error('Ongeldige of dubbele lijst in reservekopie.');
+  seen.add(a.id);const words=[...new Map(a.words.map(w=>[norm(w),w])).values()];const hints={};
+  for(const w of words){const val=a.hints?.[norm(w)];if(typeof val==='string')hints[norm(w)]=val;}
+  lists.push({id:a.id,name:a.name,level:typeof a.level==='string'?a.level:'',words,hints,assigned:Array.isArray(a.assigned)?a.assigned.filter(v=>typeof v==='string'):[]});
+ }
+ const photos=new Map();for(const l of lists)for(const w of l.words){const k=l.id+'::'+norm(w),v=x.photos?.[k];if(v!=null){if(typeof v!=='string'||!/^data:image\/(webp|jpeg|png|gif);base64,/.test(v))throw Error('Ongeldige afbeelding bij '+w+' ('+l.name+').');photos.set(k,v);}}
+ return {lists,photos};
+}
+async function ll58ImportBackup(x){
+ const parsed=ll58ParseBackup(x),owner=llUser.uid;
+ const snap=await llFirestore.collection('teachers').doc(owner).collection('lists').get({source:'server'});
+ const existing=new Map(snap.docs.map(d=>[d.id,ll58ListFromDoc(d)]));
+ // A previously published list can survive a missing private copy; preserve its data too.
+ for(const incoming of parsed.lists){if(existing.has(incoming.id))continue;const d=await llPublic(owner,incoming.id).get({source:'server'});if(d.exists){const l=ll58ListFromDoc(d);l.id=incoming.id;existing.set(l.id,l);}}
+ const ownStudents=new Set(db.students.map(st=>st.id));
+ const newCount=parsed.lists.filter(l=>!existing.has(l.id)).length;
+ if(!confirm(newCount+' nieuwe lijst(en), '+(parsed.lists.length-newCount)+' bestaande lijst(en). Bestaande lijsten, toewijzingen en resultaten blijven behouden; uitsluitend ontbrekende afbeeldingen worden hersteld. Nieuwe lijsten worden online opgeslagen. Doorgaan?'))return null;
+ let completed=0,restored=0;
+ for(const incoming of parsed.lists){
+  if(llUser?.uid!==owner)throw Error('Account gewijzigd.');
+  const l=existing.get(incoming.id)||{...incoming,assigned:incoming.assigned.filter(id=>ownStudents.has(id))};
+  const old=existing.has(l.id)?await ll58ReadPhotos(owner,l.id,l.words):new Map();
+  const changes=new Map();for(const w of l.words){const key=l.id+'::'+norm(w);if(!old.has(key)&&parsed.photos.has(key))changes.set(key,await fitFirestorePhoto(parsed.photos.get(key)));}
+  await llCloudWriteList(l,changes,{keepUnused:true,refresh:false});
+  completed++;restored+=changes.size;
+ }
+ await llCloudLoadOwn();await llLoadPublished();view='teacher';render();
+ return {completed,restored};
+}
 function ll52Import(){
- if(!isTeacher())return;
+ if(!isTeacher()||!llUser||ll58Importing)return;
  const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
- input.onchange=async()=>{
-  try{
-   if(!input.files?.[0])return;
-   const x=JSON.parse(await input.files[0].text());
-   if(x.format!=='letterlab-lijsten-v1'||!Array.isArray(x.lists)||!x.lists.every(l=>typeof l.id==='string'&&typeof l.name==='string'&&Array.isArray(l.words)&&Array.isArray(l.assigned)))throw Error('Geen geldige Letterlab-woordenlijstenback-up');
-   const currentIds=new Set(db.lists.map(l=>l.id));
-   const selected=x.lists.filter(l=>!currentIds.has(l.id));
-   const skipped=x.lists.length-selected.length;
-   if(!selected.length){toast('Geen nieuwe lijsten. '+skipped+' bestaande lijst(en) overgeslagen.');return}
-   if(!confirm(selected.length+' nieuwe woordenlijst(en) toevoegen? '+skipped+' bestaande lijst(en) worden overgeslagen. Er wordt niets overschreven.'))return;
-   for(const l of selected){for(const word of l.words){const k=l.id+'::'+norm(word),v=x.photos?.[k];if(typeof v==='string'&&v.startsWith('data:image/'))await photoPut(k,v)}}
-   db.lists.push(...clone(selected));save();view='teacher';render();toast(selected.length+' woordenlijst(en) toegevoegd. '+skipped+' overgeslagen.');
-  }catch(e){toast('Import mislukt: '+e.message)}
- };
- input.click();
+ input.onchange=async()=>{if(!input.files?.[0]||ll58Importing)return;ll58Importing=true;
+  try{const x=JSON.parse(await input.files[0].text());toast('Import wordt gecontroleerd en online opgeslagen…');const result=await ll58ImportBackup(x);if(result)toast(result.completed+' lijst(en) online bevestigd; '+result.restored+' afbeelding(en) toegevoegd of hersteld.');}
+  catch(e){alert('Import niet volledig voltooid. '+llCloudError(e)+' Bewaar de JSON en probeer opnieuw; bestaande afbeeldingen worden niet overschreven.');}
+  finally{ll58Importing=false;}
+ };input.click();
 }
 importData=ll52Import;
 async function exportStudent(){if(!isStudent())return;const s=findStudent(activeStudent),lists=availableStudentLists(s.id);const keys=new Set(lists.flatMap(l=>l.words.map(w=>l.id+'::'+norm(w))));let all={...(await allPhotos()),...publishedPhotos},photos=Object.fromEntries(Object.entries(all).filter(([k])=>keys.has(k)));downloadJSON({format:'letterlab-leerling-v1',student:clone(s),lists:clone(lists),progress:Object.fromEntries(Object.entries(db.progress).filter(([k])=>k.startsWith(s.id+'::'))),results:db.results.filter(r=>r.studentId===s.id),photos},'letterlab-mijn-gegevens-'+new Date().toISOString().slice(0,10)+'.json')}
@@ -960,7 +983,9 @@ function scoreboard(result){
 let publishedLists=[];
 let publishedPhotos={};
 let publishedStatus='Bezig met ophalen…';
+let ll58PublishedError='';
 function availableStudentLists(sid){
+  if(llPupilSession)return publishedLists.filter(l=>Array.isArray(l.assigned)&&l.assigned.includes(sid)&&l.id.startsWith(llPupilSession.ownerId+'_'));
   const remoteIds=new Set(publishedLists.map(l=>l.id));
   return [...publishedLists.filter(l=>Array.isArray(l.assigned)&&l.assigned.includes(sid)),...db.lists.filter(l=>Array.isArray(l.assigned)&&l.assigned.includes(sid)&&!remoteIds.has(l.id))];
 }
@@ -1067,7 +1092,8 @@ function llCloudError(e){
   const code=e?.code||'';
   if(code==='auth/invalid-credential'||code==='auth/wrong-password'||code==='auth/user-not-found')return 'E-mailadres of wachtwoord klopt niet.';
   if(code==='auth/unauthorized-domain')return 'Dit websiteadres is niet toegestaan in Firebase Authentication. Voeg headwoofer.github.io toe onder Authorized domains.';
-  if(code==='permission-denied')return 'Toegang geweigerd. Publiceer eerst de meegeleverde Firestore-regels.';
+  if(code==='permission-denied')return 'Firebase weigert toegang. Controleer de actieve beveiligingsregels en de leerlingtoewijzing.';
+  if(code==='failed-precondition')return 'Firebase vereist mogelijk een index. '+(e.message||'');
   if(code==='resource-exhausted')return 'Firebase-limiet bereikt. Probeer later opnieuw.';
   return e?.message||'Onbekende verbindingsfout';
 }
@@ -1076,94 +1102,93 @@ function llPublicId(uid,lid){return uid+'_'+lid;}
 function llPrivate(uid,lid){return llFirestore.collection('teachers').doc(uid).collection('lists').doc(lid);}
 function llPublic(uid,lid){return llFirestore.collection('publishedLists').doc(llPublicId(uid,lid));}
 function llPublicPayload(l){return {ownerId:llUser.uid, name:l.name,level:l.level||'',words:l.words.slice(),hints:{...(l.hints||{})},assigned:Array.isArray(l.assigned)?l.assigned:[],updatedAt:firebase.firestore.FieldValue.serverTimestamp()};}
-async function llCloudLoadOwn(prefetched=null,deferSave=false){
-  if(!llUser)return;
-  const snap=prefetched||await llFirestore.collection('teachers').doc(llUser.uid).collection('lists').get();
-  db.lists=snap.docs.map(d=>({id:d.id,name:d.data().name||'Woordenlijst',level:d.data().level||'',words:Array.isArray(d.data().words)?d.data().words:[],hints:d.data().hints||{},assigned:Array.isArray(d.data().assigned)?d.data().assigned:[]}));
-  // Haal ook de afbeeldingen uit Firebase. De editor gebruikt de lokale lijst-ID,
-  // terwijl de publicatie een account-voorvoegsel op de ID heeft.
-  // Ontbrekende afbeeldingen worden nooit automatisch uit Firebase verwijderd.
-  let photoFailures=0;
-  for(const list of db.lists){
-    try{
-      const snap=await llPublic(llUser.uid,list.id).collection('photos').get();
-      for(const doc of snap.docs){
-        const word=list.words.find(w=>llPhotoId(w)===doc.id);
-        const image=doc.data().image;
-        if(!word||typeof image!=='string'||!image.startsWith('data:image/'))continue;
-        const localKey=list.id+'::'+norm(word);
-        // Houd een eventueel nieuwe, nog niet gepubliceerde lokale foto intact.
-        if(!await photoGet(localKey))await photoPut(localKey,image);
-      }
-    }catch(error){photoFailures++;console.error('Letterlab: afbeeldingen ophalen mislukt voor '+list.name,error);}
-  }
-  if(photoFailures)toast('Let op: afbeeldingen van '+photoFailures+' lijst(en) konden niet worden geladen. Niet opnieuw opslaan.');
-  // Existing local data remain in a one-time migration copy; do not silently publish them.
-  if(!deferSave)save();
+function ll58AccessRef(owner,sid,lid){return llStudentDoc(owner,sid).collection('assignedLists').doc(lid);}
+function ll58ListFromDoc(d){const a=d.data();return {id:d.id,name:a.name||'Woordenlijst',level:a.level||'',words:Array.isArray(a.words)?a.words:[],hints:a.hints||{},assigned:Array.isArray(a.assigned)?a.assigned:[]};}
+async function ll58ReadPhotos(owner,lid,words){
+ const parent=llPublic(owner,lid);const doc=await parent.get({source:'server'});
+ if(!doc.exists)return new Map();
+ const snap=await parent.collection('photos').get({source:'server'}),photos=new Map(),byId=new Map(words.map(w=>[llPhotoId(w),w]));
+ for(const d of snap.docs){const w=byId.get(d.id),v=d.data().image;if(w&&typeof v==='string'&&v.startsWith('data:image/'))photos.set(lid+'::'+norm(w),v);}
+ return photos;
 }
-async function llCloudWriteList(l){
-  if(!llUser)throw Error('Log eerst online in als leerkracht.');
-  if(!l||!Array.isArray(l.words)||!l.words.length)throw Error('Deze lijst bevat geen woorden.');
-  const data=llPublicPayload(l), privateData={...data,assigned:Array.isArray(l.assigned)?l.assigned:[]};
-  // Firestore supports a maximum document size of 1 MiB. Photos are separate documents.
-  await llPrivate(llUser.uid,l.id).set(privateData);
-  await llPublic(llUser.uid,l.id).set(data);
-  const imageCollection=llPublic(llUser.uid,l.id).collection('photos');
-  const existing=await imageCollection.get();
-  const current=new Set(l.words.map(w=>llPhotoId(w)));
-  for(const doc of existing.docs)if(!current.has(doc.id))await doc.ref.delete();
-  for(const word of l.words){
-    const key=l.id+'::'+norm(word);
-    const value=await photoGet(key);
-    const ref=imageCollection.doc(llPhotoId(word));
-    if(value){
-      const optimized=await fitFirestorePhoto(value);
-      if(optimized!==value)await photoPut(key,optimized);
-      await ref.set({ownerId:llUser.uid,image:optimized});
-    }else if(llExplicitPhotoDeletes.has(key)){
-      // A missed local photo is not an explicit delete.
-      await ref.delete().catch(e=>{if(e.code!=='not-found')throw e});
-      llExplicitPhotoDeletes.delete(key);
-    }
-  }
-  await llLoadPublished();
+async function llCloudLoadOwn(prefetched=null,deferSave=false){
+ if(!llUser)return;const owner=llUser.uid;
+ const snap=prefetched||await llFirestore.collection('teachers').doc(owner).collection('lists').get({source:'server'});
+ const lists=snap.docs.map(ll58ListFromDoc),photos=new Map();let failures=0;
+ for(const l of lists){try{for(const [k,v] of await ll58ReadPhotos(owner,l.id,l.words))photos.set(k,v);}catch(e){failures++;console.error('Afbeeldingen ophalen:',l.name,e);}}
+ if(llUser?.uid!==owner)return;
+ db.lists=lists;ll58OwnPhotos=photos;
+ if(failures)toast('Firebase-afbeeldingen van '+failures+' lijst(en) niet opgehaald. Probeer opnieuw vóór export.');
+ if(!deferSave)save();
+}
+// All metadata writes are atomic across private and published list documents.
+// Photos are separate documents; only explicit changes are written/deleted.
+async function llCloudWriteList(l,changes=new Map(),options={}){
+ if(!llUser)throw Error('Log eerst online in als leerkracht.');
+ if(!l||!Array.isArray(l.words)||!l.words.length)throw Error('Deze lijst bevat geen woorden.');
+ const owner=llUser.uid,data=llPublicPayload(l),privateRef=llPrivate(owner,l.id),publicRef=llPublic(owner,l.id);
+ const allowed=new Map(l.words.map(w=>[l.id+'::'+norm(w),llPhotoId(w)]));
+ const prepared=[];
+ for(const [key,val] of changes){if(!allowed.has(key))continue;prepared.push([key,allowed.get(key),val===null?null:await fitFirestorePhoto(val)]);}
+ if(llUser?.uid!==owner)throw Error('Account gewijzigd.');
+ const before=await privateRef.get({source:'server'}),oldAssigned=before.exists&&Array.isArray(before.data().assigned)?before.data().assigned:[];
+ const assigned=new Set(data.assigned),allAssigned=new Set([...oldAssigned,...assigned]);
+ if(allAssigned.size>450)throw Error('Te veel leerlingtoewijzingen om in één veilige opslagactie te verwerken.');
+ const batch=llFirestore.batch();batch.set(privateRef,data);batch.set(publicRef,data);
+ // The protected per-pupil index avoids relying on the global array query.
+ for(const sid of allAssigned){const ref=ll58AccessRef(owner,sid,l.id);if(assigned.has(sid))batch.set(ref,{listId:l.id});else batch.delete(ref);}
+ await batch.commit();
+ const collection=publicRef.collection('photos');
+ for(const [key,photoId,val] of prepared){
+  if(llUser?.uid!==owner)throw Error('Account gewijzigd.');
+  const ref=collection.doc(photoId);if(val===null){const prior=await ref.get({source:'server'});if(prior.exists)await ref.delete();}else await ref.set({ownerId:owner,image:val});
+  const check=await ref.get({source:'server'});if(val===null?check.exists:!check.exists||check.data().image!==val)throw Error('Afbeelding niet online bevestigd: '+key);
+  if(val===null)ll58OwnPhotos.delete(key);else ll58OwnPhotos.set(key,val);
+ }
+ if(!options.keepUnused){
+  const existing=await collection.get({source:'server'}),ids=new Set(allowed.values());
+  for(const d of existing.docs)if(!ids.has(d.id))await d.ref.delete();
+ }
+ if(llUser?.uid!==owner)throw Error('Account gewijzigd.');
+ const [privateCheck,publicCheck]=await Promise.all([privateRef.get({source:'server'}),publicRef.get({source:'server'})]);
+ for(const check of [privateCheck,publicCheck]){const a=check.data();if(!check.exists||a.ownerId!==owner||a.name!==l.name||JSON.stringify(a.words)!==JSON.stringify(l.words)||JSON.stringify(a.assigned)!==JSON.stringify(data.assigned))throw Error('Woordenlijst of leerlingtoewijzing niet online bevestigd.');}
+ if(options.refresh!==false)await llLoadPublished();
 }
 async function llCloudDeleteList(lid){
   if(!llUser)return;
   const photos=await llPublic(llUser.uid,lid).collection('photos').get();
   for(const doc of photos.docs)await doc.ref.delete();
-  await llPublic(llUser.uid,lid).delete();
-  await llPrivate(llUser.uid,lid).delete();
+  const owner=llUser.uid,privateRef=llPrivate(owner,lid),old=await privateRef.get({source:'server'}),assigned=old.exists&&Array.isArray(old.data().assigned)?old.data().assigned:[];
+  const batch=llFirestore.batch();for(const sid of assigned)batch.delete(ll58AccessRef(owner,sid,lid));batch.delete(llPublic(owner,lid));batch.delete(privateRef);await batch.commit();
   await llLoadPublished();
 }
 async function llLoadPublished(){
-  if(!llCloudReady)return;
-  try{
-    const collection=llFirestore.collection('publishedLists');
-     // No cross-school list scans: query only the signed-in teacher or the pupil's assigned lists.
-     if(!llUser && !llPupilSession){publishedLists=[];publishedPhotos={};publishedStatus='Log in om woordenlijsten te bekijken.';return;}
-     const snap=llPupilSession
-       ? await collection.where('ownerId','==',llPupilSession.ownerId).where('assigned','array-contains',llPupilSession.studentId).get()
-       : await collection.where('ownerId','==',llUser.uid).get();
-    const good=[];const images={};
-    for(const doc of snap.docs){
-      const p=doc.data();if(!Array.isArray(p.words)||typeof p.name!=='string')continue;
-      const lid=doc.id;
-      good.push({id:lid,name:p.name,level:p.level||'',words:p.words.filter(w=>typeof w==='string'),hints:p.hints||{},assigned:Array.isArray(p.assigned)?p.assigned:[]});
-      const imgs=await doc.ref.collection('photos').get();
-      for(const row of imgs.docs){const val=row.data();if(typeof val.image==='string'&&val.image.startsWith('data:image/')){
-        const word=p.words.find(w=>llPhotoId(w)===row.id);
-        if(word)images[lid+'::'+norm(word)]=val.image;
-      }}
-    }
-    publishedLists=good;
-    publishedPhotos=images;
-    publishedStatus=good.length+' online woordenlijsten via Firebase';
-    if(view==='student'&&isStudent())render();else updatePublishedStatus();
-  }catch(e){
-    publishedStatus='Online woordenlijsten niet beschikbaar: '+llCloudError(e);
-    console.error('Letterlab lijstladen:',e);updatePublishedStatus();
+ if(!llCloudReady)return false;
+ const pupil=llPupilSession,owner=pupil?.ownerId||llUser?.uid;
+ if(!owner){publishedLists=[];publishedPhotos={};publishedStatus='Log in om woordenlijsten te bekijken.';ll58PublishedError='';return false;}
+ const same=()=>pupil?llPupilSession?.uid===pupil.uid&&llPupilSession?.studentId===pupil.studentId&&llCloudAuth.currentUser?.uid===pupil.uid:llUser?.uid===owner&&!llPupilSession;
+ try{
+  let query=llFirestore.collection('publishedLists').where('ownerId','==',owner);
+  if(pupil)query=query.where('assigned','array-contains',pupil.studentId);
+  let docs=[],indexWarning='';
+  if(pupil){
+   // First try the legacy filtered query; if its rules or index reject it, retrieve exact ids from the protected per-pupil index.
+   try{docs=(await query.get({source:'server'})).docs;}catch(queryError){
+    const index=await llStudentDoc(owner,pupil.studentId).collection('assignedLists').get({source:'server'});
+    if(!index.docs.length)throw queryError;
+    for(const entry of index.docs){try{const d=await llPublic(owner,entry.id).get({source:'server'});if(d.exists)docs.push(d);}catch(e){indexWarning='Niet alle publicaties konden worden geopend. Laat je leerkracht Publicaties herstellen kiezen.';console.warn('Publicatie:',entry.id,e);}}
+   }
+  }else docs=(await query.get({source:'server'})).docs;
+  const good=[],images={};let failures=0;
+  for(const doc of docs){const p=doc.data();if(!Array.isArray(p.words)||typeof p.name!=='string'||p.ownerId!==owner||(pupil&&(!Array.isArray(p.assigned)||!p.assigned.includes(pupil.studentId)||!doc.id.startsWith(owner+'_'))))continue;
+   const lid=doc.id;good.push({id:lid,name:p.name,level:p.level||'',words:p.words.filter(w=>typeof w==='string'),hints:p.hints||{},assigned:Array.isArray(p.assigned)?p.assigned:[]});
+   // One inaccessible photo collection must not hide the rest of the lists.
+   if(pupil){try{const imgs=await doc.ref.collection('photos').get({source:'server'});for(const row of imgs.docs){const val=row.data(),word=p.words.find(w=>llPhotoId(w)===row.id);if(word&&typeof val.image==='string'&&val.image.startsWith('data:image/'))images[lid+'::'+norm(word)]=val.image;}}catch(e){failures++;console.error('Afbeeldingen ophalen:',lid,e);}}
   }
+  if(!same())return false;
+  publishedLists=good;publishedPhotos=images;ll58PublishedError=[indexWarning,failures?'Afbeeldingen van '+failures+' lijst(en) konden niet online worden opgehaald. Vernieuw om opnieuw te proberen.':''].filter(Boolean).join(' ');
+  publishedStatus=good.length+' online woordenlijsten via Firebase'+(ll58PublishedError?' · '+ll58PublishedError:'');updatePublishedStatus();return !failures&&!indexWarning;
+ }catch(e){if(!same())return false;publishedLists=[];publishedPhotos={};ll58PublishedError=llCloudError(e);publishedStatus='Online woordenlijsten niet beschikbaar: '+ll58PublishedError;console.error('Letterlab lijstladen:',e);updatePublishedStatus();return false;}
 }
 // Namespaced IDs prevent collisions when teachers use the same local list ID.
 // Local photo keys stay unchanged for teacher editing; published keys use public IDs.
@@ -1226,6 +1251,7 @@ async function llOpenTeacherSession(u){
    step='leerlingen verwerken';await llCloudLoadStudents(pupils);
    if(llCloudAuth.currentUser?.uid!==u.uid)return;
    auth={role:'teacher',firebaseUid:u.uid};view='teacher';
+   step='publicaties ophalen';await llLoadPublished();if(llCloudAuth.currentUser?.uid!==u.uid)return;
    step='dashboard openen';render();
    llTeacherRetryUser=null;llTeacherLoginNotice=null;
    toast('Online ingelogd. Jouw gegevens zijn opgehaald.');
@@ -1284,25 +1310,32 @@ async function llMigrateLocal(){
   const candidates=(old.lists||[]).filter(l=>!db.lists.some(a=>a.id===l.id));
   if(!candidates.length)return toast('Geen nieuwe lokale lijsten gevonden.');
   if(!confirm(candidates.length+' eerder gemaakte woordenlijsten publiceren vanuit deze browser? Controleer of ze geen persoonsgegevens bevatten.'))return;
-  for(const l of candidates){await llCloudWriteList(l);db.lists.push(l)}
+  for(const l of candidates){const changes=new Map();for(const w of l.words){const k=l.id+'::'+norm(w),v=await photoGet(k);if(v)changes.set(k,v);}await llCloudWriteList(l,changes);db.lists.push(l)}
   save();render();toast(candidates.length+' lijsten online geplaatst.');
 }
 // The existing editor already saves all hints and moves image files. Upload after that finishes.
-const llOldSaveList=saveList;
 saveList=async function(e){
-  if(!llUser)return toast('Log eerst in via Firebase.');
-  await llOldSaveList(e);
-  if(view!=='teacher')return;
-  const saved=editingId?findList(editingId):db.lists[db.lists.length-1];
-  if(!saved)return;
-  try{
-    await moveDraftPhotos(saved.id,saved.words);
-    await llCloudWriteList(saved);
-    toast('Woordenlijst online opgeslagen en gepubliceerd.');
-  }catch(err){console.error(err);alert('De lijst is lokaal opgeslagen maar niet volledig gepubliceerd! '+llCloudError(err));}
+ e.preventDefault();if(!isTeacher()||!llUser||ll58Saving)return;
+ if(ll58PhotoLoads)return toast('Wacht tot de afbeelding is verwerkt.');
+ const name=document.getElementById('list-name').value.trim(),level=document.getElementById('list-level').value;
+ const words=[...new Map(currentWordList().map(w=>[norm(w),w])).values()];
+ if(!name||!words.length||words.length>150||words.some(w=>w.length>60))return toast('Vul een naam en 1–150 woorden van maximaal 60 tekens in.');
+ const oldId=editingId, lid=oldId||'l_'+id(),old=findList(lid), hints={};
+ for(const w of words){const k=norm(w),v=draftHints[k]??old?.hints?.[k];if(v?.trim())hints[k]=v.trim();}
+ const assigned=[...document.querySelectorAll('.assignment:checked')].map(x=>x.value);
+ const l={id:lid,name,level,words,hints,assigned},changes=new Map();
+ for(const w of words){const key=(oldId||'draft')+'::'+norm(w);if(ll58PhotoEdits.has(key))changes.set(lid+'::'+norm(w),ll58PhotoEdits.get(key));}
+ ll58Saving=true;const buttons=[...document.querySelectorAll('.ll-list-editor button[type="submit"]')];buttons.forEach(b=>b.disabled=true);
+ // Reuse the same ID on retry if a new list was partially written.
+ if(!oldId){editingId=lid;for(const [k,v] of changes)ll58PhotoEdits.set(k,v);for(const k of [...ll58PhotoEdits.keys()])if(k.startsWith('draft::'))ll58PhotoEdits.delete(k);}
+ try{await llCloudWriteList(l,changes);const i=db.lists.findIndex(a=>a.id===lid);if(i<0)db.lists.push(l);else db.lists[i]=l;ll58PhotoEdits.clear();llExplicitPhotoDeletes.clear();save();view='teacher';render();toast('Woordenlijst, toewijzingen en afbeeldingswijzigingen online bevestigd.');}
+ catch(err){console.error(err);alert('Opslaan niet volledig bevestigd. Blijf in deze editor en probeer opnieuw. '+llCloudError(err));}
+ finally{ll58Saving=false;buttons.forEach(b=>b.disabled=false);}
 };
-const llOldDuplicate=duplicateList;
-duplicateList=function(lid){if(!llUser)return toast('Log eerst online in.');const before=new Set(db.lists.map(l=>l.id));llOldDuplicate(lid);const next=db.lists.find(l=>!before.has(l.id));if(next)llCloudWriteList(next).catch(e=>alert('Kopie niet online gepubliceerd: '+llCloudError(e)));};
+duplicateList=async function(lid){
+ if(!llUser||!isTeacher())return;const l=findList(lid);if(!l)return;
+ try{const source=await ll58ReadPhotos(llUser.uid,lid,l.words),next={...clone(l),id:'l_'+id(),name:l.name+' (kopie)'},changes=new Map();for(const [k,v] of source)changes.set(next.id+k.slice(lid.length),v);await llCloudWriteList(next,changes);db.lists.push(next);save();render();toast('Kopie online opgeslagen.');}catch(e){alert('Kopie niet volledig online bevestigd: '+llCloudError(e));}
+};
 const llOldDelete=deleteList;
 deleteList=function(lid){if(!llUser)return toast('Log eerst online in.');const before=db.lists.some(l=>l.id===lid);llOldDelete(lid);if(before&&!db.lists.some(l=>l.id===lid))llCloudDeleteList(lid).catch(e=>alert('Lijst lokaal verwijderd, maar niet online: '+llCloudError(e)));};
 const llOldImport=importData;
@@ -1315,7 +1348,6 @@ if(llCloudReady){
     if(!u||u.isAnonymous||llTeacherLoginBusy||llTeacherLoadJob||isTeacher())return;
     llOpenTeacherSession(u).catch(e=>console.error('Herstel sessie:',e));
   });
-  llLoadPublished();
 }
 
 
@@ -1588,16 +1620,6 @@ studentHome=function(){llOriginalStudentHomeV2();if(isStudent())llStudentStartBu
 
 // A pupil only sees the published lists of the teacher who issued their code.
 // This is an interface filter; public published lists remain deliberately readable.
-const llOriginalLoadPublishedV2=llLoadPublished;
-llLoadPublished=async function(){
-  await llOriginalLoadPublishedV2();
-  if(llPupilSession){
-    const prefix=llPupilSession.ownerId+'_';
-    publishedLists=publishedLists.filter(l=>l.id.startsWith(prefix)&&Array.isArray(l.assigned)&&l.assigned.includes(llPupilSession.studentId));
-    publishedPhotos=Object.fromEntries(Object.entries(publishedPhotos).filter(([k])=>k.startsWith(prefix)));
-    publishedStatus=publishedLists.length+' woordenlijsten van jouw leerkracht';
-  }
-};
 refreshPublishedLists=llLoadPublished;
 
 const llOriginalUpdateProgress=updateProgress;
@@ -1973,7 +1995,12 @@ function llTResultSummary(r){return `<button class="llt-test-summary" data-actio
 function llTResultDetails(r){const answers=Array.isArray(r.answers)?r.answers:[];return `<details class="llt-result-row"><summary><div><strong>${esc(llTResultName(r))}</strong><small>${esc(r.listName||'Woordenlijst')} · ${esc(llTDate(r.date,true))}</small></div><span class="llt-result-score ${r.correct===r.total?'llt-green':''}">${esc(r.correct)}/${esc(r.total)}</span></summary><div class="llt-answers">${answers.length?`<div class="llt-answers-toolbar"><label><input type="checkbox" onchange="this.closest('.llt-answers').classList.toggle('only-errors',this.checked)"> Alleen fouten tonen</label></div><div class="llt-answer llt-answer-header"><span>Doelwoord</span><span>Geschreven</span><span>Resultaat</span></div>${answers.map(a=>`<div class="llt-answer ${a.correct?'llt-answer-correct':'llt-answer-wrong'}"><strong>${esc(a.word)}</strong><span class="${a.correct?'':'llt-error'}">${typeof a.typed==='string'?esc(a.typed||'(leeg)'):'Niet opgeslagen'}</span><span class="${a.correct?'llt-green':'llt-error'}" aria-label="${a.correct?'Goed':'Onjuist'}">${a.correct?'✓':'×'}</span></div>`).join('')}${answers.every(a=>a.correct)?'<p class="llt-no-errors muted">Alle woorden goed geschreven.</p>':''}`:'<p class="muted">Geen losse antwoorden opgeslagen.</p>'}</div></details>`}
 function llTResults(){const s=llTState();const all=llTAllResults();const students=llTRoster();for(const r of all)if(r.studentId&&!students.some(x=>x.id===r.studentId))students.push({id:r.studentId,name:r.studentName||'Leerling'});const lists=llTLists();for(const r of all){const id=llTListId(r);if(id&&!lists.some(x=>x.id===id))lists.push({id,name:r.listName||'Woordenlijst'})}return llTPageHeader('Toetsresultaten',llTSyncButton())+`<p class="micro muted llt-sync-info" role="status">${esc(llTSyncStatus())}</p>${llTDataNotice('results')}<section class="card"><div class="llt-filter-grid llt-result-filters"><label class="field">Leerling<select data-filter="resultStudent">${llTOptions(students,s.resultStudent,'Alle leerlingen')}</select></label><label class="field">Woordenlijst<select data-filter="resultList">${llTOptions(lists,s.resultList,'Alle woordenlijsten')}</select></label><details class="llt-period" ${s.from||s.to?'open':''}><summary class="btn" id="llt-period-label">${s.from||s.to?'Periode aanpassen':'Alle datums'}</summary><div class="llt-period-fields"><label class="field">Vanaf<input type="date" data-filter="from" value="${esc(s.from)}"></label><label class="field">Tot en met<input type="date" data-filter="to" value="${esc(s.to)}"></label><p class="micro muted">Leeg betekent: geen datumgrens.</p></div></details></div><div class="llt-section-title llt-filter-caption"><span id="llt-result-count" class="micro muted" aria-live="polite"></span><button class="btn ghost small" data-action="reset-results">Filters wissen</button></div><div id="llt-result-rows"></div></section>`}
 function llTResultRows(){const s=llTState(),target=document.getElementById('llt-result-rows');if(!target)return;const from=s.from?new Date(s.from+'T00:00:00').getTime():-Infinity,to=s.to?new Date(s.to+'T23:59:59.999').getTime():Infinity;const all=llTAllResults();const rows=all.filter(r=>(!s.resultStudent||r.studentId===s.resultStudent)&&(!s.resultList||llTListId(r)===s.resultList)&&llTTime(r.date)>=from&&llTTime(r.date)<=to);document.getElementById('llt-result-count').textContent=llTCount(rows.length,'toets','toetsen')+' · nieuwste eerst';target.innerHTML=rows.map(llTResultDetails).join('')||'<p class="muted llt-no-results">Geen toetsen gevonden.</p>'}
-function llTListManagement(){const s=llTState(),levels=[...new Set(llTLists().map(l=>l.level||'Overig'))].sort(llTOrder);return llTPageHeader('Woordenlijsten',`<button class="btn" onclick="importData()">Importeren</button><button class="btn" onclick="exportData()">Alle woordenlijsten exporteren</button><button class="btn primary" data-action="new-list">${llTIcon('plus')} Nieuwe lijst</button>`)+`<section class="card"><div class="llt-filter-grid llt-list-filters"><label class="field">Zoeken<input type="search" data-filter="listQuery" placeholder="Naam van woordenlijst" value="${esc(s.listQuery)}"></label><label class="field">Groep / categorie<select data-filter="level"><option value="">Alle groepen</option>${levels.map(x=>`<option value="${esc(x)}" ${x===s.level?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label class="field">Weergave<select data-filter="archive"><option value="active" ${s.archive==='active'?'selected':''}>Actieve lijsten</option><option value="archived" ${s.archive==='archived'?'selected':''}>Archief</option><option value="all" ${s.archive==='all'?'selected':''}>Alle lijsten</option></select></label></div><div class="llt-filter-caption llt-section-title"><span id="llt-list-count" class="micro muted" aria-live="polite"></span></div><div id="llt-list-rows"></div><p class="micro muted llt-footnote">Archiveren ordent alleen dit beheeroverzicht op dit apparaat. De lijst en voortgang blijven beschikbaar voor leerlingen.</p></section>`}
+async function ll58RestorePublications(){
+ if(!llUser||!isTeacher()||ll58Restoring)return;
+ if(!confirm('Bestaande online woordenlijsten opnieuw publiceren met hun huidige leerlingtoewijzingen? Er worden geen afbeeldingen of resultaten verwijderd.'))return;
+ ll58Restoring=true;try{const owner=llUser.uid,snap=await llFirestore.collection('teachers').doc(owner).collection('lists').get({source:'server'});let n=0;for(const d of snap.docs){const l=ll58ListFromDoc(d);await llCloudWriteList(l,new Map(),{keepUnused:true,refresh:false});n++;}await llCloudLoadOwn();const ok=await llLoadPublished();render();if(!ok)throw Error(ll58PublishedError||'Publicaties konden niet worden opgehaald.');toast(n+' publicaties en toewijzingen online bevestigd.');}catch(e){alert('Herstel niet volledig bevestigd: '+llCloudError(e));}finally{ll58Restoring=false;}
+}
+function llTListManagement(){const s=llTState(),levels=[...new Set(llTLists().map(l=>l.level||'Overig'))].sort(llTOrder);return llTPageHeader('Woordenlijsten',`<button class="btn" onclick="importData()">Importeren</button><button class="btn" onclick="exportData()">Alle woordenlijsten exporteren</button><button class="btn" onclick="ll58RestorePublications()">Publicaties herstellen</button><button class="btn primary" data-action="new-list">${llTIcon('plus')} Nieuwe lijst</button>`)+`<section class="card"><div class="llt-filter-grid llt-list-filters"><label class="field">Zoeken<input type="search" data-filter="listQuery" placeholder="Naam van woordenlijst" value="${esc(s.listQuery)}"></label><label class="field">Groep / categorie<select data-filter="level"><option value="">Alle groepen</option>${levels.map(x=>`<option value="${esc(x)}" ${x===s.level?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label class="field">Weergave<select data-filter="archive"><option value="active" ${s.archive==='active'?'selected':''}>Actieve lijsten</option><option value="archived" ${s.archive==='archived'?'selected':''}>Archief</option><option value="all" ${s.archive==='all'?'selected':''}>Alle lijsten</option></select></label></div><div class="llt-filter-caption llt-section-title"><span id="llt-list-count" class="micro muted" aria-live="polite"></span></div>${ll58PublishedError?`<p class="notice" role="status">${esc(ll58PublishedError)}</p>`:''}<div id="llt-list-rows"></div><p class="micro muted llt-footnote">Archiveren ordent alleen dit beheeroverzicht op dit apparaat. De lijst en voortgang blijven beschikbaar voor leerlingen.</p></section>`}
 function llTListRows(){const s=llTState(),target=document.getElementById('llt-list-rows');if(!target)return;const archive=llTArchived();const lists=llTLists().filter(l=>norm(l.name).includes(norm(s.listQuery))&&(!s.level||(l.level||'Overig')===s.level)&&(s.archive==='all'||(s.archive==='archived')===archive.has(l.id)));document.getElementById('llt-list-count').textContent=llTCount(lists.length,'woordenlijst','woordenlijsten');target.innerHTML=lists.map(l=>{
  const published=llUser&&publishedLists.some(p=>p.id===llUser.uid+'_'+l.id),assigned=(l.assigned||[]).filter(id=>db.students.some(st=>st.id===id)).length;
  const availability=llUser?(published?'Gepubliceerd · '+llTCount(assigned,'toegewezen leerling','toegewezen leerlingen'):'Online lijst · publicatie niet bevestigd'):llTCount(assigned,'toegewezen leerling','toegewezen leerlingen');
@@ -2021,7 +2048,7 @@ function llTAction(event){const b=event.target.closest('button[data-action]');if
   case 'sync-settings':{
     if(!llUser)return;const owner=llUser.uid,notice=document.getElementById('llt-settings-sync');b.disabled=true;if(notice)notice.textContent='Gegevens ophalen…';
     (async()=>{try{await llCloudLoadOwn();if(llUser?.uid!==owner)return;await llCloudSyncPendingStudents();if(llUser?.uid!==owner)return;await llCloudLoadStudents();if(llUser?.uid!==owner)return;if(notice?.isConnected)notice.textContent='Vernieuwd · '+llTDate(Date.now(),true);llTeacherInsights.timestamp=null;}catch(e){if(notice?.isConnected){notice.textContent='Ophalen mislukt: '+llCloudError(e);notice.classList.add('llt-error');}}finally{if(b.isConnected)b.disabled=false;}})();break;}
-  case 'sync-lists':if(!llUser)return toast('Log eerst online in.');b.disabled=true;llCloudLoadOwn().then(()=>{if(view==='teacher'&&isTeacher())render();toast('Online lijsten vernieuwd')}).catch(e=>{b.disabled=false;toast(llCloudError(e))});break;
+  case 'sync-lists':if(!llUser)return toast('Log eerst online in.');b.disabled=true;llCloudLoadOwn().then(()=>llLoadPublished()).then(()=>{if(view==='teacher'&&isTeacher())render();toast('Online lijsten vernieuwd')}).catch(e=>{b.disabled=false;toast(llCloudError(e))});break;
   case 'sync-students':if(!llUser)return toast('Log eerst online in.');b.disabled=true;llCloudSyncPendingStudents().then(()=>llCloudLoadStudents()).then(()=>{if(view==='teacher'&&isTeacher())render();toast('Online leerlingen vernieuwd')}).catch(e=>{b.disabled=false;toast(llCloudError(e))});break;
   case 'reset-demo':if(llUser)return toast('Log eerst uit en gebruik een lokale proefomgeving. Online gegevens blijven intact.');resetAll();break;
  }
@@ -2030,11 +2057,11 @@ function llTFilter(event){const field=event.target.closest('[data-filter]');if(!
 function teacher(){if(!isTeacher())return logout();const s=llTState();layout(`<div class="llt-workspace"><nav class="llt-nav" aria-label="Leerkrachtomgeving">${llTSections.map(([key,label])=>`<button type="button" data-page="${key}" ${s.page===key?'aria-current="page"':''}>${label}</button>`).join('')}</nav><div id="llt-content"></div></div>`);const root=document.querySelector('.llt-workspace');root.querySelector('.llt-nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)llTGo(b.dataset.page)});root.addEventListener('click',llTAction);root.addEventListener('input',llTFilter);root.addEventListener('change',llTFilter);const brand=document.querySelector('.brand');if(brand)brand.onclick=()=>llTGo('overview');llTRenderContent();llTNeedsData()}
 function reports(){if(!isTeacher())return logout();llTState().page='results';view='teacher';teacher()}
 const llTLogoutBefore=logout;
-logout=function(){if(isTeacher()){llTSession=null;llTeacherInsights={owner:null,loading:false,students:{},timestamp:null,roster:''}}return llTLogoutBefore()};
+logout=function(){ll58PhotoEdits.clear();ll58OwnPhotos.clear();publishedLists=[];publishedPhotos={};ll58PublishedError='';if(isTeacher()){llTSession=null;llTeacherInsights={owner:null,loading:false,students:{},timestamp:null,roster:''}}return llTLogoutBefore()};
 // Online publication intentionally uses the existing public-list availability model.
 // Retain the old assignment field, but don't imply that it controls online access.
 const llTEditListBefore=editList;
-editList=function(){if(isTeacher())llTState().page='lists';for(const key of Object.keys(draftHints))delete draftHints[key];llTEditListBefore();const form=document.querySelector('.ll-list-editor');if(!form)return;const words=document.getElementById('list-words');words.addEventListener('input',llEditorCount);llEditorCount();const actions=form.querySelector('.row.wrap:last-child');if(actions){const top=document.createElement('div');top.className='ll-list-top-actions';top.innerHTML='<button type="submit" class="btn primary">Lijst opslaan</button>';form.prepend(top);}};
+editList=function(){ll58PhotoEdits.clear();llExplicitPhotoDeletes.clear();if(isTeacher())llTState().page='lists';for(const key of Object.keys(draftHints))delete draftHints[key];llTEditListBefore();const form=document.querySelector('.ll-list-editor');if(!form)return;const words=document.getElementById('list-words');words.addEventListener('input',llEditorCount);llEditorCount();const actions=form.querySelector('.row.wrap:last-child');if(actions){const top=document.createElement('div');top.className='ll-list-top-actions';top.innerHTML='<button type="submit" class="btn primary">Lijst opslaan</button>';form.prepend(top);}};
 
 render();
 </script>
