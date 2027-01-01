@@ -604,7 +604,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <style>
 /* Swiss Fresh: no change to the approved progress colours or pictograms. */
 .ll64-name{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
-.ll64-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.55em;height:1.55em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.25em;line-height:1;background:#edf2ed;border-radius:8px}
+.ll64-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.55em;height:1.55em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.25em;line-height:1;background:transparent;border-radius:0}
 .ll64-avatar-prompt{margin-left:auto}
 .ll64-avatar-modal{width:min(720px,94vw);max-width:720px;max-height:90dvh;overflow:auto}
 .ll64-avatar-groups{display:grid;gap:18px;margin:18px 0}
@@ -625,9 +625,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .ll64-settings{margin:16px 0;border-top:1px solid #d9dcd8;padding:12px 0}
 .ll64-settings>summary{font-weight:600;cursor:pointer}
 .ll-student-header .ll-dash-refresh{width:44px;height:44px;min-width:44px;padding:0;justify-content:center}
-.ll63-roster-head,.ll63-roster-row{grid-template-columns:minmax(110px,1fr) minmax(150px,1.7fr) minmax(150px,1.4fr) 20px!important}
+/* Equal measurement scales: the gap hosts a hairline, so neither bar loses width. */
+.ll63-roster-head,.ll63-roster-row{
+ grid-template-columns:minmax(148px,.9fr) minmax(0,1.5fr) minmax(0,1.5fr) 20px!important;
+ column-gap:22px;row-gap:0;
+}
+.ll63-roster-head{grid-template-areas:"name practice test arrow"}
+.ll63-roster-head>span:nth-child(1){grid-area:name}
+.ll63-roster-head>span:nth-child(2){grid-area:practice;display:block;position:relative}
+.ll63-roster-head>span:nth-child(3){grid-area:test;text-align:left!important;justify-self:start}
+.ll63-roster-row{grid-template-areas:"name practice test arrow";align-items:stretch}
+.ll63-roster-name{grid-area:name;align-self:center;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px}
+.ll63-roster-name .ll64-avatar,.llt-manage-label.ll653-person .ll64-avatar{width:52px;height:52px;font-size:44px;background:transparent}
+.ll653-person-text{min-width:0;overflow-wrap:anywhere;display:block}
+.ll653-person-text strong{display:block}
+.llt-manage-label.ll653-person{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px}
+.llt-heading h1.ll64-name{gap:14px}
+.llt-heading h1.ll64-name .ll64-avatar{font-size:62px;width:68px;height:68px}
+@media print{
+ .ll63-roster-name,.llt-manage-label.ll653-person{grid-template-columns:34px minmax(0,1fr);gap:8px}
+ .ll63-roster-name .ll64-avatar,.llt-manage-label.ll653-person .ll64-avatar{width:34px;height:34px;font-size:30px}
+}
+.ll653-diagnostics{margin-top:12px}
+.ll653-diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.85rem;line-height:1.55;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px;margin:10px 0 0}
+
+.ll63-roster-practice{grid-area:practice;position:relative}
+.ll63-roster-test{grid-area:test}
+.ll63-roster-row>.llt-icon{grid-area:arrow;align-self:center}
+.ll63-roster-head>span:nth-child(2)::after,.ll63-roster-practice::after{
+ content:"";position:absolute;right:-11px;width:1px;background:var(--border);pointer-events:none;
+}
+.ll63-roster-head>span:nth-child(2)::after{top:-4px;bottom:-4px}
+.ll63-roster-practice::after{top:-13px;bottom:-13px}
 .ll63-roster-test{text-align:left!important;min-width:0}
-.ll63-roster-test .ll63-bar,.ll63-roster-practice .ll63-bar{height:25px;min-width:0}
+.ll63-roster-test .ll63-bar,.ll63-roster-practice .ll63-bar,.ll63-roster-row .ll631-unmeasured{height:26px;min-width:0;width:100%;margin:0;box-sizing:border-box}
 .ll63-roster-test small,.ll63-roster-practice small{display:block;color:#656e70;margin-top:5px}
 .ll64-mobile-label{display:none}
 .ll63-roster-row .ll63-roster-test .ll63-bar{width:100%}
@@ -636,17 +667,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  .ll63-student-grid>.ll63-current{grid-column:1/-1!important;grid-row:1!important}
  .ll63-student-grid>.ll64-words{grid-column:1/-1!important;grid-row:2!important}
  .ll63-student-grid>.ll64-student-test{grid-column:1/-1!important;grid-row:3!important}
- .ll63-roster-head{display:none!important}
- .ll63-roster-row{grid-template-columns:minmax(0,1fr) 20px!important;gap:10px!important;text-align:left!important}
- .ll63-roster-name{grid-column:1;grid-row:1}
- .ll63-roster-practice{grid-column:1;grid-row:2}
- .ll63-roster-test{grid-column:1;grid-row:3}
- .ll63-roster-row>.llt-icon{grid-column:2;grid-row:1/4;align-self:center;display:block!important}
- .ll64-mobile-label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px;color:#626c6e}
  .ll-student-header{flex-wrap:wrap}
  .ll64-avatar-prompt{margin-left:0}
 }
-@media print{.ll64-settings,.ll64-avatar-prompt{display:none!important}}
+@media screen and (max-width:760px){
+ .ll63-roster-head{display:none!important}
+ .ll63-roster-row{grid-template-columns:minmax(0,1fr) 20px!important;grid-template-areas:"name arrow" "practice arrow" "test arrow";gap:10px!important;text-align:left!important;padding:12px 0}
+ .ll63-roster-row>.llt-icon{align-self:center;display:block!important}
+ .ll63-roster-practice::after{display:none}
+ .ll64-mobile-label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px;color:#626c6e}
+}
+@media print{
+ .ll64-settings,.ll64-avatar-prompt{display:none!important}
+ .ll63-roster-head,.ll63-roster-row{display:grid!important;grid-template-columns:minmax(122px,.9fr) minmax(0,1.5fr) minmax(0,1.5fr)!important;grid-template-areas:"name practice test";column-gap:22px}
+ .ll63-roster-head>span:nth-child(2){display:block}
+ .ll63-roster-row>.llt-icon,.ll64-mobile-label{display:none!important}
+ .ll63-roster-practice::after{display:block}
+}
 @media(min-width:701px){
  .ll63-student-grid>.ll63-panel.ll64-words:nth-child(2){grid-column:1/-1;grid-row:2}
  .ll63-student-grid>.ll63-panel.ll64-student-test:nth-child(3){grid-column:2;grid-row:1}
@@ -2430,9 +2467,9 @@ function llTTogglePictureCode(button){
 window.addEventListener('blur',llTHidePictureCodes);
 window.addEventListener('pagehide',llTHidePictureCodes);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)llTHidePictureCodes();});
-function llTStudentRows(){const target=document.getElementById('llt-student-rows');if(!target)return;const s=llTState(),students=llTRoster().filter(st=>(norm(st.name).includes(norm(s.studentQuery))||norm(st.username).includes(norm(s.studentQuery)))&&(s.studentStatus==='all'||(s.studentStatus==='ready')===!!st.pictureCode));document.getElementById('llt-student-count').textContent=llTCount(students.length,'leerling','leerlingen');target.innerHTML=students.map(st=>{const sid=esc(st.id);return `<div class="llt-manage-row"><div class="llt-manage-label"><strong class="ll64-name">${ll64AvatarMarkup(st.id)}${esc(st.name)}</strong><small>${esc(st.username||'Geen gebruikersnaam')} · ${st.pictureCode?'4 plaatjes ingesteld':'Plaatjes nog instellen'}</small></div>${llTCodeButton(st)}<div class="llt-manage-actions"><button class="btn small" data-action="student-detail" data-id="${sid}" title="Ontwikkeling" aria-label="Ontwikkeling">${llTIcon('chart')}</button><details class="llt-menu"><summary class="btn small" title="Leerling beheren" aria-label="Leerling beheren">${llTIcon('more')}</summary><div class="llt-menu-items"><button class="btn ghost small" data-action="rename-student" data-id="${sid}">Naam wijzigen</button>${llUser?`<button class="btn ghost small" data-action="avatar-student" data-id="${sid}">Avatar wijzigen</button>`:''}<button class="btn ghost small" data-action="edit-student" data-id="${sid}">Inlog wijzigen</button>${llUser?`<button class="btn ghost small" data-action="access-student" data-id="${sid}">${st.enrollmentToken?'Toegang herstellen':'Online toegang activeren'}</button>`:''}<button class="btn ghost danger small" data-action="delete-student" data-id="${sid}">Leerling verwijderen</button></div></details></div></div>`}).join('')||'<p class="muted llt-no-results">Geen leerlingen gevonden.</p>'}
+function llTStudentRows(){const target=document.getElementById('llt-student-rows');if(!target)return;const s=llTState(),students=llTRoster().filter(st=>(norm(st.name).includes(norm(s.studentQuery))||norm(st.username).includes(norm(s.studentQuery)))&&(s.studentStatus==='all'||(s.studentStatus==='ready')===!!st.pictureCode));document.getElementById('llt-student-count').textContent=llTCount(students.length,'leerling','leerlingen');target.innerHTML=students.map(st=>{const sid=esc(st.id);return `<div class="llt-manage-row"><div class="llt-manage-label ll653-person">${ll64AvatarMarkup(st.id,true)}<span class="ll653-person-text"><strong>${esc(st.name)}</strong><small>${esc(st.username||'Geen gebruikersnaam')} · ${st.pictureCode?'4 plaatjes ingesteld':'Plaatjes nog instellen'}</small></span></div>${llTCodeButton(st)}<div class="llt-manage-actions"><button class="btn small" data-action="student-detail" data-id="${sid}" title="Ontwikkeling" aria-label="Ontwikkeling">${llTIcon('chart')}</button><details class="llt-menu"><summary class="btn small" title="Leerling beheren" aria-label="Leerling beheren">${llTIcon('more')}</summary><div class="llt-menu-items"><button class="btn ghost small" data-action="rename-student" data-id="${sid}">Naam wijzigen</button>${llUser?`<button class="btn ghost small" data-action="avatar-student" data-id="${sid}">Avatar wijzigen</button>`:''}<button class="btn ghost small" data-action="edit-student" data-id="${sid}">Inlog wijzigen</button>${llUser?`<button class="btn ghost small" data-action="access-student" data-id="${sid}">${st.enrollmentToken?'Toegang herstellen':'Online toegang activeren'}</button>`:''}<button class="btn ghost danger small" data-action="delete-student" data-id="${sid}">Leerling verwijderen</button></div></details></div></div>`}).join('')||'<p class="muted llt-no-results">Geen leerlingen gevonden.</p>'}
 function llTPairing(){return `<details class="card llt-pair"><summary>Chromebook koppelen</summary><p class="muted">Vul het zescijferige nummer van de leerling in en keur de koppeling goed.</p><div class="llt-pair-fields"><label class="field">Koppelnummer<input id="ll-approve-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="12" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)" placeholder="123456" autocomplete="off"></label><label class="field">Leerling<select id="ll-approve-student"><option value="">Kies leerling</option>${llTRoster().map(st=>`<option value="${esc(st.id)}">${esc(st.name)} (${esc(st.username||'')})</option>`).join('')}</select></label><button class="btn primary" data-action="pair">Koppeling goedkeuren</button></div><p id="ll-approve-feedback" role="status" class="micro muted"></p></details>`}
-function llTSettings(){return llTPageHeader('Instellingen')+`<div class="llt-settings"><section class="card llt-account"><div class="llt-section-title"><h2>Account</h2><span class="llt-state ${llUser?'llt-state-done':''}">${llUser?'Online ingelogd':'Lokaal'}</span></div>${llUser?`<p class="muted">${esc(llUser.email||'Firebase-account')}</p><button class="btn small" data-action="reset-password">Wachtwoord wijzigen via e-mail</button>`:`<button class="btn small" data-action="credentials">Mijn gebruikersnaam / wachtwoord wijzigen</button>`}</section><section class="card"><h2>Uitspraak</h2><p class="muted">Instellingen voor dit apparaat.</p><div class="form-grid"><label class="field">Nederlandse stem<select id="voice-choice" onchange="setVoiceChoice(this.value)"><option value="auto">Automatisch beste Nederlandse stem</option></select></label><label class="field">Spreeksnelheid<select id="voice-rate" onchange="setVoiceRate(this.value)"><option value="0.75">Extra rustig</option><option value="0.9">Rustig</option><option value="1">Normaal</option><option value="1.1">Iets sneller</option></select></label></div><div class="llt-button-row"><button class="btn primary" onclick="testVoice()">Test uitspraak</button><button class="btn ll61-icon-btn" onclick="refreshVoices(true)" title="Stemmen opnieuw zoeken" aria-label="Stemmen opnieuw zoeken">${llTIcon('refresh')}</button></div><div id="voice-status" class="notice" aria-live="polite">Nederlandse stemmen worden opgezocht…</div><details class="llt-small-details"><summary>Geen Nederlandse stem beschikbaar?</summary><p class="micro muted">Voeg een Nederlandse stem toe via de apparaatinstellingen. De browser moet tekst-naar-spraak ondersteunen.</p></details></section><section class="card"><h2>Synchronisatie</h2><p class="muted">${llUser?'Lijsten worden online gepubliceerd voor gekoppelde leerlingen.':'Niet online aangemeld.'}</p><div class="llt-button-row"><button class="btn" data-action="sync-settings" ${llUser?'':'disabled'}>${llTIcon('refresh')} Lijsten en leerlingen vernieuwen</button><button class="btn" onclick="ll58RestorePublications()" ${llUser?'':'disabled'}>Publicaties herstellen</button></div><p class="micro muted" id="llt-settings-sync" role="status"></p><details class="llt-small-details"><summary>Gegevens uit oudere versies</summary><p class="micro muted">Herstel uitsluitend oude lokale gegevens. Importeren en exporteren kan bij Woordenlijsten.</p>${llUser?`<div class="llt-button-row"><button class="btn small" onclick="llMigrateLocal()">Oude woordenlijsten overnemen</button><button class="btn small" onclick="llMigrateStudents()">Oude leerlingen overnemen</button></div>`:'<p class="micro muted">Log online in om oude gegevens over te zetten.</p>'}</details></section>${!llUser?`<section class="card llt-danger-panel"><details><summary>Geavanceerd · proefgegevens herstellen</summary><p class="muted">Dit vervangt uitsluitend lokale gegevens door proefgegevens. Het is geen herstel van de online database.</p><button class="btn danger" data-action="reset-demo">Proefgegevens herstellen</button></details></section>`:''}</div>`}
+function llTSettings(){return llTPageHeader('Instellingen')+`<div class="llt-settings"><section class="card llt-account"><div class="llt-section-title"><h2>Account</h2><span class="llt-state ${llUser?'llt-state-done':''}">${llUser?'Online ingelogd':'Lokaal'}</span></div>${llUser?`<p class="muted">${esc(llUser.email||'Firebase-account')}</p><button class="btn small" data-action="reset-password">Wachtwoord wijzigen via e-mail</button>`:`<button class="btn small" data-action="credentials">Mijn gebruikersnaam / wachtwoord wijzigen</button>`}</section><section class="card"><h2>Uitspraak</h2><p class="muted">Instellingen voor dit apparaat.</p><div class="form-grid"><label class="field">Nederlandse stem<select id="voice-choice" onchange="setVoiceChoice(this.value)"><option value="auto">Automatisch beste Nederlandse stem</option></select></label><label class="field">Spreeksnelheid<select id="voice-rate" onchange="setVoiceRate(this.value)"><option value="0.75">Extra rustig</option><option value="0.9">Rustig</option><option value="1">Normaal</option><option value="1.1">Iets sneller</option></select></label></div><div class="llt-button-row"><button class="btn primary" onclick="testVoice()">Test uitspraak</button><button class="btn ll61-icon-btn" onclick="refreshVoices(true)" title="Stemmen opnieuw zoeken" aria-label="Stemmen opnieuw zoeken">${llTIcon('refresh')}</button></div><div id="voice-status" class="notice" aria-live="polite">Nederlandse stemmen worden opgezocht…</div><details class="llt-small-details"><summary>Geen Nederlandse stem beschikbaar?</summary><p class="micro muted">Voeg een Nederlandse stem toe via de apparaatinstellingen. De browser moet tekst-naar-spraak ondersteunen.</p></details></section><section class="card"><h2>Synchronisatie</h2><p class="muted">${llUser?'Lijsten worden online gepubliceerd voor gekoppelde leerlingen.':'Niet online aangemeld.'}</p><div class="llt-button-row"><button class="btn" data-action="sync-settings" ${llUser?'':'disabled'}>${llTIcon('refresh')} Lijsten en leerlingen vernieuwen</button><button class="btn" onclick="ll58RestorePublications()" ${llUser?'':'disabled'}>Publicaties herstellen</button></div><p class="micro muted" id="llt-settings-sync" role="status"></p><details class="llt-small-details ll653-diagnostics" ontoggle="if(this.open)ll653RenderDiagnostics()"><summary>Technische diagnose</summary><p class="micro muted">Metingen in dit tabblad. Geen nieuwe databaseverzoeken. Dit zijn schattingen, geen Firebase-factureringsgegevens.</p><button class="btn small" type="button" onclick="ll653RenderDiagnostics()">Meting bijwerken</button><pre id="ll653-diagnostic-output" aria-live="polite"></pre></details><details class="llt-small-details"><summary>Gegevens uit oudere versies</summary><p class="micro muted">Herstel uitsluitend oude lokale gegevens. Importeren en exporteren kan bij Woordenlijsten.</p>${llUser?`<div class="llt-button-row"><button class="btn small" onclick="llMigrateLocal()">Oude woordenlijsten overnemen</button><button class="btn small" onclick="llMigrateStudents()">Oude leerlingen overnemen</button></div>`:'<p class="micro muted">Log online in om oude gegevens over te zetten.</p>'}</details></section>${!llUser?`<section class="card llt-danger-panel"><details><summary>Geavanceerd · proefgegevens herstellen</summary><p class="muted">Dit vervangt uitsluitend lokale gegevens door proefgegevens. Het is geen herstel van de online database.</p><button class="btn danger" data-action="reset-demo">Proefgegevens herstellen</button></details></section>`:''}</div>`}
 function llTRenderContent(){const target=document.getElementById('llt-content');if(!target||!isTeacher())return;const page=llTState().page;target.innerHTML=page==='lists'?llTListManagement():page==='students'?llTStudents():page==='results'?llTResults():page==='settings'?llTSettings():llTOverview();
  if(page==='overview')llTOverviewPeople();if(page==='lists')llTListRows();if(page==='students')llTStudentRows();if(page==='results')llTResultRows();if(page==='settings'){refreshVoices(false);setTimeout(()=>refreshVoices(false),650);setTimeout(()=>refreshVoices(false),1800)}
  document.querySelectorAll('.llt-nav button').forEach(b=>{const active=b.dataset.page===page;b.classList.toggle('is-current',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -2490,7 +2527,7 @@ editList=function(){ll58PhotoEdits.clear();llExplicitPhotoDeletes.clear();if(isT
 
 /* Letterlab 6.3 — adaptieve woordstatus; existing Firebase document paths/payload keys
    remain unchanged. Versioned metadata lives in the existing history map. */
-const LL_VERSION='6.5', LL_YEAR=2027, LL63_META='@letterlab:6.3@';
+const LL_VERSION='6.5.3', LL_YEAR=2027, LL63_META='@letterlab:6.3@';
 const LL63_LABELS=['In één keer goed','Na oefenen goed','Nog oefenen'];
 const ll63Key=w=>'w:'+String(w).normalize('NFC');
 const ll63Sig=l=>JSON.stringify(l.words.map(ll63Key).sort());
@@ -2772,7 +2809,7 @@ llTOverviewPeople=function(){
  const target=document.getElementById('llt-overview-people'),pager=document.getElementById('llt-overview-pages');if(!target||!pager)return;
  const s=llTState(),l=llTSelectedList();if(!l)return;
  const rows=llTRows(l).filter(r=>(s.overviewStatus==='all'||r.status===s.overviewStatus)&&(norm(r.st.name).includes(norm(s.overviewQuery))||norm(r.st.username).includes(norm(s.overviewQuery))));
- target.innerHTML=rows.map(r=>'<button type="button" class="ll63-roster-row" data-action="pupil" data-id="'+esc(r.st.id)+'"><div class="ll63-roster-name"><strong class="ll64-name">'+ll64AvatarMarkup(r.st.id)+esc(r.st.name)+'</strong><small>'+esc(llTStatus(r))+'</small></div><div class="ll63-roster-practice"><span class="ll64-mobile-label">Oefenen</span>'+ll631RosterPractice(r,l)+'</div><div class="ll63-roster-test"><span class="ll64-mobile-label">Laatste toets</span>'+(r.r?ll63TestBar(r.r)+'<small>'+ll63Score(r.r)+' · '+r.r.correct+'/'+r.r.total+'</small>':r.testMissing?'<div class="ll631-unmeasured"></div><small>Niet beschikbaar</small>':'<div class="ll631-unmeasured"></div><small>Nog geen toets</small>')+'</div>'+llTIcon('chevron')+'</button>').join('')||'<p class="muted">Geen leerlingen gevonden.</p>';
+ target.innerHTML=rows.map(r=>'<button type="button" class="ll63-roster-row" data-action="pupil" data-id="'+esc(r.st.id)+'"><div class="ll63-roster-name">'+ll64AvatarMarkup(r.st.id,true)+'<span class="ll653-person-text"><strong>'+esc(r.st.name)+'</strong><small>'+esc(llTStatus(r))+'</small></span></div><div class="ll63-roster-practice"><span class="ll64-mobile-label">Oefenen</span>'+ll631RosterPractice(r,l)+'</div><div class="ll63-roster-test"><span class="ll64-mobile-label">Laatste toets</span>'+(r.r?ll63TestBar(r.r)+'<small>'+ll63Score(r.r)+' · '+r.r.correct+'/'+r.r.total+'</small>':r.testMissing?'<div class="ll631-unmeasured"></div><small>Niet beschikbaar</small>':'<div class="ll631-unmeasured"></div><small>Nog geen toets</small>')+'</div>'+llTIcon('chevron')+'</button>').join('')||'<p class="muted">Geen leerlingen gevonden.</p>';
  pager.innerHTML='<span class="micro muted">'+llTCount(rows.length,'leerling','leerlingen')+'</span>';
 };
 llTIndividual=function(l,row){
@@ -2885,7 +2922,7 @@ const ll64AvatarKey=(owner,sid)=>owner+'::'+sid;
 const ll64AvatarRef=(owner,kind,id)=>llFirestore.collection('teachers').doc(owner).collection(kind).doc(id);
 const ll64Owner=()=>isTeacher()?llUser?.uid:llPupilSession?.ownerId;
 function ll64Avatar(sid){return LL64_AVATARS.get(ll64AvatarSelections.get(ll64AvatarKey(ll64Owner(),sid)))||''}
-function ll64AvatarMarkup(sid){const a=ll64Avatar(sid);return a?'<span class="ll64-avatar" aria-hidden="true">'+esc(a)+'</span>':''}
+function ll64AvatarMarkup(sid,reserve=false){const a=ll64Avatar(sid);return a||reserve?'<span class="ll64-avatar" aria-hidden="true">'+esc(a)+'</span>':''}
 async function ll64ReadAvatar(owner,sid){
  const s=await ll65Get(ll64AvatarRef(owner,'avatarSelections',sid),'avatar-leerling');
  const a=s.exists?s.data().avatarId:null;
@@ -3110,6 +3147,18 @@ function ll65ProgressFingerprint(p){
  const value=JSON.stringify(stable(llPracticePayload(p)));let a=2166136261,b=3335557771;for(let i=0;i<value.length;i++){a=Math.imul(a^value.charCodeAt(i),16777619);b=Math.imul(b^value.charCodeAt(i),2246822519)}return value.length+':'+(a>>>0).toString(16)+':'+(b>>>0).toString(16);
 }
 const ll65Counters={};
+const ll653PendingReads=new Map();let ll653ReadSeq=0,ll653ReadErrors=0,ll653LastReadMs=0;
+function ll653Diagnostics(){
+ const totals=Object.values(ll65Counters).reduce((a,r)=>({requests:a.requests+r.requests,reads:a.reads+r.reads,writes:a.writes+r.writes,deletes:a.deletes+r.deletes}),{requests:0,reads:0,writes:0,deletes:0});
+ const now=Date.now(),pending=Array.from(ll653PendingReads.values(),r=>({action:r.label,seconds:Math.max(0,Math.floor((now-r.started)/1000))}));
+ return {...totals,pending,errors:ll653ReadErrors,lastReadMs:ll653LastReadMs,networkOnline:typeof navigator==='undefined'?null:navigator.onLine};
+}
+function ll653RenderDiagnostics(){
+ if(!isTeacher())return;
+ const el=document.getElementById('ll653-diagnostic-output');if(!el)return;
+ const d=ll653Diagnostics();
+ el.textContent=['Gemeten leesverzoeken: '+d.requests,'Geschatte documentreads: '+d.reads,'Gemeten schrijfbewerkingen: '+d.writes,'Gemeten verwijderingen: '+d.deletes,'Openstaande leesverzoeken: '+d.pending.length,'Mislukte leesverzoeken: '+d.errors,'Duur laatst afgerond leesverzoek: '+(d.lastReadMs?d.lastReadMs+' ms':'—'),...d.pending.map(p=>'• '+p.action+' · '+p.seconds+' s'+(p.seconds>=10?' (langdurig)':''))].join('\n');
+}
 function ll65Count(name,reads=0,writes=0,deletes=0,requests=0){
  const row=ll65Counters[name]||(ll65Counters[name]={requests:0,reads:0,writes:0,deletes:0});
  row.requests+=requests;row.reads+=reads;row.writes+=writes;row.deletes+=deletes;
@@ -3118,8 +3167,12 @@ window.letterlabUsage=()=>JSON.parse(JSON.stringify(ll65Counters));
 window.letterlabResetUsage=()=>{for(const key of Object.keys(ll65Counters))delete ll65Counters[key]};
 async function ll65Get(ref,label){
  ll65Count(label,0,0,0,1);
- const snap=await ref.get({source:'server'});
- ll65Count(label,Math.max(1,Array.isArray(snap.docs)?snap.docs.length:1));return snap;
+ const id=++ll653ReadSeq,started=Date.now();ll653PendingReads.set(id,{label,started});
+ try{
+  const snap=await ref.get({source:'server'});
+  ll65Count(label,Math.max(1,Array.isArray(snap.docs)?snap.docs.length:1));return snap;
+ }catch(e){ll653ReadErrors++;throw e}
+ finally{ll653PendingReads.delete(id);ll653LastReadMs=Math.max(0,Date.now()-started)}
 }
 function ll65Version(data){
  const ts=data?.updatedAt;
