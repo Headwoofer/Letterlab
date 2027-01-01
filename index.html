@@ -601,6 +601,58 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
+<style>
+/* Swiss Fresh: no change to the approved progress colours or pictograms. */
+.ll64-name{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+.ll64-avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.55em;height:1.55em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.25em;line-height:1;background:#edf2ed;border-radius:8px}
+.ll64-avatar-prompt{margin-left:auto}
+.ll64-avatar-modal{width:min(720px,94vw);max-width:720px;max-height:90dvh;overflow:auto}
+.ll64-avatar-groups{display:grid;gap:18px;margin:18px 0}
+.ll64-avatar-groups h3{margin:0 0 8px;font-size:15px}
+.ll64-avatar-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.ll64-avatar-choice{min-height:44px;aspect-ratio:1;border:1px solid #d8dcd8;background:#fff;border-radius:7px;font-size:clamp(23px,3vw,32px);line-height:1;padding:2px;cursor:pointer}
+.ll64-avatar-choice.chosen{background:#e8f1e9;border:2px solid #385f4b}
+.ll64-avatar-choice:disabled{filter:grayscale(1);opacity:.35;cursor:not-allowed}
+.ll64-register-link{border-top:1px solid #d9dcd8;padding-top:16px;margin-top:18px;display:grid;gap:8px}
+.ll64-register-link p{margin:0}
+.ll64-goal{margin:12px 0;color:#25332c}
+.ll64-round-note{margin-top:20px;padding-top:14px;border-top:1px solid #d9dcd8}
+.ll63-student-grid>.ll63-current{grid-column:1;grid-row:1}
+.ll63-student-grid>.ll64-student-test{grid-column:2;grid-row:1}
+.ll63-student-grid>.ll64-words{grid-column:1/-1;grid-row:2}
+.ll63-student-grid>.ll63-development{grid-column:1/-1}
+.ll63-student-grid select{min-height:44px}
+.ll64-settings{margin:16px 0;border-top:1px solid #d9dcd8;padding:12px 0}
+.ll64-settings>summary{font-weight:600;cursor:pointer}
+.ll-student-header .ll-dash-refresh{width:44px;height:44px;min-width:44px;padding:0;justify-content:center}
+.ll63-roster-head,.ll63-roster-row{grid-template-columns:minmax(110px,1fr) minmax(150px,1.7fr) minmax(150px,1.4fr) 20px!important}
+.ll63-roster-test{text-align:left!important;min-width:0}
+.ll63-roster-test .ll63-bar,.ll63-roster-practice .ll63-bar{height:25px;min-width:0}
+.ll63-roster-test small,.ll63-roster-practice small{display:block;color:#656e70;margin-top:5px}
+.ll64-mobile-label{display:none}
+.ll63-roster-row .ll63-roster-test .ll63-bar{width:100%}
+@media(max-width:700px){
+ .ll64-avatar-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .ll63-student-grid>.ll63-current{grid-column:1/-1!important;grid-row:1!important}
+ .ll63-student-grid>.ll64-words{grid-column:1/-1!important;grid-row:2!important}
+ .ll63-student-grid>.ll64-student-test{grid-column:1/-1!important;grid-row:3!important}
+ .ll63-roster-head{display:none!important}
+ .ll63-roster-row{grid-template-columns:minmax(0,1fr) 20px!important;gap:10px!important;text-align:left!important}
+ .ll63-roster-name{grid-column:1;grid-row:1}
+ .ll63-roster-practice{grid-column:1;grid-row:2}
+ .ll63-roster-test{grid-column:1;grid-row:3}
+ .ll63-roster-row>.llt-icon{grid-column:2;grid-row:1/4;align-self:center;display:block!important}
+ .ll64-mobile-label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px;color:#626c6e}
+ .ll-student-header{flex-wrap:wrap}
+ .ll64-avatar-prompt{margin-left:0}
+}
+@media print{.ll64-settings,.ll64-avatar-prompt{display:none!important}}
+@media(min-width:701px){
+ .ll63-student-grid>.ll63-panel.ll64-words:nth-child(2){grid-column:1/-1;grid-row:2}
+ .ll63-student-grid>.ll63-panel.ll64-student-test:nth-child(3){grid-column:2;grid-row:1}
+}
+
+</style>
 </head>
 <body>
 <div id="app"><main style="max-width:650px;margin:48px auto;padding:24px;font-family:system-ui;color:#22352f"><h1>Letterlab</h1><p>Deze applicatie heeft JavaScript nodig. Zie je alleen deze melding? Dan opent je apparaat het bestand als voorbeeldweergave in plaats van als website.</p><p>Upload <strong>index.html</strong> naar GitHub Pages en open de https-link in Safari.</p></main></div><div aria-live="polite" class="toast hidden" id="toast" role="status"></div><div id="modal-root"></div>
@@ -650,7 +702,7 @@ const HERO_IMAGE='data:image/webp;base64,UklGRjYqAgBXRUJQVlA4WAoAAAAQAAAASwQAJQI
 const SAMPLE={version:1,students:[],lists:[],progress:{},results:[]};
 const clone=x=>JSON.parse(JSON.stringify(x));
 let db=load(),view='home',activeStudent=null,session=null,editingId=null,modalKind=null,saveTimer=null;
-const PICTURES=['🐱','🐶','🦊','🐸','🐼','🐙','🦋','🐢','🚀','🌈','🍎','⭐'];
+const PICTURES=['🐱','🐶','🦊','🐸','🐼','🐙','🦋','🐢','🚀','🌈','🍎','⭐','🐝','🐌','🍓','🍌','🎈','☀️'];
 let auth=null,chosenPictures=[],picturePurpose=null;
 function isTeacher(){return auth?.role==='teacher'}
 function isStudent(){return auth?.role==='student' && auth.id===activeStudent}
@@ -1524,7 +1576,7 @@ function llTeacherSetBusy(busy){
 }
 const llOriginalTeacherLoginView=teacherLoginView;
 teacherLoginView=function(){
- layout(`<section class="card login-box"><button class="btn ghost small" onclick="navigate('home')">${llTIcon('back')} Terug</button><h1>Inloggen als leerkracht</h1><form class="stack" onsubmit="teacherLogin(event)"><label class="field">E-mailadres<input id="login-user" type="email" autocomplete="username" required placeholder="naam@school.nl"></label><label class="field">Wachtwoord<input id="login-pass" type="password" autocomplete="current-password" required></label><button class="btn primary big" id="ll-teacher-login-submit" type="submit">Inloggen</button></form><button class="btn ghost small" id="ll-teacher-reset" type="button" style="margin-top:14px" onclick="llResetPassword()">Wachtwoord vergeten?</button><div id="ll-teacher-login-notice" class="ll-login-notice" role="status" aria-live="polite" hidden><p id="ll-teacher-login-message"></p><button id="ll-teacher-login-retry" class="btn small" type="button" onclick="llRetryTeacherLoad()" hidden>Gegevens opnieuw ophalen</button></div><p class="micro muted">Gebruik het e-mailadres en wachtwoord van je leerkrachtaccount.</p></section>`);
+ layout(`<section class="card login-box"><button class="btn ghost small" onclick="navigate('home')">${llTIcon('back')} Terug</button><h1>Inloggen als leerkracht</h1><form class="stack" onsubmit="teacherLogin(event)"><label class="field">E-mailadres<input id="login-user" type="email" autocomplete="username" required placeholder="naam@school.nl"></label><label class="field">Wachtwoord<input id="login-pass" type="password" autocomplete="current-password" required></label><button class="btn primary big" id="ll-teacher-login-submit" type="submit">Inloggen</button></form><button class="btn ghost small" id="ll-teacher-reset" type="button" style="margin-top:14px" onclick="llResetPassword()">Wachtwoord vergeten?</button><div id="ll-teacher-login-notice" class="ll-login-notice" role="status" aria-live="polite" hidden><p id="ll-teacher-login-message"></p><button id="ll-teacher-login-retry" class="btn small" type="button" onclick="llRetryTeacherLoad()" hidden>Gegevens opnieuw ophalen</button></div><div class="ll64-register-link"><p>Nog geen account?</p><button class="btn" type="button" onclick="ll64RegisterView()">Account aanmaken</button></div></section>`);
  if(llTeacherRetryUser?.email)document.getElementById('login-user').value=llTeacherRetryUser.email;
  if(llTeacherLoginNotice)llTeacherShowNotice(llTeacherLoginNotice.text,llTeacherLoginNotice.kind,llTeacherLoginNotice.retry);
  llTeacherSetBusy(llTeacherLoginBusy);
@@ -1540,7 +1592,7 @@ async function llOpenTeacherSession(u){
   llTeacherSetBusy(true);llTeacherShowNotice('Aangemeld bij Firebase. Woordenlijsten en leerlingen worden opgehaald.');
   let step='lokale reservekopie';
   try{
-   if(!localStorage.getItem(KEY+'-voor-cloud'))localStorage.setItem(KEY+'-voor-cloud',JSON.stringify(db));
+   if(!localStorage.getItem(ll64BackupKey()))localStorage.setItem(ll64BackupKey(),JSON.stringify(db));
    // Fetch both authoritative snapshots before replacing either local cache.
    step='woordenlijsten';const lists=await llFirestore.collection('teachers').doc(u.uid).collection('lists').get({source:'server'});
    step='leerlingen';const pupils=await llFirestore.collection('teachers').doc(u.uid).collection('students').get({source:'server'});
@@ -1604,7 +1656,7 @@ logout=function(){if(llUser&&llCloudAuth)llCloudAuth.signOut().catch(console.err
 
 async function llMigrateLocal(){
   if(!llUser)return toast('Log eerst in.');
-  const raw=localStorage.getItem(KEY+'-voor-cloud');if(!raw)return toast('Geen eerdere lokale lijsten gevonden.');
+  const raw=localStorage.getItem(ll64BackupKey());if(!raw)return toast('Geen eerdere lokale lijsten gevonden.');
   let old;try{old=JSON.parse(raw)}catch(e){return toast('Lokale back-up is ongeldig.')}
   const candidates=(old.lists||[]).filter(l=>!db.lists.some(a=>a.id===l.id));
   if(!candidates.length)return toast('Geen nieuwe lokale lijsten gevonden.');
@@ -1719,7 +1771,7 @@ deleteStudent=function(id){
 };
 async function llMigrateStudents(){
   if(!llUser)return toast('Log eerst online in.');
-  let old;try{old=JSON.parse(localStorage.getItem(KEY+'-voor-cloud')||'null')}catch(e){}
+  let old;try{old=JSON.parse(localStorage.getItem(ll64BackupKey())||'null')}catch(e){}
   if(!old||!Array.isArray(old.students))return toast('Geen lokale leerlingback-up gevonden.');
   const candidates=old.students.filter(s=>llValidStudent(s)&&!s.localPupil&&!db.students.some(x=>x.id===s.id));
   if(!candidates.length)return toast('Geen lokale leerlingen om over te zetten.');
@@ -1967,7 +2019,7 @@ function llSixDigitPairCode(){
   return String(a[0]%1000000).padStart(6,'0');
 }
 function llPairHtml(code){
-  return `<div style="margin-top:20px;padding:18px;border:1px solid #cad4d0;border-radius:12px;background:#f8faf8" id="ll-pair-panel"><p class="eyebrow">NIEUWE CHROMEBOOK</p><p>Laat je leerkracht dit nummer zien:</p><div style="font:700 clamp(28px,6vw,46px) Inter, sans-serif;letter-spacing:.18em;margin:12px 0">${esc(code.slice(0,3))} ${esc(code.slice(3))}</div><p class="micro muted">Het nummer is 10 minuten geldig. Je leerkracht kiest jouw leerlingprofiel en geeft toestemming. Alleen dit nummer geeft niemand toegang.</p><button class="btn primary" type="button" onclick="llCheckPairApproval()">Leerkracht heeft gekoppeld · Verder</button><button class="btn small" type="button" onclick="llCancelPair()">Annuleren</button><p id="ll-pair-status" role="status" class="micro muted" style="margin-top:8px"></p></div>`;
+  return `<div style="margin-top:20px;padding:18px;border:1px solid #cad4d0;border-radius:12px;background:#f8faf8" id="ll-pair-panel"><p class="eyebrow">NIEUWE CHROMEBOOK</p><p>Laat je leerkracht dit nummer zien:</p><div style="font:700 clamp(28px,6vw,46px) Inter, sans-serif;letter-spacing:.18em;margin:12px 0">${esc(code)}</div><p class="micro muted">Het nummer is 10 minuten geldig. Je leerkracht kiest jouw leerlingprofiel en geeft toestemming. Alleen dit nummer geeft niemand toegang.</p><button class="btn primary" type="button" onclick="llCheckPairApproval()">Leerkracht heeft gekoppeld · Verder</button><button class="btn small" type="button" onclick="llCancelPair()">Annuleren</button><p id="ll-pair-status" role="status" class="micro muted" style="margin-top:8px"></p></div>`;
 }
 async function llCancelPair(){
   if(llPendingPair){try{await llPairCollection().doc(llPendingPair.uid).delete();}catch(e){console.warn(e)}}
@@ -2350,8 +2402,8 @@ function llTTogglePictureCode(button){
 window.addEventListener('blur',llTHidePictureCodes);
 window.addEventListener('pagehide',llTHidePictureCodes);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)llTHidePictureCodes();});
-function llTStudentRows(){const target=document.getElementById('llt-student-rows');if(!target)return;const s=llTState(),students=llTRoster().filter(st=>(norm(st.name).includes(norm(s.studentQuery))||norm(st.username).includes(norm(s.studentQuery)))&&(s.studentStatus==='all'||(s.studentStatus==='ready')===!!st.pictureCode));document.getElementById('llt-student-count').textContent=llTCount(students.length,'leerling','leerlingen');target.innerHTML=students.map(st=>{const sid=esc(st.id);return `<div class="llt-manage-row"><div class="llt-manage-label"><strong>${esc(st.name)}</strong><small>${esc(st.username||'Geen gebruikersnaam')} · ${st.pictureCode?'4 plaatjes ingesteld':'Plaatjes nog instellen'}</small></div>${llTCodeButton(st)}<div class="llt-manage-actions"><button class="btn small" data-action="student-detail" data-id="${sid}" title="Ontwikkeling" aria-label="Ontwikkeling">${llTIcon('chart')}</button><details class="llt-menu"><summary class="btn small" title="Leerling beheren" aria-label="Leerling beheren">${llTIcon('more')}</summary><div class="llt-menu-items"><button class="btn ghost small" data-action="rename-student" data-id="${sid}">Naam wijzigen</button><button class="btn ghost small" data-action="edit-student" data-id="${sid}">Inlog wijzigen</button>${llUser?`<button class="btn ghost small" data-action="access-student" data-id="${sid}">${st.enrollmentToken?'Toegang herstellen':'Online toegang activeren'}</button>`:''}<button class="btn ghost danger small" data-action="delete-student" data-id="${sid}">Leerling verwijderen</button></div></details></div></div>`}).join('')||'<p class="muted llt-no-results">Geen leerlingen gevonden.</p>'}
-function llTPairing(){return `<details class="card llt-pair"><summary>Chromebook koppelen</summary><p class="muted">Vul het zescijferige nummer van de leerling in en keur de koppeling goed.</p><div class="llt-pair-fields"><label class="field">Koppelnummer<input id="ll-approve-code" type="text" inputmode="numeric" maxlength="7" placeholder="123 456" autocomplete="off"></label><label class="field">Leerling<select id="ll-approve-student"><option value="">Kies leerling</option>${llTRoster().map(st=>`<option value="${esc(st.id)}">${esc(st.name)} (${esc(st.username||'')})</option>`).join('')}</select></label><button class="btn primary" data-action="pair">Koppeling goedkeuren</button></div><p id="ll-approve-feedback" role="status" class="micro muted"></p></details>`}
+function llTStudentRows(){const target=document.getElementById('llt-student-rows');if(!target)return;const s=llTState(),students=llTRoster().filter(st=>(norm(st.name).includes(norm(s.studentQuery))||norm(st.username).includes(norm(s.studentQuery)))&&(s.studentStatus==='all'||(s.studentStatus==='ready')===!!st.pictureCode));document.getElementById('llt-student-count').textContent=llTCount(students.length,'leerling','leerlingen');target.innerHTML=students.map(st=>{const sid=esc(st.id);return `<div class="llt-manage-row"><div class="llt-manage-label"><strong class="ll64-name">${ll64AvatarMarkup(st.id)}${esc(st.name)}</strong><small>${esc(st.username||'Geen gebruikersnaam')} · ${st.pictureCode?'4 plaatjes ingesteld':'Plaatjes nog instellen'}</small></div>${llTCodeButton(st)}<div class="llt-manage-actions"><button class="btn small" data-action="student-detail" data-id="${sid}" title="Ontwikkeling" aria-label="Ontwikkeling">${llTIcon('chart')}</button><details class="llt-menu"><summary class="btn small" title="Leerling beheren" aria-label="Leerling beheren">${llTIcon('more')}</summary><div class="llt-menu-items"><button class="btn ghost small" data-action="rename-student" data-id="${sid}">Naam wijzigen</button>${llUser?`<button class="btn ghost small" data-action="avatar-student" data-id="${sid}">Avatar wijzigen</button>`:''}<button class="btn ghost small" data-action="edit-student" data-id="${sid}">Inlog wijzigen</button>${llUser?`<button class="btn ghost small" data-action="access-student" data-id="${sid}">${st.enrollmentToken?'Toegang herstellen':'Online toegang activeren'}</button>`:''}<button class="btn ghost danger small" data-action="delete-student" data-id="${sid}">Leerling verwijderen</button></div></details></div></div>`}).join('')||'<p class="muted llt-no-results">Geen leerlingen gevonden.</p>'}
+function llTPairing(){return `<details class="card llt-pair"><summary>Chromebook koppelen</summary><p class="muted">Vul het zescijferige nummer van de leerling in en keur de koppeling goed.</p><div class="llt-pair-fields"><label class="field">Koppelnummer<input id="ll-approve-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="12" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)" placeholder="123456" autocomplete="off"></label><label class="field">Leerling<select id="ll-approve-student"><option value="">Kies leerling</option>${llTRoster().map(st=>`<option value="${esc(st.id)}">${esc(st.name)} (${esc(st.username||'')})</option>`).join('')}</select></label><button class="btn primary" data-action="pair">Koppeling goedkeuren</button></div><p id="ll-approve-feedback" role="status" class="micro muted"></p></details>`}
 function llTSettings(){return llTPageHeader('Instellingen')+`<div class="llt-settings"><section class="card llt-account"><div class="llt-section-title"><h2>Account</h2><span class="llt-state ${llUser?'llt-state-done':''}">${llUser?'Online ingelogd':'Lokaal'}</span></div>${llUser?`<p class="muted">${esc(llUser.email||'Firebase-account')}</p><button class="btn small" data-action="reset-password">Wachtwoord wijzigen via e-mail</button>`:`<button class="btn small" data-action="credentials">Mijn gebruikersnaam / wachtwoord wijzigen</button>`}</section><section class="card"><h2>Uitspraak</h2><p class="muted">Instellingen voor dit apparaat.</p><div class="form-grid"><label class="field">Nederlandse stem<select id="voice-choice" onchange="setVoiceChoice(this.value)"><option value="auto">Automatisch beste Nederlandse stem</option></select></label><label class="field">Spreeksnelheid<select id="voice-rate" onchange="setVoiceRate(this.value)"><option value="0.75">Extra rustig</option><option value="0.9">Rustig</option><option value="1">Normaal</option><option value="1.1">Iets sneller</option></select></label></div><div class="llt-button-row"><button class="btn primary" onclick="testVoice()">Test uitspraak</button><button class="btn ll61-icon-btn" onclick="refreshVoices(true)" title="Stemmen opnieuw zoeken" aria-label="Stemmen opnieuw zoeken">${llTIcon('refresh')}</button></div><div id="voice-status" class="notice" aria-live="polite">Nederlandse stemmen worden opgezocht…</div><details class="llt-small-details"><summary>Geen Nederlandse stem beschikbaar?</summary><p class="micro muted">Voeg een Nederlandse stem toe via de apparaatinstellingen. De browser moet tekst-naar-spraak ondersteunen.</p></details></section><section class="card"><h2>Synchronisatie</h2><p class="muted">${llUser?'Lijsten worden online gepubliceerd voor gekoppelde leerlingen.':'Niet online aangemeld.'}</p><div class="llt-button-row"><button class="btn" data-action="sync-settings" ${llUser?'':'disabled'}>${llTIcon('refresh')} Lijsten en leerlingen vernieuwen</button><button class="btn" onclick="ll58RestorePublications()" ${llUser?'':'disabled'}>Publicaties herstellen</button></div><p class="micro muted" id="llt-settings-sync" role="status"></p><details class="llt-small-details"><summary>Gegevens uit oudere versies</summary><p class="micro muted">Herstel uitsluitend oude lokale gegevens. Importeren en exporteren kan bij Woordenlijsten.</p>${llUser?`<div class="llt-button-row"><button class="btn small" onclick="llMigrateLocal()">Oude woordenlijsten overnemen</button><button class="btn small" onclick="llMigrateStudents()">Oude leerlingen overnemen</button></div>`:'<p class="micro muted">Log online in om oude gegevens over te zetten.</p>'}</details></section>${!llUser?`<section class="card llt-danger-panel"><details><summary>Geavanceerd · proefgegevens herstellen</summary><p class="muted">Dit vervangt uitsluitend lokale gegevens door proefgegevens. Het is geen herstel van de online database.</p><button class="btn danger" data-action="reset-demo">Proefgegevens herstellen</button></details></section>`:''}</div>`}
 function llTRenderContent(){const target=document.getElementById('llt-content');if(!target||!isTeacher())return;const page=llTState().page;target.innerHTML=page==='lists'?llTListManagement():page==='students'?llTStudents():page==='results'?llTResults():page==='settings'?llTSettings():llTOverview();
  if(page==='overview')llTOverviewPeople();if(page==='lists')llTListRows();if(page==='students')llTStudentRows();if(page==='results')llTResultRows();if(page==='settings'){refreshVoices(false);setTimeout(()=>refreshVoices(false),650);setTimeout(()=>refreshVoices(false),1800)}
@@ -2383,6 +2435,7 @@ function llTAction(event){const b=event.target.closest('button[data-action]');if
   case 'reset-results':s.resultStudent='';s.resultList='';s.from='';s.to='';llTRenderContent();break;
   case 'add-student':addStudent();break;
   case 'rename-student':renameStudent(id);break;
+  case 'avatar-student':ll64OpenAvatar(id,true);break;
   case 'edit-student':editStudentAccount(id);break;
   case 'access-student':llActivatePupil(id,!!findStudent(id)?.enrollmentToken);break;
   case 'delete-student':deleteStudent(id);break;
@@ -2409,7 +2462,7 @@ editList=function(){ll58PhotoEdits.clear();llExplicitPhotoDeletes.clear();if(isT
 
 /* Letterlab 6.3 — adaptieve woordstatus; existing Firebase document paths/payload keys
    remain unchanged. Versioned metadata lives in the existing history map. */
-const LL_VERSION='6.3.6', LL_YEAR=2027, LL63_META='@letterlab:6.3@';
+const LL_VERSION='6.4', LL_YEAR=2027, LL63_META='@letterlab:6.3@';
 const LL63_LABELS=['In één keer goed','Na oefenen goed','Nog oefenen'];
 const ll63Key=w=>'w:'+String(w).normalize('NFC');
 const ll63Sig=l=>JSON.stringify(l.words.map(ll63Key).sort());
@@ -2468,15 +2521,15 @@ function ll63WordPanel(p,l,teacher=false){
 }
 function ll63PracticeInfo(p,l){
  if(ll63Legacy(p,l))return '<p class="ll63-note">Eerdere oefengegevens zijn bewaard. De nieuwe kleurverdeling is beschikbaar na een nieuwe oefenronde.</p>';
- if(!ll63Started(p,l))return '<p class="ll63-note">Nog geen oefenronde afgerond.</p>';
- return ll63Bar(ll63Counts(p,l))+ll63Legend(ll63Counts(p,l));
+ if(!ll63Started(p,l))return '<p class="ll63-note">Nog niet geoefend.</p>';
+ const c=ll63Counts(p,l);return '<p class="ll64-goal"><strong>'+ll64Remaining(c[2])+'</strong></p>'+ll63Bar(c)+ll63Legend(c);
 }
 function ll63Latest(sid,l,results=db.results,teacher=false){
  return results.filter(r=>r.studentId===sid&&(teacher?llTListId(r):r.listId)===l.id&&Number(r.total)===l.words.length&&Array.isArray(r.answers)&&wordSignature(r.answers)===wordSignature(l.words)).sort((a,b)=>llDateNumber(b.date)-llDateNumber(a.date))[0]||null;
 }
 function ll63Rounds(p,l){
  const m=ll63Meta(p,l);if(!m?.rounds?.length)return '';
- return '<details class="ll63-round-history"><summary>Oefenrondes ('+m.round+')</summary>'+(m.baseline?'<p class="micro muted">Eerste ronde: '+m.baseline.direct+'/'+m.baseline.total+' · '+ll63Percent(m.baseline.direct,m.baseline.total)+'% direct goed</p>':'')+m.rounds.slice().reverse().map(r=>'<div class="ll63-round"><div class="ll63-row"><strong>Ronde '+r.round+'</strong><span class="micro muted">'+esc(llTDate(r.date))+'</span></div>'+ll63Bar(r.counts)+'<p class="micro">'+r.direct+'/'+r.offered+' ('+ll63Percent(r.direct,r.offered)+'%) in één aanbieding goed · '+r.extra+' nog niet goed in deze ronde</p></div>').join('')+'</details>';
+ return '<details class="ll63-round-history"><summary>Oefenrondes ('+m.round+')</summary>'+(m.baseline?'<p class="micro muted">Eerste ronde: '+m.baseline.direct+'/'+m.baseline.total+' · '+ll63Percent(m.baseline.direct,m.baseline.total)+'% direct goed</p>':'')+m.rounds.slice().sort((a,b)=>a.round-b.round).map(r=>'<div class="ll63-round"><div class="ll63-row"><strong>Ronde '+r.round+'</strong><span class="micro muted">'+esc(llTDate(r.date))+'</span></div>'+ll63Bar(r.counts)+'<p class="micro">'+r.direct+' van '+r.offered+' aangeboden woorden in één keer goed ('+ll63Percent(r.direct,r.offered)+'%) · '+ll64Remaining(r.counts[2])+'</p></div>').join('')+'</details>';
 }
 function ll63Development(lists,sid,resolve,results,teacher=false){
  const latest=new Map();
@@ -2579,9 +2632,9 @@ studentHome=function(){
  let panels='';
  if(l){
   const p=getProgress(s.id,l.id),r=ll63Latest(s.id,l),m=ll63Meta(p,l);
-  panels='<section class="card ll63-panel ll63-current"><h2>Mijn woordenlijst</h2>'+ (lists.length>1?'<label class="field">Woordenlijst<select id="ll-growth-list" onchange="llSelectStudentList(this.value)">'+lists.map(v=>'<option value="'+esc(v.id)+'" '+(v.id===l.id?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label>':'<h3>'+esc(l.name)+'</h3>')+'<p class="micro muted">'+l.words.length+' woorden'+(m?.closedAt?' · Afgerond':m?.round?' · '+m.round+' oefenrondes':'')+'</p>'+ll63PracticeInfo(p,l)+'<div class="ll63-actions">'+ll63PracticeActions(l,p,r)+'</div>'+ll63Rounds(p,l)+'</section>'+ll63WordPanel(p,l)+'<section class="card ll63-panel"><h2>Laatste toets</h2>'+(r?'<div class="ll63-score">'+ll63Score(r)+'</div><p class="muted">'+r.correct+' van '+r.total+' goed · '+esc(llTDate(r.date))+'</p>'+ll63TestBar(r,true)+ll63TestWords(r):'<p class="muted">Nog geen toets gemaakt.</p>')+'</section>';
+  panels='<section class="card ll63-panel ll63-current"><h2>Mijn woordenlijst</h2>'+ (lists.length>1?'<label class="field">Woordenlijst<select id="ll-growth-list" onchange="llSelectStudentList(this.value)">'+lists.map(v=>'<option value="'+esc(v.id)+'" '+(v.id===l.id?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label>':'<h3>'+esc(l.name)+'</h3>')+'<p class="micro muted">'+l.words.length+' woorden'+(m?.closedAt?' · Afgerond':m?.round?' · '+m.round+' oefenrondes':'')+'</p>'+ll63PracticeInfo(p,l)+'<div class="ll63-actions">'+ll63PracticeActions(l,p,r)+'</div>'+ll63Rounds(p,l)+'</section>'+ll63WordPanel(p,l).replace('ll63-panel','ll63-panel ll64-words')+'<section class="card ll63-panel ll64-student-test"><h2>Laatste toets</h2>'+(r?'<div class="ll63-score">'+ll63Score(r)+'</div><p class="muted">'+r.correct+' van '+r.total+' goed · '+esc(llTDate(r.date))+'</p>'+ll63TestBar(r,true)+ll63TestWords(r):'<p class="muted">Nog geen toets gemaakt.</p>')+'</section>';
  }else panels='<section class="card"><h2>Mijn woordenlijst</h2><p>'+esc(ll58PublishedError||'Vraag je leerkracht om een woordenlijst toe te wijzen.')+'</p></section>';
- layout('<div class="ll-student-header"><h1>Hoi, '+esc(s.name)+'</h1><button class="btn small ll-dash-refresh" type="button" onclick="llRefreshStudentLists(this)" title="Vernieuwen" aria-label="Vernieuwen">'+llTIcon('refresh')+'<span>Vernieuwen</span></button></div><div class="ll63-student-grid">'+panels+ll63Development(lists,s.id,l=>getProgress(s.id,l.id),results)+'</div>'+llPupilVoiceControls()+'<details class="ll-student-data"><summary>Mijn gegevens</summary><div class="ll-student-data-content"><p id="ll-online-status" class="micro muted" role="status"></p><div class="ll-student-data-actions"><button class="btn small" onclick="exportStudent()">Mijn gegevens exporteren</button><button class="btn small" onclick="importStudent()">Mijn gegevens laden</button></div><div id="ll-student-save-holder"></div></div></details><p id="ll-online-save-status" class="micro muted" role="status"></p>');
+ layout('<div class="ll-student-header"><h1 class="ll64-name">'+ll64AvatarMarkup(s.id)+'Hoi, '+esc(s.name)+'</h1>'+(!ll64Avatar(s.id)&&llPupilSession?.studentId===s.id?'<button class="btn small ll64-avatar-prompt" onclick="ll64OpenAvatar('+ll63Js(s.id)+')">Kies je avatar</button>':'')+'<button class="btn small ll-dash-refresh" type="button" onclick="llRefreshStudentLists(this)" title="Vernieuwen" aria-label="Vernieuwen">'+llTIcon('refresh')+'</button></div><div class="ll63-student-grid">'+panels+ll63Development(lists,s.id,l=>getProgress(s.id,l.id),results)+'</div><details class="ll64-settings"><summary>Instellingen</summary>'+llPupilVoiceControls()+'<details class="ll-student-data"><summary>Mijn gegevens</summary><div class="ll-student-data-content"><p id="ll-online-status" class="micro muted" role="status"></p><div class="ll-student-data-actions"><button class="btn small" onclick="exportStudent()">Mijn gegevens exporteren</button><button class="btn small" onclick="importStudent()">Mijn gegevens laden</button></div><div id="ll-student-save-holder"></div></div></details></details><p id="ll-online-save-status" class="micro muted" role="status"></p>');
  updatePublishedStatus();llStudentStartButton();ll63Status();refreshVoices(false);
 };
 function ll63TestWords(r){
@@ -2594,10 +2647,10 @@ renderResult=function(){
  const p=getProgress(x.sid,x.lid),q=ll63Js(l.id);
  if(x.type==='practice-result'){
   const r=x.round,remaining=ll63Groups(p,l)[2].length;
-  layout('<div class="ll-result-page ll63-result"><div class="ll-result-heading"><p class="eyebrow">Oefenronde '+r.round+' afgerond</p><h1>Goed gewerkt!</h1><p>'+esc(l.name)+'</p></div><section class="card ll63-panel"><h2>Deze ronde</h2><div class="ll63-score">'+ll63Percent(r.direct,r.offered)+'%</div><p>'+r.direct+' van '+r.offered+' direct en zelfstandig goed</p><p class="muted">'+r.extra+' hadden nog oefening nodig in deze ronde.</p><h2>Je woordenlijst</h2>'+ll63Bar(r.counts)+ll63Legend(r.counts)+'<div class="ll63-actions">'+(remaining?ll63Action('Nog een ronde','startPractice('+q+')',true):ll63Action('Alle woorden opnieuw oefenen','startPractice('+q+',\'all\')'))+ll63Action('Naar de toets','startDictation('+q+')',!remaining)+ll63Action('Naar mijn lijsten','openStudent('+ll63Js(x.sid)+')')+'</div></section>'+ll63WordPanel(p,l)+'<p id="ll-online-save-status" class="micro muted" role="status"></p></div>');
+  layout('<div class="ll-result-page ll63-result"><div class="ll-result-heading"><p class="eyebrow">Oefenronde '+r.round+' afgerond</p><h1>Goed gewerkt!</h1><p>'+esc(l.name)+'</p></div><section class="card ll63-panel"><h2>Je woordenlijst</h2><div class="ll63-score">'+(r.counts[0]+r.counts[1])+' van '+r.counts.reduce((a,b)=>a+b,0)+'</div><p>woorden goed geoefend</p><p class="ll64-goal"><strong>'+ll64Remaining(remaining)+'</strong></p>'+ll63Bar(r.counts)+ll63Legend(r.counts)+'<p class="ll64-round-note"><strong>Deze ronde:</strong> '+r.direct+' van '+r.offered+' aangeboden woorden in één keer goed ('+ll63Percent(r.direct,r.offered)+'%).</p><div class="ll63-actions">'+(remaining?ll63Action('Nog een ronde','startPractice('+q+')',true):ll63Action('Alle woorden opnieuw oefenen','startPractice('+q+',\'all\')'))+ll63Action('Naar de toets','startDictation('+q+')',!remaining)+ll63Action('Naar mijn lijsten','openStudent('+ll63Js(x.sid)+')')+'</div></section>'+ll63WordPanel(p,l)+'<p id="ll-online-save-status" class="micro muted" role="status"></p></div>');
  }else if(x.type==='dict-result'){
   const r=x.result;
-  layout('<div class="ll-result-page ll63-result"><div class="ll-result-heading"><p class="eyebrow">Toets afgerond</p><h1>Dit is je resultaat</h1><p>'+esc(r.listName)+'</p></div><section class="card ll63-panel"><div class="ll63-score">'+ll63Score(r)+'</div><p>'+r.correct+' van '+r.total+' woorden goed</p>'+ll63TestBar(r,true)+'<p class="muted">Overleg met je leerkracht of je verder wilt oefenen of de lijst wilt afronden.</p><div class="ll63-actions">'+(r.correct<r.total?ll63Action('Verder oefenen','startPractice('+q+',\'test\')',true):ll63Action('Opnieuw oefenen','startPractice('+q+',\'all\')'))+ll63Action('Toets opnieuw maken','startDictation('+q+')')+ll63Action('Afronden','ll63SetClosed('+q+',true)',r.correct===r.total)+ll63Action('Naar mijn lijsten','openStudent('+ll63Js(x.sid)+')')+'</div></section><section class="card ll63-panel"><h2>Je toetswoorden</h2>'+ll63TestWords(r)+'</section><p id="ll-online-save-status" class="micro muted" role="status"></p></div>');
+  layout('<div class="ll-result-page ll63-result"><div class="ll-result-heading"><p class="eyebrow">Toets afgerond</p><h1>Dit is je resultaat</h1><p>'+esc(r.listName)+'</p></div><section class="card ll63-panel"><div class="ll63-score">'+ll63Score(r)+'</div><p>'+r.correct+' van '+r.total+' woorden goed</p>'+ll63TestBar(r,true)+'<p class="muted">Overleg met je leerkracht of je verder wilt oefenen of de lijst wilt afronden.</p><div class="ll63-actions">'+(r.correct<r.total?ll63Action('Verder oefenen','startPractice('+q+',\'test\')'):ll63Action('Opnieuw oefenen','startPractice('+q+',\'all\')'))+ll63Action('Toets opnieuw maken','startDictation('+q+')')+ll63Action('Afronden','ll63SetClosed('+q+',true)')+ll63Action('Naar mijn lijsten','openStudent('+ll63Js(x.sid)+')')+'</div></section><section class="card ll63-panel"><h2>Je toetswoorden</h2>'+ll63TestWords(r)+'</section><p id="ll-online-save-status" class="micro muted" role="status"></p></div>');
  }
  ll63Status();
 };
@@ -2609,7 +2662,7 @@ function ll63Status(){
  const node=document.getElementById('ll-online-save-status');if(!node)return;
  if(!llPupilSession){node.textContent='';return}
  const progress=llPendingProgressCount(),tests=ll63PendingTests(llPupilSession.ownerId,llPupilSession.studentId).length;
- node.textContent=progress||tests?'Op dit apparaat bewaard · wacht op online synchronisatie':'Geen resultaten in de synchronisatiewachtrij';
+ node.textContent=progress||tests?'Op dit apparaat bewaard · wacht op online synchronisatie':'';
 }
 llUpdateSaveBadge=ll63Status;
 // A failed test upload must not disappear on the next login. Store an owner-scoped outbox.
@@ -2683,7 +2736,7 @@ llTOverview=function(){
 };
 function ll631RosterPractice(r,l){
  if(r.missing)return '<div class="ll631-unmeasured" aria-label="Oefengegevens niet beschikbaar"></div><small>Niet beschikbaar</small>';
- if(r.m?.round)return ll63Bar(r.counts);
+ if(r.m?.round)return ll63Bar(r.counts)+'<small>'+esc(ll64Remaining(r.counts[2]))+'</small>';
  if(ll63Legacy(r.p,l))return '<div class="ll631-unmeasured" aria-label="Oude meetwijze; nieuwe kleurverdeling niet beschikbaar"></div><small>Oude meetwijze</small>';
  return '<div class="ll631-unmeasured" aria-label="Nog niet geoefend"></div><small>Nog niet geoefend</small>';
 }
@@ -2691,13 +2744,13 @@ llTOverviewPeople=function(){
  const target=document.getElementById('llt-overview-people'),pager=document.getElementById('llt-overview-pages');if(!target||!pager)return;
  const s=llTState(),l=llTSelectedList();if(!l)return;
  const rows=llTRows(l).filter(r=>(s.overviewStatus==='all'||r.status===s.overviewStatus)&&(norm(r.st.name).includes(norm(s.overviewQuery))||norm(r.st.username).includes(norm(s.overviewQuery))));
- target.innerHTML=rows.map(r=>'<button type="button" class="ll63-roster-row" data-action="pupil" data-id="'+esc(r.st.id)+'"><div class="ll63-roster-name"><strong>'+esc(r.st.name)+'</strong><small>'+esc(llTStatus(r))+'</small></div><div class="ll63-roster-practice">'+ll631RosterPractice(r,l)+'</div><div class="ll63-roster-test">'+(r.r?'<strong>'+ll63Score(r.r)+'</strong><small>'+r.r.correct+'/'+r.r.total+'</small>':r.testMissing?'<span class="micro muted">Onbekend</span>':'<span class="micro muted">—</span>')+'</div>'+llTIcon('chevron')+'</button>').join('')||'<p class="muted">Geen leerlingen gevonden.</p>';
+ target.innerHTML=rows.map(r=>'<button type="button" class="ll63-roster-row" data-action="pupil" data-id="'+esc(r.st.id)+'"><div class="ll63-roster-name"><strong class="ll64-name">'+ll64AvatarMarkup(r.st.id)+esc(r.st.name)+'</strong><small>'+esc(llTStatus(r))+'</small></div><div class="ll63-roster-practice"><span class="ll64-mobile-label">Oefenen</span>'+ll631RosterPractice(r,l)+'</div><div class="ll63-roster-test"><span class="ll64-mobile-label">Laatste toets</span>'+(r.r?ll63TestBar(r.r)+'<small>'+ll63Score(r.r)+' · '+r.r.correct+'/'+r.r.total+'</small>':r.testMissing?'<div class="ll631-unmeasured"></div><small>Niet beschikbaar</small>':'<div class="ll631-unmeasured"></div><small>Nog geen toets</small>')+'</div>'+llTIcon('chevron')+'</button>').join('')||'<p class="muted">Geen leerlingen gevonden.</p>';
  pager.innerHTML='<span class="micro muted">'+llTCount(rows.length,'leerling','leerlingen')+'</span>';
 };
 llTIndividual=function(l,row){
  const p=row.p,results=llTAllResults().filter(r=>r.studentId===row.st.id),latest=row.r;
  const lists=llTLists().filter(x=>(x.assigned||[]).includes(row.st.id)||ll63TeacherProgress(row.st,x)||results.some(r=>llTListId(r)===x.id));
- return '<button class="btn ghost small llt-back" data-action="back-overview">'+llTIcon('back')+' Terug naar overzicht</button>'+llTPageHeader(row.st.name,llTSyncButton())+'<div class="llt-context">'+llTListChooser(l)+'<span class="micro muted">'+esc(llTSyncStatus())+'</span></div>'+llTDataNotice('progress')+llTDataNotice('results')+'<div class="ll63-detail-grid"><section class="card ll63-panel"><h2>Laatste toets</h2>'+(latest?'<div class="ll63-score">'+ll63Score(latest)+'</div><p>'+latest.correct+' van '+latest.total+' goed · '+esc(llTDate(latest.date))+'</p>'+ll63TestBar(latest,true)+ll63TestWords(latest):'<p class="muted">'+(row.testMissing?'Toetsgegevens niet beschikbaar.':'Nog geen toets gemaakt.')+'</p>')+'<button class="btn small" data-action="results-for-pupil" data-id="'+esc(row.st.id)+'">Toetsgeschiedenis</button></section><section class="card ll63-panel"><h2>Oefenontwikkeling</h2><p class="micro muted">'+l.words.length+' woorden · '+esc(llTStatus(row))+'</p>'+(row.missing?'<p class="muted">Niet beschikbaar.</p>':ll63PracticeInfo(p,l)+ll63Rounds(p,l))+'</section></div>'+(!row.missing?ll63WordPanel(p,l,true):'')+ll63Development(lists,row.st.id,x=>ll63TeacherProgress(row.st,x),results,true)+'<div class="ll63-actions ll63-print-actions">'+ll63TeacherActions()+'</div>';
+ return '<button class="btn ghost small llt-back" data-action="back-overview">'+llTIcon('back')+' Terug naar overzicht</button>'+ll64TeacherHeader(row.st)+'<div class="llt-context">'+llTListChooser(l)+'<span class="micro muted">'+esc(llTSyncStatus())+'</span></div>'+llTDataNotice('progress')+llTDataNotice('results')+'<div class="ll63-detail-grid"><section class="card ll63-panel"><h2>Laatste toets</h2>'+(latest?'<div class="ll63-score">'+ll63Score(latest)+'</div><p>'+latest.correct+' van '+latest.total+' goed · '+esc(llTDate(latest.date))+'</p>'+ll63TestBar(latest,true)+ll63TestWords(latest):'<p class="muted">'+(row.testMissing?'Toetsgegevens niet beschikbaar.':'Nog geen toets gemaakt.')+'</p>')+'<button class="btn small" data-action="results-for-pupil" data-id="'+esc(row.st.id)+'">Toetsgeschiedenis</button></section><section class="card ll63-panel"><h2>Oefenontwikkeling</h2><p class="micro muted">'+l.words.length+' woorden · '+esc(llTStatus(row))+'</p>'+(row.missing?'<p class="muted">Niet beschikbaar.</p>':ll63PracticeInfo(p,l)+ll63Rounds(p,l))+'</section></div>'+(!row.missing?ll63WordPanel(p,l,true):'')+ll63Development(lists,row.st.id,x=>ll63TeacherProgress(row.st,x),results,true)+'<div class="ll63-actions ll63-print-actions">'+ll63TeacherActions()+'</div>';
 };
 llTResultDetails=function(r){
  const answers=Array.isArray(r.answers)?r.answers:[];
@@ -2783,6 +2836,227 @@ importStudent=function(){
  };
  input.click();
 };
+
+/* 6.4: account registration, isolated teacher cache, pairing and unique avatars. */
+const LL64_AVATAR_GROUPS = Object.entries({
+ 'Wilde dieren':['🦁','🐯','🐵','🦍','🐘','🦒','🦓','🐨','🦥','🐧'],
+ 'Bijzondere dieren':['🦈','🐬','🐳','🦭','🦔','🦝','🦦','🦜','🦉','🐺'],
+ 'Fantasie':['🦖','🦕','🐉','🦄','👽','🤖','👾','👻','🧙','🧚'],
+ 'Helden en magie':['🥷','🦸','🦹','🧜','🧞','🧝','🪄','🔮','👑','🏴‍☠️'],
+ 'Sport':['⚽','🏀','🏈','⚾','🎾','🏐','🛹','🛼','🏓','🏆'],
+ 'Gaming en effecten':['🎮','🕹️','🎲','🧩','🎯','🔥','⚡','💥','🪐','🛸'],
+ 'Muziek en creativiteit':['🎸','🎹','🥁','🎺','🎧','🎨','📸','🎬','🎤','🎭'],
+ 'Voertuigen':['🏎️','🏍️','🚜','🚂','🚁','✈️','🚒','🚓','🚚','🚤'],
+ 'Snacks':['🍕','🍔','🍟','🌮','🍿','🍩','🍪','🧁','🍦','🍫'],
+ 'Grappige gezichten':['😎','🤩','🤠','🤪','🥸','🥳','🙃','🥶','🤯','🫠'],
+ 'Gezond eten':['🍉','🍇','🍍','🥝','🍒','🥕','🥑','🥦','🌽','🍅']
+}).map(([name,emojis],i)=>({name,items:emojis.map((emoji,j)=>({emoji,id:'a'+String(i*10+j+1).padStart(3,'0')}))}));
+const LL64_AVATARS=new Map(LL64_AVATAR_GROUPS.flatMap(g=>g.items.map(a=>[a.id,a.emoji])));
+const ll64AvatarSelections=new Map();
+const ll64AvatarKey=(owner,sid)=>owner+'::'+sid;
+const ll64AvatarRef=(owner,kind,id)=>llFirestore.collection('teachers').doc(owner).collection(kind).doc(id);
+const ll64Owner=()=>isTeacher()?llUser?.uid:llPupilSession?.ownerId;
+function ll64Avatar(sid){return LL64_AVATARS.get(ll64AvatarSelections.get(ll64AvatarKey(ll64Owner(),sid)))||''}
+function ll64AvatarMarkup(sid){const a=ll64Avatar(sid);return a?'<span class="ll64-avatar" aria-hidden="true">'+esc(a)+'</span>':''}
+async function ll64ReadAvatar(owner,sid){
+ const s=await ll64AvatarRef(owner,'avatarSelections',sid).get({source:'server'});
+ const a=s.exists?s.data().avatarId:null;
+ ll64AvatarSelections.set(ll64AvatarKey(owner,sid),LL64_AVATARS.has(a)?a:null);return a;
+}
+const ll64LoadPupil=llLoadPupilCloudState;
+llLoadPupilCloudState=async function(owner,sid){
+ const st=await ll64LoadPupil(owner,sid);
+ try{await ll64ReadAvatar(owner,sid)}catch(e){console.warn('Avatar ophalen:',e)}
+ return st;
+};
+const ll64LoadStudents=llCloudLoadStudents;
+llCloudLoadStudents=async function(prefetched=null){
+ const result=await ll64LoadStudents(prefetched),owner=llUser?.uid;
+ if(owner)try{
+  const snap=await llFirestore.collection('teachers').doc(owner).collection('avatarSelections').get({source:'server'});
+  for(const key of ll64AvatarSelections.keys())if(key.startsWith(owner+'::'))ll64AvatarSelections.delete(key);
+  for(const d of snap.docs)if(LL64_AVATARS.has(d.data().avatarId))ll64AvatarSelections.set(ll64AvatarKey(owner,d.id),d.data().avatarId);
+ }catch(e){console.warn('Avatars ophalen:',e)}
+ return result;
+};
+let ll64AvatarDialog=null;
+const ll64AvatarAuth=(owner,sid,teacher)=>teacher?isTeacher()&&llUser?.uid===owner:isStudent()&&llPupilSession?.ownerId===owner&&activeStudent===sid;
+function ll64CloseAvatar(){ll64AvatarDialog=null;document.getElementById('modal-root').innerHTML=''}
+async function ll64OpenAvatar(sid,teacher=false){
+ const owner=ll64Owner();if(!owner||!ll64AvatarAuth(owner,sid,teacher))return toast('Log eerst online in.');
+ const state={owner,sid,teacher,selected:null,slots:new Map(),busy:true};
+ ll64AvatarDialog=state;
+ document.getElementById('modal-root').innerHTML='<div class="modal-cover"><div class="modal"><h2>Avatars ophalen…</h2><button class="btn" onclick="ll64CloseAvatar()">Sluiten</button></div></div>';
+ try{
+  const a=await ll64ReadAvatar(owner,sid);
+  if(ll64AvatarDialog!==state||!ll64AvatarAuth(owner,sid,teacher))return;
+  if(a&&!teacher){ll64CloseAvatar();studentHome();return toast('Je avatar is al gekozen.')}
+  const snap=await llFirestore.collection('teachers').doc(owner).collection('avatarSlots').get({source:'server'});
+  if(ll64AvatarDialog!==state||!ll64AvatarAuth(owner,sid,teacher))return;
+  state.slots=new Map(snap.docs.map(d=>[d.id,d.data().studentId]));state.selected=a;state.busy=false;ll64RenderAvatar();
+ }catch(e){if(ll64AvatarDialog===state){ll64CloseAvatar();toast('Avatars zijn nu niet beschikbaar. Probeer later opnieuw.');console.warn(e)}}
+}
+function ll64RenderAvatar(){
+ const d=ll64AvatarDialog;if(!d)return;
+ document.getElementById('modal-root').innerHTML='<div class="modal-cover"><div class="modal ll64-avatar-modal" role="dialog" aria-modal="true" aria-label="Avatar kiezen"><h2>'+esc(d.teacher?'Avatar voor '+(findStudent(d.sid)?.name||'leerling'):'Kies je avatar')+'</h2><p class="muted">'+(d.teacher?'Kies een vrije avatar.':'Kies een avatar die bij jou past. Daarna kan alleen je leerkracht hem wijzigen.')+' Grijze avatars zijn al gekozen.</p><div class="ll64-avatar-groups">'+LL64_AVATAR_GROUPS.map(g=>'<section><h3>'+esc(g.name)+'</h3><div class="ll64-avatar-grid">'+g.items.map((a,i)=>{const taken=d.slots.has(a.id)&&d.slots.get(a.id)!==d.sid;return '<button type="button" class="ll64-avatar-choice'+(d.selected===a.id?' chosen':'')+'" aria-label="'+esc(g.name+' '+(i+1)+(taken?' (bezet)':''))+'" aria-pressed="'+(d.selected===a.id)+'" '+(taken?'disabled':'onclick="ll64ChooseAvatar(\''+a.id+'\')"')+'>'+a.emoji+'</button>'}).join('')+'</div></section>').join('')+'</div><p id="ll64-avatar-error" role="status" class="muted"></p><div class="row wrap"><button id="ll64-avatar-save" class="btn primary" onclick="ll64SaveAvatar()" '+(!d.selected||d.busy?'disabled':'')+'>Avatar bevestigen</button><button class="btn" onclick="ll64CloseAvatar()" '+(d.busy?'disabled':'')+'>Sluiten</button></div></div></div>';
+}
+function ll64ChooseAvatar(id){const d=ll64AvatarDialog;if(!d||d.busy||!LL64_AVATARS.has(id)||(d.slots.has(id)&&d.slots.get(id)!==d.sid))return;d.selected=id;ll64RenderAvatar()}
+async function ll64ClaimAvatar(owner,sid,id,teacher){
+ if(!LL64_AVATARS.has(id)||!ll64AvatarAuth(owner,sid,teacher))throw Error('Ongeldige avatarkeuze.');
+ await llFirestore.runTransaction(async tx=>{
+  const selection=ll64AvatarRef(owner,'avatarSelections',sid),slot=ll64AvatarRef(owner,'avatarSlots',id);
+  const a=await tx.get(selection),b=await tx.get(slot),old=a.exists?a.data().avatarId:null;
+  if(old&&!teacher)throw Error('Je avatar is al gekozen.');
+  if(b.exists&&b.data().studentId!==sid)throw Error('Deze avatar is net gekozen. Kies een andere.');
+  if(old===id&&b.exists)return;
+  if(old&&old!==id){const previous=ll64AvatarRef(owner,'avatarSlots',old),p=await tx.get(previous);if(!p.exists||p.data().studentId!==sid)throw Error('De vorige avatar is niet correct gekoppeld.');tx.delete(previous)}
+  tx.set(slot,{studentId:sid});tx.set(selection,{avatarId:id});
+ });
+ ll64AvatarSelections.set(ll64AvatarKey(owner,sid),id);
+}
+async function ll64SaveAvatar(){
+ const d=ll64AvatarDialog;if(!d?.selected||d.busy)return;d.busy=true;ll64RenderAvatar();
+ try{await ll64ClaimAvatar(d.owner,d.sid,d.selected,d.teacher);ll64CloseAvatar();if(ll64AvatarAuth(d.owner,d.sid,d.teacher)){d.teacher?llTRenderContent():studentHome();toast('Avatar opgeslagen.')}}
+ catch(e){if(ll64AvatarDialog===d){d.busy=false;try{const snap=await llFirestore.collection('teachers').doc(d.owner).collection('avatarSlots').get({source:'server'});d.slots=new Map(snap.docs.map(x=>[x.id,x.data().studentId]));if(d.slots.has(d.selected)&&d.slots.get(d.selected)!==d.sid)d.selected=null}catch(_){}ll64RenderAvatar();const msg=document.getElementById('ll64-avatar-error');if(msg)msg.textContent=e.message||'Opslaan lukt niet.'}}
+}
+deleteStudent=async function(sid){
+ if(!isTeacher())return;const st=findStudent(sid);if(!st)return;
+ if(!llUser)return llOldDeleteStudent(sid);
+ if(!confirm('Leerling '+st.name+' verwijderen? De avatar komt dan weer vrij.'))return;
+ const owner=llUser.uid;
+ try{
+  await llFirestore.runTransaction(async tx=>{
+   const ref=llStudentsCollection().doc(sid),sel=ll64AvatarRef(owner,'avatarSelections',sid);
+   const p=await tx.get(ref),a=await tx.get(sel);
+   const tokenRef=p.exists&&p.data().enrollmentToken?llEnrollmentDoc(p.data().enrollmentToken):null;
+   const token=tokenRef?await tx.get(tokenRef):null;
+   if(a.exists){const slot=ll64AvatarRef(owner,'avatarSlots',a.data().avatarId),b=await tx.get(slot);if(b.exists&&b.data().studentId===sid)tx.delete(slot);tx.delete(sel)}
+   if(token?.exists)tx.delete(tokenRef);
+   tx.delete(ref);
+  });
+  if(llUser?.uid!==owner)return;
+  llClearPendingStudent(sid);ll64AvatarSelections.delete(ll64AvatarKey(owner,sid));
+  db.students=db.students.filter(x=>x.id!==sid);for(const l of db.lists)l.assigned=l.assigned.filter(x=>x!==sid);
+  for(const k of Object.keys(db.progress))if(k.startsWith(sid+'::'))delete db.progress[k];save();render();toast('Leerling verwijderd.');
+ }catch(e){toast('Niet verwijderd: '+llCloudError(e))}
+};
+// Do not import data belonging to another teacher into a newly registered account.
+const ll64CacheOwnerKey=KEY+'-last-teacher-owner';
+function ll64NewTeacherCache(u,newAccount=false){
+ const previous=localStorage.getItem(ll64CacheOwnerKey);
+ if(previous===u.uid)return;
+ if(previous){localStorage.setItem(KEY+'-teacher-cache:'+previous,JSON.stringify(db))}
+ else if(!localStorage.getItem(KEY+'-unowned-6.3.6'))localStorage.setItem(KEY+'-unowned-6.3.6',JSON.stringify(db));
+ const saved=localStorage.getItem(KEY+'-teacher-cache:'+u.uid);
+ if(saved){db=JSON.parse(saved)}
+ else{db={...db,lists:[],students:[],progress:{},results:[]}}
+ // A legacy backup has no verified owner. Keep it intact, never attach it to a new account automatically.
+ localStorage.setItem(ll64CacheOwnerKey,u.uid);save();
+}
+function ll64BackupKey(){return KEY+'-voor-cloud:'+(llUser?.uid||'local')}
+let ll64VerifyUser=null;
+function ll64RegisterView(){
+ if(llTeacherLoginBusy)return;
+ layout('<section class="card login-box"><button class="btn ghost small" onclick="teacherLoginView()">'+llTIcon('back')+' Inloggen</button><h1>Account aanmaken</h1><p class="muted">Maak je eigen leerkrachtomgeving aan.</p><form class="stack" onsubmit="ll64Register(event)"><label class="field">Naam<input id="ll64-name" autocomplete="name" maxlength="80" required></label><label class="field">E-mailadres<input id="ll64-email" type="email" autocomplete="email" required></label><label class="field">Wachtwoord<input id="ll64-password" type="password" minlength="8" autocomplete="new-password" required></label><label class="field">Herhaal wachtwoord<input id="ll64-repeat" type="password" minlength="8" autocomplete="new-password" required></label><p class="micro muted">Minimaal 8 tekens. Je krijgt een e-mail om je adres te bevestigen.</p><button class="btn primary big" id="ll64-register" type="submit">Account aanmaken</button><p id="ll64-register-error" role="status" class="muted"></p></form></section>');
+}
+async function ll64Register(e){
+ e.preventDefault();if(llTeacherLoginBusy)return;
+ const msg=document.getElementById('ll64-register-error'),btn=document.getElementById('ll64-register');
+ const name=document.getElementById('ll64-name').value.trim(),email=document.getElementById('ll64-email').value.trim(),pw=document.getElementById('ll64-password').value;
+ if(!name||pw.length<8||pw!==document.getElementById('ll64-repeat').value){msg.textContent='Controleer je naam en wachtwoorden.';return}
+ if(!llCloudReady){msg.textContent=llTeacherSdkError();return}
+ llTeacherLoginBusy=true;btn.disabled=true;let u=null;
+ try{
+  if(llCloudAuth.currentUser)await llCloudAuth.signOut();
+  u=(await llCloudAuth.createUserWithEmailAndPassword(email,pw)).user;
+  localStorage.setItem(KEY+'-new-teacher:'+u.uid,'1');
+  ll64NewTeacherCache(u,true);
+  try{await u.updateProfile({displayName:name})}catch(err){console.warn(err)}
+  ll64VerifyUser=u;ll64VerifyView('Je account is aangemaakt.');
+  await ll64SendVerification();
+ }catch(err){if(u){ll64VerifyUser=u;ll64VerifyView('Je account is aangemaakt. Bevestig je e-mailadres.')}else if(msg)msg.textContent=llTeacherErrorText(err)}
+ finally{llTeacherLoginBusy=false;if(btn)btn.disabled=false}
+}
+function ll64VerifyView(message=''){
+ const u=ll64VerifyUser;if(!u)return teacherLoginView();
+ view='login-teacher';auth=null;llUser=null;
+ layout('<section class="card login-box"><h1>Bevestig je e-mailadres</h1><p>'+esc(u.email||'')+'</p><p>Open de bevestigingsmail van Letterlab. Klik daarna hieronder om verder te gaan.</p><p id="ll64-verify-msg" role="status" class="muted">'+esc(message)+'</p><div class="stack"><button class="btn primary big" onclick="ll64VerifyContinue()">E-mailadres bevestigd · Verder</button><button class="btn" onclick="ll64SendVerification()">Bevestigingsmail opnieuw sturen</button><button class="btn ghost" onclick="ll64VerifyCancel()">Terug naar inloggen</button></div></section>');
+}
+async function ll64SendVerification(){
+ const u=ll64VerifyUser,msg=document.getElementById('ll64-verify-msg');if(!u)return;
+ try{llCloudAuth.languageCode='nl';await u.sendEmailVerification();if(msg)msg.textContent='Bevestigingsmail verstuurd. Kijk ook bij ongewenste e-mail.'}
+ catch(e){if(msg)msg.textContent='Mail versturen lukt niet. Probeer later opnieuw. '+llTeacherErrorText(e)}
+}
+async function ll64VerifyContinue(){
+ const u=ll64VerifyUser,msg=document.getElementById('ll64-verify-msg');if(!u)return;
+ try{await u.reload();if(!u.emailVerified){if(msg)msg.textContent='Je e-mailadres is nog niet bevestigd.';return}await u.getIdToken(true);ll64VerifyUser=null;await llOpenTeacherSession(u)}
+ catch(e){if(msg)msg.textContent=llTeacherErrorText(e)}
+}
+async function ll64VerifyCancel(){ll64VerifyUser=null;llTeacherLoginNotice=null;llTeacherRetryUser=null;try{await llCloudAuth.signOut()}catch(e){}view='login-teacher';teacherLoginView()}
+const ll64OpenTeacher=llOpenTeacherSession;
+llOpenTeacherSession=async function(u){
+ if(!u||u.isAnonymous)return;
+ if(!u.emailVerified){ll64VerifyUser=u;ll64VerifyView();return}
+ ll64NewTeacherCache(u,localStorage.getItem(KEY+'-new-teacher:'+u.uid)==='1');localStorage.removeItem(KEY+'-new-teacher:'+u.uid);
+ ll64VerifyUser=null;return ll64OpenTeacher(u)
+};
+// Exact lookup: no global listing of pending pupil requests.
+async function ll64PairKey(code,username,pictures){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([code,username.trim().toLowerCase(),pictures])));
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')
+}
+const ll64PairLookup=key=>llFirestore.collection('pairingLookups').doc(key);
+async function ll64ClearPair(uid){
+ const ref=llPairCollection().doc(uid),old=await ref.get();if(!old.exists)return;
+ const key=old.data().lookupKey,b=llFirestore.batch();
+ if(key&&/^[a-f0-9]{64}$/.test(key)&&old.data().status==='pending'&&Date.now()-Number(old.data().createdAt?.toMillis?.()||0)<600000)b.delete(ll64PairLookup(key));
+ b.delete(ref);await b.commit();
+}
+llCancelPair=async function(){
+ if(llPendingPair)try{await ll64ClearPair(llPendingPair.uid)}catch(e){console.warn(e)}
+ llPendingPair=null;chosenPictures=[];studentLoginView()
+};
+llCreatePairRequest=async function(username,pictures){
+ if(!llCloudReady)throw Error('Firebase is niet beschikbaar.');
+ if(llCloudAuth.currentUser&&!llCloudAuth.currentUser.isAnonymous)throw Error('Log eerst uit als leerkracht.');
+ const user=llCloudAuth.currentUser?.isAnonymous?llCloudAuth.currentUser:(await llCloudAuth.signInAnonymously()).user;
+ await ll64ClearPair(user.uid);
+ const code=llSixDigitPairCode(),lookupKey=await ll64PairKey(code,username,pictures),ref=llPairCollection().doc(user.uid);
+ const batch=llFirestore.batch(),stamp=firebase.firestore.FieldValue.serverTimestamp();
+ batch.set(ref,{code,status:'pending',lookupKey,createdAt:stamp});batch.set(ll64PairLookup(lookupKey),{pupilUid:user.uid,createdAt:stamp});await batch.commit();
+ llPendingPair={uid:user.uid,code,username,pictures};
+ const holder=document.getElementById('ll-pair-holder');if(holder)holder.innerHTML=llPairHtml(code)
+};
+llApprovePair=async function(){
+ if(!isTeacher()||!llUser)return toast('Log eerst in als leerkracht.');
+ const code=(document.getElementById('ll-approve-code')?.value||'').replace(/\D/g,''),sid=document.getElementById('ll-approve-student')?.value,msg=document.getElementById('ll-approve-feedback'),st=findStudent(sid);
+ if(!/^\d{6}$/.test(code)||!st?.pictureCode){if(msg)msg.textContent='Vul zes cijfers in en kies een leerling met vier inlogplaatjes.';return}
+ try{
+  const key=await ll64PairKey(code,st.username,st.pictureCode),lookupRef=ll64PairLookup(key),lookup=await lookupRef.get({source:'server'});
+  if(!lookup.exists||Date.now()-lookup.data().createdAt.toMillis()>=600000)throw Error('Geen actieve aanvraag. Controleer nummer, gebruikersnaam en plaatjes of vraag een nieuw nummer aan.');
+  const uid=lookup.data().pupilUid,ref=llPairCollection().doc(uid);
+  if(!confirm('Koppel Chromebook '+code+' aan '+st.name+'?'))return;
+  const owner=llUser.uid,token=await llEnsureStrongEnrollment(st);
+  await llFirestore.runTransaction(async tx=>{
+   const request=await tx.get(ref),l=await tx.get(lookupRef);
+   if(!request.exists||!l.exists||l.data().pupilUid!==uid||request.data().status!=='pending'||request.data().lookupKey!==key||request.data().code!==code||Date.now()-request.data().createdAt.toMillis()>=600000)throw Error('Koppelaanvraag is verlopen of al gebruikt.');
+   tx.set(llStudentSessionDoc(uid),{ownerId:owner,studentId:st.id,token});
+   tx.update(ref,{status:'approved',approvedOwnerId:owner,approvedStudentId:st.id});tx.delete(lookupRef)
+  });
+  if(msg)msg.textContent='Koppeling goedgekeurd. De leerling kan op Verder klikken.';
+ }catch(e){if(msg)msg.textContent=llCloudError(e)}
+};
+const ll64AvatarPrompted=new Set();
+const ll64EnterPupil=llEnterPupilSession;
+llEnterPupilSession=async function(u,owner,sid,token){
+ await ll64EnterPupil(u,owner,sid,token);
+ const key=ll64AvatarKey(owner,sid);
+ if(ll64AvatarSelections.has(key)&&!ll64AvatarSelections.get(key)&&!ll64AvatarPrompted.has(key)&&ll64AvatarAuth(owner,sid,false)){
+  ll64AvatarPrompted.add(key);ll64OpenAvatar(sid,false);
+ }
+};
+function ll64Remaining(n){return n===0?'Alle woorden goed geoefend!':n===1?'Nog 1 woord oefenen':'Nog '+n+' woorden oefenen'}
+function ll64TeacherHeader(st){return '<div class="llt-heading"><div><h1 class="ll64-name">'+ll64AvatarMarkup(st.id)+esc(st.name)+'</h1></div><div class="llt-heading-actions">'+llTSyncButton()+'</div></div>'}
 
 render();
 </script>
