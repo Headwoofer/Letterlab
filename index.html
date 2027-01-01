@@ -493,6 +493,17 @@ input::placeholder,textarea::placeholder{color:var(--muted)}textarea{resize:vert
 .ll-list-editor .ll-list-assignment .check-list label:has(input:checked){background:var(--ll-selection-bg);border-color:var(--ll-selection-border)}
 .ll-list-editor .ll-list-assignment .check-list input[type="checkbox"]{accent-color:var(--green)}
 .btn:has(> .llt-icon){gap:6px}.ll63-menu-icon .llt-icon{width:23px;height:23px}.llt-icon.ll63-menu-chevron{width:20px;height:20px}
+
+/* 6.3.6 — visible test distribution in every result row */
+.llt-result-row summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 64px 12px;grid-template-areas:"name bar score arrow";align-items:center;gap:14px}
+.llt-result-row summary .ll636-result-name{grid-area:name}
+.llt-result-row summary .ll636-result-bar{grid-area:bar;min-width:0}
+.llt-result-row summary .ll636-result-bar .ll63-bar{margin:0}
+.llt-result-row summary .llt-result-score{grid-area:score;text-align:right}
+.llt-result-row summary::after{grid-area:arrow;justify-self:end}
+@media(max-width:650px){
+ .llt-result-row summary{grid-template-columns:minmax(0,1fr) 64px 12px;grid-template-areas:"name score arrow" "bar bar bar";column-gap:10px;row-gap:9px}
+}
 </style>
 <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -2398,7 +2409,7 @@ editList=function(){ll58PhotoEdits.clear();llExplicitPhotoDeletes.clear();if(isT
 
 /* Letterlab 6.3 — adaptieve woordstatus; existing Firebase document paths/payload keys
    remain unchanged. Versioned metadata lives in the existing history map. */
-const LL_VERSION='6.3.5', LL_YEAR=2027, LL63_META='@letterlab:6.3@';
+const LL_VERSION='6.3.6', LL_YEAR=2027, LL63_META='@letterlab:6.3@';
 const LL63_LABELS=['In één keer goed','Na oefenen goed','Nog oefenen'];
 const ll63Key=w=>'w:'+String(w).normalize('NFC');
 const ll63Sig=l=>JSON.stringify(l.words.map(ll63Key).sort());
@@ -2690,7 +2701,7 @@ llTIndividual=function(l,row){
 };
 llTResultDetails=function(r){
  const answers=Array.isArray(r.answers)?r.answers:[];
- return '<details class="llt-result-row"><summary><div><strong>'+esc(llTResultName(r))+'</strong><small>'+esc(r.listName||'Woordenlijst')+' · '+esc(llTDate(r.date,true))+'</small></div><span class="llt-result-score">'+ll63Score(r)+'<small>'+esc(r.correct)+'/'+esc(r.total)+'</small></span></summary>'+ll63TestBar(r)+'<div class="llt-answers">'+(answers.length?'<div class="llt-answers-toolbar"><label><input type="checkbox" onchange="this.closest(\'.llt-answers\').classList.toggle(\'only-errors\',this.checked)"> Alleen fouten tonen</label></div><div class="llt-answer llt-answer-header"><span>Doelwoord</span><span>Geschreven</span><span aria-label="Resultaat">✓ / ×</span></div>'+answers.map(a=>'<div class="llt-answer '+(a.correct?'llt-answer-correct':'llt-answer-wrong')+'"><strong>'+esc(a.word)+'</strong><span>'+esc(typeof a.typed==='string'?a.typed||'(leeg)':'Niet opgeslagen')+'</span><span class="'+(a.correct?'llt-green':'muted')+'" aria-label="'+(a.correct?'Goed':'Fout')+'">'+(a.correct?'✓':'×')+'</span></div>').join('')+(answers.every(a=>a.correct)?'<p class="llt-no-errors muted">Alle woorden goed geschreven.</p>':''):'<p class="muted">Geen losse antwoorden opgeslagen.</p>')+'</div></details>';
+ return '<details class="llt-result-row"><summary><div class="ll636-result-name"><strong>'+esc(llTResultName(r))+'</strong><small>'+esc(r.listName||'Woordenlijst')+' · '+esc(llTDate(r.date,true))+'</small></div><div class="ll636-result-bar">'+ll63TestBar(r)+'</div><span class="llt-result-score">'+ll63Score(r)+'<small>'+esc(r.correct)+'/'+esc(r.total)+'</small></span></summary><div class="llt-answers">'+(answers.length?'<div class="llt-answers-toolbar"><label><input type="checkbox" onchange="this.closest(\'.llt-answers\').classList.toggle(\'only-errors\',this.checked)"> Alleen fouten tonen</label></div><div class="llt-answer llt-answer-header"><span>Doelwoord</span><span>Geschreven</span><span aria-label="Resultaat">✓ / ×</span></div>'+answers.map(a=>'<div class="llt-answer '+(a.correct?'llt-answer-correct':'llt-answer-wrong')+'"><strong>'+esc(a.word)+'</strong><span>'+esc(typeof a.typed==='string'?a.typed||'(leeg)':'Niet opgeslagen')+'</span><span class="'+(a.correct?'llt-green':'muted')+'" aria-label="'+(a.correct?'Goed':'Fout')+'">'+(a.correct?'✓':'×')+'</span></div>').join('')+(answers.every(a=>a.correct)?'<p class="llt-no-errors muted">Alle woorden goed geschreven.</p>':''):'<p class="muted">Geen losse antwoorden opgeslagen.</p>')+'</div></details>';
 };
 llTResultRows=function(){
  const s=llTState(),target=document.getElementById('llt-result-rows');if(!target)return;
